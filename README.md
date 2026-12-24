@@ -16,6 +16,7 @@ The setup works: we can run the model and read its internal numbers. Results so 
 - **Ordinary text:** on Wikipedia sentences, the first try failed: fake ingredients could be named almost as well as real ones (83% vs 89% in a blind quiz). After fixing a flaw in how we averaged, real ones scored 100% and fakes 80%. Not yet tested: whether the model uses these ingredients.
 - **Where an answer is decided:** swapping the model's inner numbers between two sentences shows that what decides the answer stays at the key word (such as "France") for a long time, and moves to the last word between stages 14 and 22 of 24. This shows where and when, not why.
 - **What is handed over:** the key word passes on *which* country it is, not the finished answer. Numbers taken from Germany in a language question, placed in a capital question, make the model say "Berlin", not "German". The step that turns the country into an answer happens later, at the last word.
+- **Inside the last step:** when the model names a capital, 3 of the 180 parts we scanned make most of the difference between one country and another. Two of them fetch the country from the key word; they do not bring the finished answer. The question ("capital" or "language") is already waiting at the last word. How the two are combined into "Paris" is still unknown.
 - **Not found yet:** who does what to whom. What we read follows the word order, although the model itself answers such questions correctly.
 
 See the notes for details and limits.

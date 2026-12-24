@@ -271,8 +271,53 @@ The test: take what it holds at "Germany" in a LANGUAGE question and put it into
 - 21 tests: same input gives identical numbers, also across separate starts; swapping in the same numbers changes nothing; the solver finds ingredients we planted and does not find them in scrambled numbers.
 - Checked by breaking the tools on purpose: each time the right tests failed.
 
+**Eighth experiment: inside the last step (`13_open_the_last_step.py`, `14_what_the_parts_do.py`)**
+
+Each layer has 14 "lookers" (attention heads: fetch from earlier words) and 1 "thinker" (the MLP: works on what a word holds). We swapped single parts at the last word between two capital questions. (Swapping single parts already exists as an idea.)
+
+*Which parts? (13)* Chosen on 15 countries, judged on 15 others, 40 pairs. Rule fixed beforehand.
+
+| Parts swapped | Brings the other answer | Taking them away removes it | Random sets of the same size |
+|---|---|---|---|
+| 1 (looker 21.6) | 5% | 33% | 0% / 0% |
+| 3 (+ thinker 21, looker 21.1) | 53% | 100% | 0% / 0% |
+| 5 | 90% | 100% | 0% / 12% |
+| All 180 scanned | 100% | - | - |
+
+- No single part explains it. A group of 3 passes, but only just (53%, the bar was 50%).
+- The two lookers give 92% and 82% of their attention to the country word.
+- The same 3 parts also work for "language" (75%), less for another wording of capital (38%) and for baby animals (38%).
+
+*What do the lookers bring? (13, repeated more fairly in 14)*
+- Verdict by the rule: raw material, not the ready answer.
+- The first test of this was unfair: everything else was frozen at the first country's values and kept voting for its capital. With everything else at the average over all countries, the lookers alone still give the answer in only 0% (capital) and 4% (language).
+- All three parts together give 27% and 33% in that setting. So they make the DIFFERENCE between two countries, but are not enough by themselves.
+
+*Who knows the question? (14, 25 countries)* Same country, parts taken from the language question and put into the capital question:
+
+| Swapped in | Still the capital | Flips to the language |
+|---|---|---|
+| The two lookers | 96% | 0% |
+| All three parts | 76% | 0% |
+| Thinkers 21, 22 and 23 | 24% | 0% |
+| The last word itself, stage 21 | 0% | 96% |
+| The last word itself, stage 16 | 0% | 84% |
+| The country word, stage 16 | 92% | 0% |
+
+*The picture so far, for this kind of question:*
+1. The last word already holds WHAT is asked, by stage 16.
+2. Around stage 21, a few lookers fetch WHICH country.
+3. The last thinkers are needed to turn the two into an answer: swapping them breaks it, without giving the other answer.
+
+*What it does NOT show*
+- How step 3 works. That is the actual "why France gives Paris", and it is still open.
+- That these 3 parts are special to capitals. They also work for languages.
+- Anything about other kinds of questions, or other models.
+
+*A warning for ourselves:* reading the lookers directly as words showed "Paris" for 90% of the countries, which looked like a ready answer. It was misleading. The same reading favoured the capital equally often whether we asked for the capital or the language (32% both times).
+
 **Ideas for later**
-- What happens at the last word, around stage 21, that turns "Germany" plus "capital" into "Berlin"? Which part of that one layer does it, and where does the fact come from?
+- How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
 - Test the hunch about routes with several wordings and equal lengths, decided beforehand.
 - Two checks before we call these ingredients the AI's own: push them, and compare with plain word counting.
 - Let the human take the quiz.
