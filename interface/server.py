@@ -5,6 +5,7 @@ Start from the project folder, then open http://localhost:8123
 """
 
 import json
+import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -65,12 +66,13 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(port):
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    # Only this computer, unless LISTEN says otherwise (needed inside a container, see compose.yaml).
+    return ThreadingHTTPServer((os.environ.get("LISTEN", "127.0.0.1"), port), Handler)
 
 
 if __name__ == "__main__":
+    engine.nothing_special()  # prepare first, so nobody has to wait for the page
     server = make_server(8123)
-    engine.nothing_special()  # prepare, so the first prompt is not slow
     print("Ready: http://localhost:8123  (Ctrl+C to stop)", flush=True)
     try:
         server.serve_forever()

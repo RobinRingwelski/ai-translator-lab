@@ -51,6 +51,12 @@ A small page to try it yourself. It runs only on your own computer.
 .venv\Scripts\python.exe interface/server.py
 ```
 
+Or with Docker Desktop (the model must be in `models/`, see Setup). This version uses the processor only: slower, but it leaves the graphics card free.
+
+```powershell
+docker compose up -d --build
+```
+
 Then open http://localhost:8123. Write a prompt and see the answer, which words it depends on at each stage, and what happens when you replace a word inside the model. Explanations only appear for the one kind of question we have studied.
 
 ## Tests

@@ -100,6 +100,16 @@ def test_server_answers_and_refuses(address):
     assert ask(address, "/nothing", {})[0] == 404
 
 
+def test_server_listens_to_this_computer_unless_told_otherwise(monkeypatch):
+    for value, expected in ((None, "127.0.0.1"), ("0.0.0.0", "0.0.0.0")):
+        monkeypatch.delenv("LISTEN", raising=False)
+        if value:
+            monkeypatch.setenv("LISTEN", value)
+        server = make_server(0)
+        assert server.server_address[0] == expected
+        server.server_close()
+
+
 def test_server_is_only_for_this_computer(address):
     assert address.startswith("http://127.0.0.1")
     assert ask(address, "/look", {"prompt": FRANCE}, Host="evil.example")[0] == 403

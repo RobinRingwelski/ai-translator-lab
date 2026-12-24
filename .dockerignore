@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!experiments/*.py
+!interface
+**/__pycache__

@@ -1,0 +1,10 @@
+name: ai-translator-lab
+services:
+  interface:
+    build: .
+    image: ai-translator-lab-interface
+    ports:
+      - "127.0.0.1:8123:8123" # only this computer
+    volumes:
+      - ./models:/app/models:ro # the model is not in the image, see README.md
+    mem_limit: 5g
