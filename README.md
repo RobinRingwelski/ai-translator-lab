@@ -8,13 +8,25 @@ We try to work out our own approach rather than start from existing tools.
 
 ## Status
 
-Just started. No experiments run and no findings yet.
+The setup works: we can run the model and read its internal numbers. No experiments run and no findings yet.
 
 - First model: Qwen2.5-0.5B
 - Language: Python with PyTorch
 - [NOTES.md](NOTES.md): what we tried, including what failed
 - [CLAUDE.md](CLAUDE.md): how the human and Claude work together
 - `experiments/`: one script per experiment
+
+## Setup
+
+Needs Python 3.14 on Windows. An NVIDIA graphics card helps but is not required. Downloads about 3.6 GB.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-0.5B', local_dir='models/Qwen2.5-0.5B')"
+.venv\Scripts\python.exe experiments/00_look_inside.py
+```
 
 ## Before we say "we found something"
 
