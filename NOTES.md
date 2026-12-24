@@ -865,6 +865,36 @@ So the comparison in rule 4 was too easy. Rule 4 is no general support for the m
 - That the push from France is enough. 42 already showed that a plain sum is not.
 - That the start of the map is never used. A move that leaves the word itself alone was only possible for capitals and opposites.
 
+**Experiments 45 and 46: Paris's score, split**
+
+*Question:* how much of Paris's score comes from "a capital", from France, and from the unknown rest? The score is a sum, so it can be split exactly. What the last word holds = the usual (average of the other countries) + own part. Own part = x * France + y * Paris + a remainder that touches neither. Two equations, two unknowns per country, solved at once because France and Paris overlap. Lead = Paris's score minus the average of the other capitals.
+
+*Capitals, rules beforehand, needed in both AIs and both wordings (with / without examples):*
+
+| Rule | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. France's push is 10-50% of push + Paris itself (a wrong country at most a quarter of the push) | 27% / 28%, wrong country about 0: true | 24% / 26%, wrong country about 0: true |
+| 2. Without France's push at least 25% lost | 36% / 81% lost: true | 50% / 61% lost: true |
+| 3. Without Paris itself at most 25% right | 0% / 0%: true | 2% / 0%: true |
+| 4. "A capital" taken from the repeat question: at most 25% right | 0% / 0%: true | 9% / 5%: true |
+| 5. Lookers bring at least 2/3 of France, thinkers at least 2/3 of Paris itself | 102 / 100% and 42 / 42%: NOT true | 71 / 75% and 63 / 55%: NOT true |
+
+- "A capital" does not say which one: on its own it adds -0.3 to the lead, against 3.1-3.7 for France's push and 7.7-11.4 for Paris itself.
+- Usual + Paris itself, without France: 100 / 10% right in Qwen, 86 / 57% in SmolLM2. So France's push matters most when the AI is least sure.
+- Rule 3 is not very surprising: without anything that points to Paris, Paris can hardly win.
+- Other kinds (no rules): languages 37-40% and past tense 41-48% push, plurals -5 to 24%, opposites -5 to 9%. For opposites "the kind" taken from the repeat question changes nothing in three of four cases (93-100% right).
+
+*46, doubts (afterwards, no rules)*
+- Is "Paris itself" just anything French? No: with the language as a third direction it stays (10.1 becomes 9.6 in Qwen, 11.4 becomes 11.3 in SmolLM2). A wrong capital gives 0.
+- The last word also gets some Paris when it only has to repeat "France": 3.8 (Qwen) and 4.2 (SmolLM2) points, against 7.7-11.4 when we ask for the capital. So the correction after 40 went too far: some of Paris does come along whatever the question. How the scores of two different questions compare is not certain, though.
+- With the country word frozen after layer 0, the lookers still bring nearly as much Paris (Qwen 5.3 instead of 5.7, SmolLM2 3.9 instead of 4.1). So nothing after layer 0 has to prepare it at the country word. The largest share comes from the same lookers that fetch France: layer 21 in Qwen, 26 and 27 in SmolLM2.
+
+*The picture now for capitals:* the country word is ready after layer 0. Late on, the last word fetches from it: France, and with it already some Paris. The thinkers there add more Paris. What the question shares over all countries makes it a capital. France's overlap with Paris gives a last push.
+
+*What it does NOT show*
+- Where France becomes Paris. Two places are left: the first layer already puts something of Paris into the word, in a form we cannot read, or the lookers turn it while fetching.
+- That these are the parts the AI "thinks" in. We chose the directions France and Paris.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -874,7 +904,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Where is Paris (39-44): at the end the last word holds France, some of Paris that does not come from France, and "a capital". Split Paris's score into these three parts for every country, and find which steps bring the part that is neither. Two wordings, rule beforehand.
+- Where is Paris (39-46): is it already in the country word after layer 0, or do the fetching lookers (21 in Qwen, 26-27 in SmolLM2) turn France into Paris? Fetching is one fixed table of numbers per looker. Feed it the word as it is after layer 0 for all words, also ones never used here, and see whether the answer comes out. Rule beforehand.
 - Compare taking something out with a random piece that reaches equally far into the ANSWER, not only with one of the same size (44).
 - Always use at least two wordings before saying anything about "how the AI does it" (41, 42).
 - The brake (35): is the always-on part simply "the stronger, the more it is lowered"? Then we could predict it from the odds alone, and what is left would be the part that knows the sentence.
