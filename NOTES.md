@@ -922,6 +922,37 @@ All rules hold in Qwen, three fail in SmolLM2, two of them by 1 or 2 points. So 
 - That the fact is stored in the tables and not in layer 0. Layer 0 could write it in a code that only these tables can read. The two may each hold half.
 - That the tables are enough: 58% and 49% are far above luck, but the AI itself gets nearly all of its own answers.
 
+**Experiments 49 and 50: testing the translator on ordinary sentences**
+
+*Question:* does what we read from the 3 lookers of 47 predict what the AI says next? Not chosen again. Reading = the 10 highest words of what they bring to the last word, minus their average. 2000 Wikipedia sentences per AI, never used before, cut at a random place. The rules count only answers that are rare and not yet in the sentence (675 and 669).
+
+| Rule, fixed beforehand | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. At least 25% hits (3 random lookers at most half; another sentence's reading at most 2%) | 2% (1%; 0%): NOT true | 2% (2%; 0.1%): NOT true |
+| 2. In the strongest quarter at least 50% hits | 6%: NOT true | 6%: NOT true |
+| 3. Without what they bring at least 30% of the hits change, twice as many as misses | 62%, misses 9%: true | 38%, misses 7%: true |
+| 4. Where the answer is not visible in the last word yet, at least 15% hits | 4%: NOT true | 2%: NOT true |
+
+*It does NOT hold, by a wide margin.* Rule 3 rests on only about 15 hits per AI. By our own rule: no translator for the next word in ordinary text, however nice the examples of 48 were. Capitals are a special case, where the thing fetched is also the answer.
+Reading the last word itself, just before these lookers, already shows the answer in 41% (Qwen) and 27% (SmolLM2) of these sentences. So most of the next word comes about elsewhere.
+
+*50, looking closer (afterwards, no rules):* the readings looked like the topic: Greenland, ice, ocean; chess; Egypt, Sinai; Thailand, Bangkok. Checked with the rest of the article, which the AI has not seen:
+
+| | Qwen | SmolLM2 |
+|---|---|---|
+| A word read stands in the sentence so far (in another sentence) | 38% (1%) | 25% (1%) |
+| The same for 3 random lookers | 6% (1%) | 5% (1%) |
+| New words read (not in the sentence) that stand elsewhere in its article (in another article) | 26% (6%) | 14% (6%) |
+| The same in the strongest quarter | 37% (8%) | 25% (8%) |
+| The same for 3 random lookers, all sentences | 12% (10%) | 11% (10%) |
+
+So these lookers bring what the sentence is about, mostly places and peoples, also when the AI does not need it for the next word.
+
+*What it does NOT show*
+- That "the topic" is the right name. New words include other forms of words that are already there ("French" after "France"), and that makes 26% and 14% look better.
+- That other lookers have nothing to say. We only tested three, chosen for capitals.
+- That the AI uses the topic for something. That was not tested.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -931,7 +962,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- A first translator (47, 48): read what each looker passes on straight into words, for any sentence, and show it in the interface. First measure it: does what we read predict what the AI says next, on ordinary sentences, better than random lookers? Rule beforehand.
+- The translator (49, 50) reads the topic, not the next word. Test that with rules beforehand and without other forms of words already in the sentence. And: does it matter later on? Take the topic away and see whether the AI writes on about something else.
+- The next word is often visible in the last word itself before these lookers (41% / 27%). Read the last word stage by stage on ordinary sentences: when does the answer appear, and which part brings it?
 - Do other lookers have their own subject (people, plurals, opposites)? Same method, choose on one half of the words, judge on the other.
 - Compare taking something out with a random piece that reaches equally far into the ANSWER, not only with one of the same size (44).
 - Always use at least two wordings before saying anything about "how the AI does it" (41, 42).
