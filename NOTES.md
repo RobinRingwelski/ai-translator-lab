@@ -895,6 +895,33 @@ So the comparison in rule 4 was too easy. Rule 4 is no general support for the m
 - Where France becomes Paris. Two places are left: the first layer already puts something of Paris into the word, in a form we cannot read, or the lookers turn it while fetching.
 - That these are the parts the AI "thinks" in. We chose the directions France and Paris.
 
+**Experiments 47 and 48: open the lookers**
+
+*Question from 46:* do the fetching lookers turn France into Paris, or was it already there? A looker passes on whatever it looks at through one fixed table of numbers, so the table can be taken out of the sentence. The 3 lookers that bring most of "Paris itself" were chosen on the countries, and judged on US states, never used before. The words came from "Yesterday my neighbour talked about Texas", after layer 0.
+
+*A flaw caught before the first run:* leaving out only the direction of the word itself was not enough. In a test with made-up numbers, a noisy copy of the word then looked like a translation about half the time, because the other words come in through the average. Now the directions of all the words are left out.
+
+| Rule, fixed beforehand | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. The 3 bring at least 50% of what all lookers bring (with / without examples) | 84 / 83%: true | 61 / **48%**: NOT true |
+| 2. The tables give the state's own capital in at least 50% (3 random lookers at most half; luck 3%) | 58% (6%): true | **49%** (4%): NOT true |
+| 3. Read straight from the word, without the tables: at most 20% | 0%: true | 3%: true |
+| 4. The bare word through the tables (verdict) | 0%: layer 0 has to prepare the word | 11%: the same |
+| 5. Without the own part of the 3 at least 50% of the state capitals are lost (with / without examples; 3 random) | 97 / 97% (1%): true | **46 / 18%** (0-2%): NOT true |
+
+All rules hold in Qwen, three fail in SmolLM2, two of them by 1 or 2 points. So the claim does not hold in both as it was put. The lookers: Qwen layer 21 lookers 6 and 1, layer 20 looker 5; SmolLM2 layer 26 lookers 10 and 9, layer 27 looker 10. For the countries the tables give 95% and 77%.
+
+*48, looking closer (afterwards, no rules)*
+- SmolLM2 spreads the work: without its best 8 lookers 64-66% of the state capitals are lost, without 12 69-76%. More tables do not translate better, though (46-51%).
+- The same tables on other facts: language 97% / 88%, plural 37% / 31%, past tense 13% / 11%, opposites 8% / 4% (3 random lookers 3-10%). So they are not general "answer" tables. They are good at names of places.
+- Read out directly, against the whole word list, they give what goes with a name, not just the capital. Qwen: Japan gives Japanese, Tokyo, Osaka, Fuji; Egypt gives Cairo, Nile, Sinai, Alexandria; Texas gives Houston, Dallas, Austin; also Microsoft gives Azure, Christmas gives Santa, snow. SmolLM2: Egypt gives Nile, Coptic, Cairo, Giza; Shakespeare gives Macbeth. It fails for "doctor" in both and mostly for "Einstein". These words were picked by hand: examples, not a measurement.
+
+*The picture now:* layer 0 puts the word into a form the later lookers can use. Late on, a few lookers fetch it, and their tables turn it into a bundle: the name itself, its people, its cities, its language. The question then makes the right one win ("a capital", 45), and thinkers add to it.
+
+*What it does NOT show*
+- That the fact is stored in the tables and not in layer 0. Layer 0 could write it in a code that only these tables can read. The two may each hold half.
+- That the tables are enough: 58% and 49% are far above luck, but the AI itself gets nearly all of its own answers.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -904,7 +931,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Where is Paris (39-46): is it already in the country word after layer 0, or do the fetching lookers (21 in Qwen, 26-27 in SmolLM2) turn France into Paris? Fetching is one fixed table of numbers per looker. Feed it the word as it is after layer 0 for all words, also ones never used here, and see whether the answer comes out. Rule beforehand.
+- A first translator (47, 48): read what each looker passes on straight into words, for any sentence, and show it in the interface. First measure it: does what we read predict what the AI says next, on ordinary sentences, better than random lookers? Rule beforehand.
+- Do other lookers have their own subject (people, plurals, opposites)? Same method, choose on one half of the words, judge on the other.
 - Compare taking something out with a random piece that reaches equally far into the ANSWER, not only with one of the same size (44).
 - Always use at least two wordings before saying anything about "how the AI does it" (41, 42).
 - The brake (35): is the always-on part simply "the stronger, the more it is lowered"? Then we could predict it from the odds alone, and what is left would be the part that knows the sentence.

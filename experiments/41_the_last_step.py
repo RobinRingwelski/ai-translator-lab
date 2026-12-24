@@ -92,9 +92,9 @@ def before_thinker(q, n):
     return q["held"][:, n, -1] + q["fetched"][:, n]
 
 
-def usable(kind, question=None):
+def usable(kind, question=None, kinds=KINDS):
     """The words we can use, with everything measured on the fact (or on another wording of it) and on the repeating."""
-    fact, repeat, words = KINDS[kind]
+    fact, repeat, words = kinds[kind]
     fact = question or fact
     words = [w for w in words if len(tokenizer(" " + w).input_ids) == 1]
     f, r = ask(fact, words), ask(repeat, words)
