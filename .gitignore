@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Downloaded models and recorded activations (large)
+models/
+data/
+*.safetensors
+*.pt
+*.npy
+*.npz
