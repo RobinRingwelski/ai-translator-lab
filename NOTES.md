@@ -796,6 +796,42 @@ Qwen's "stage 13" is only the 80% bar: it is 94% right from stage 1, then dips t
 - That no trace of Paris is in what is fetched. "Reads as France" means France is stronger, not that Paris is absent.
 - Anything beyond capitals and one way of asking.
 
+**Experiments 41 and 42: do the late thinkers turn France into Paris?**
+
+*The guess from 40:* yes. Now with rules beforehand, five kinds of facts (capital, language, opposite, past tense, plural), another wording (two solved examples in front, because without them Qwen often answers "____"), and a comparison: repeating the same words, where nothing has to be turned into anything. Same late thinkers as in 40.
+
+*Result: it does NOT hold.* Averages over the five kinds:
+
+| Rule | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. Needed: in every kind at most 50% right without their own part (as many just before them: at least 75%) | 87% right, 80-94% per kind (96%): NOT true | 74% right, 34-97% per kind (96%): NOT true |
+| 2. Repeating survives (at least 75%), by at least 30 points more | 99%, 12 points more: NOT true | 97%, 23 points more: NOT true |
+| 3. Enough: right with the thinkers, at most half of that without | 100% and 86%: NOT true | 91% and 14%: true |
+| 4. As 3, with what the last word holds when it only repeats | 76% and 66%: NOT true | 73% and 8%: true |
+
+*What stays:* in SmolLM2 the late thinkers CAN do the last step, also from "France" taken from a repeat question, once nothing more can be fetched. But they are not the only way: with normal fetching, 74% survives without them. Only capitals in SmolLM2 go below 50% (34%).
+In Qwen most answers are there before them in this wording.
+
+*42, looking closer (afterwards, no rules)*
+- The wording makes the difference. Capitals still right without the own part of the late thinkers:
+
+| Wording | Qwen | SmolLM2 |
+|---|---|---|
+| "The capital city of X is called" (used in 40) | 32% | 12% |
+| The same with two solved examples in front | 83% | 44% |
+
+  So 40 described one wording, not how the AI finds capitals in general. With examples the AI is also surer in Qwen (35% to 88%), but in SmolLM2 hardly (83% to 89%). So sureness alone does not explain it.
+- Resemblance: in the word list the own answer is the nearest of all answers of its kind in 86-100% of the words, for all five kinds, luck 2-3%. So a large part of these facts already lies in how the word list is arranged.
+- But a plain sum with the word from the word list does not give the answer at the end: 0-9% at normal size (best size: up to 52%, only for languages). So resemblance alone is not shown to be the way either.
+- In Qwen, "France" from the repeat question gives the answer in 67-94% without the late thinkers, except for opposites: there it says the word itself (98%).
+
+*Correction of 40:* "the last thinkers turn it into Paris" does not hold in general.
+
+*What it does NOT show*
+- Which way the AI takes instead: thinkers before layer 21, the fetching itself, or resemblance.
+- That the late thinkers do nothing. In the old wording they are needed, in both AIs.
+- The late thinkers were chosen for capitals. Opposites and past tense are fetched earlier (Qwen stage 16-17), so their last step may lie earlier.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -805,7 +841,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Where is Paris (39, 40): test with rules beforehand and other facts (language, for example) that the late thinkers turn the country into the answer. Give them "France" fetched in a river question together with the usual "capital" part: do they make Paris out of it?
+- Where is Paris (39-42): in the word list the answer is already the nearest one (86-100%). Does the AI use that? Predict per word from the word list alone which facts go wrong, or push a word away from its answer there and see whether the fact disappears. Rule beforehand.
+- Always use at least two wordings before saying anything about "how the AI does it" (41, 42).
 - The brake (35): is the always-on part simply "the stronger, the more it is lowered"? Then we could predict it from the odds alone, and what is left would be the part that knows the sentence.
 - Repeat 32 (habit and special piece of the late group) in SmolLM2.
 - What is in the special piece of thinkers 19 to 22? Can we tell from it which word it lifts, before looking at the answer?
