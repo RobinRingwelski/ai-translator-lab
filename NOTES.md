@@ -550,9 +550,59 @@ By the rule: rarity. But the cleanest comparison had only 60 pairs, so we repeat
 - For the most common words, removing one of these thinkers even helps a little (-4%).
 
 *What it does NOT show*
-- Why. A guess that fits: late in the calculation the model leans towards common words, and these thinkers push towards the special word that fits here. Not tested.
+- Why. A guess that fits (tested in 29 and 30, it failed): late in the calculation the model leans towards common words, and these thinkers push towards the special word that fits here. Not tested.
 - "Rare" is counted in Wikipedia, not in what the model was trained on. We cannot see that.
 - Rare words also differ in other ways, such as length and how surprising they are. We only held certainty equal.
+
+**Experiments 29 to 31: does the AI fall back to common words?**
+
+*The guess from 28:* late in the calculation the model leans towards common words, and thinkers 19 to 22 push towards the special word. *Prediction:* without them it falls back to common words.
+
+*The trap:* disturb a rare answer in any way and the new one is probably more common. So we compared with four other groups of four thinkers, at equal damage (old answer equally common, equal share of the chance lost). 2000 new sentences, any answer. Rules fixed before running: (1) when the answer changes, the new one is more common in at least 2/3 of the cases, (2) and at least twice as common as after equal damage elsewhere.
+
+*29, switched off = the thinkers give their average:*
+
+| Switched off | Answer changed | New one more common |
+|---|---|---|
+| 3-6 | 26% | 58% |
+| 7-10 | 22% | 54% |
+| 11-14 | 23% | 58% |
+| 15-18 | 43% | 74% |
+| 19-22 | 53% | 85% |
+
+3.7 times as common as after equal damage (margin 2.9 to 4.7). Both rules passed. But with nothing instead of the average it was only 63%, so we did not trust it.
+
+*30, is it the average we put in?* "Leaning" = how common the next word is on average, over all chances (log scale, 0 = unchanged). For the first claim the fair average AND nothing had to pass.
+
+| 19-22 give | New one more common | Against equal damage | Leaning | Both rules |
+|---|---|---|---|---|
+| Average of sentences with a common answer | 90% | 5.3 times | +0.57 | pass |
+| Fair average (half common, half rare) | 83% | 3.4 times | +0.40 | pass |
+| Average of sentences with a rare answer | 77% | 1.6 times | +0.24 | fail |
+| Nothing | 63% | 1.6 times | -0.14 | fail |
+
+- "Without these thinkers the model leans to common words": does NOT hold. With nothing, the whole leaning even goes slightly to rarer words.
+- "The average push of these thinkers is towards common words": holds. From nothing to the fair average the leaning moves +0.55, for the other groups at most +0.20 (15-18). This rule was written after seeing the hint in 29, on the same sentences, so it needs new sentences before we lean on it.
+
+*31, does 28 survive this?* 28 also used the average. Again with 819 pairs, rare against at least 10 times as common, equally sure:
+
+| Replaced by | Rare loses | Common loses | Difference |
+|---|---|---|---|
+| Average, common answers | 27% | -2% | 28 points |
+| Fair average | 25% | -1% | 26 points |
+| Average, rare answers | 24% | 0% | 24 points |
+| Nothing | 29% | 6% | 23 points |
+
+It holds in every version. Rare words do rely more on these thinkers. Only our explanation was wrong.
+
+*The new picture (a guess, not tested):* these thinkers do two things. A part that is the same for every sentence pushes towards common words, like a habit. A part that differs per sentence can go against it and lift a rare word. Take away only the second part and the habit wins.
+
+*What it does NOT show*
+- That the two parts are really separate inside the model. We split them by calculation.
+- How the push works. Read straight as words, the average hardly goes with how common a word is (+0.05 and +0.11), so it must work through later steps or in a way we do not read well.
+- "Nothing" is a state the model never meets. It breaks more answers (65%), so that row also contains plain damage.
+
+*Lesson:* "switched off" is not one thing. What we put in its place can create the result. From now on: always at least a fair average and nothing.
 
 **The interface (`interface/`)**
 
@@ -563,7 +613,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Test the guess from 28: without thinkers 19 to 22, does the model fall back to common words? Predict which word it will say instead.
+- Test the new picture from 30 on new sentences: is the part of thinkers 19 to 22 that differs per sentence what makes a rare word win? Put only that part in, or only the average, and predict the result.
 - Repeats: which parts fetch the earlier word? Can we switch that off and predict what the model says instead?
 - Repeat the second run of 12 with a wording that the model really answers.
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
