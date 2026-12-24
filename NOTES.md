@@ -316,6 +316,37 @@ Each layer has 14 "lookers" (attention heads: fetch from earlier words) and 1 "t
 
 *A warning for ourselves:* reading the lookers directly as words showed "Paris" for 90% of the countries, which looked like a ready answer. It was misleading. The same reading favoured the capital equally often whether we asked for the capital or the language (32% both times).
 
+**Experiments 15 and 16: change a stored fact**
+
+*Question:* can we change "France -> Paris" in the weights, and predict what else changes?
+
+*How:* the last step of a thinker is switches x weights = what it adds. We record the switches and solve for the smallest change of the weights: France must add what another country adds, 14 other countries must stay the same. There are 4864 unknowns for 15 equations, so a solution nearly always exists and proves nothing. Only sentences outside the equations count. (That facts can be changed by editing weights is an existing idea. We did not look up how.)
+
+*Prediction from 11 to 14, fixed beforehand:* changed at the last word, the capital changes and the language stays. Changed at the country word, both change. "Changes" = at least 50%, "stays" = at least 80%.
+
+*At the country word, thinkers 0 to 3 (15), 20 pairs:* the other country's answer in 100% of all capital questions and 95-100% of the language questions. Other countries kept their capital in 99%. A random change of the same size: 0%. The prediction held, but:
+- *It is a new name, not a new fact (16).* Asked to repeat the word "France", the changed model says the other country in 100% (12 and 19 pairs). It reads the word as another word.
+- Asked backwards ("Paris is the capital city of"), 14 of 17 still name their own country.
+- So this teaches us little about where the fact is. The equations did do exactly what they were solved for, and it carried over to new sentences.
+
+*At the last word: the prediction failed.*
+- Thinkers 21 to 23 adding what they add for the other country (15): 0% the other capital, even in the taught sentence. Often neither answer. The lookers still bring the old country.
+- Fairer test, one thinker adds the whole difference (16, designed after seeing 15). The taught sentence then works by construction:
+
+| Changed | Taught sentence | New words 1 (3 pairs) | New words 2 (20) | New words 3, question and answer (10) | Language stays (15) | Language stays, new words (19) |
+|---|---|---|---|---|---|---|
+| Thinker 18 | 0% | 0% | 0% | 0% | 93% | 89% |
+| Thinker 20 | 10% | 0% | 0% | 0% | 87% | 84% |
+| Thinker 21 | 100% | 67% | 95% | 0% | 7% | 16% |
+| Thinker 22 | 95% | 0% | 100% | 0% | 27% | 47% |
+
+- Thinkers 21 and 22 carry over to one new wording, but not to the question-and-answer form, and the language answers break. So it is not a clean change of one fact.
+- Thinkers 18 and 20 did not even give the taught answer reliably: the later layers partly undo the change.
+
+*What it does NOT show*
+- That the fact is not in these thinkers. The equations never said that the language must stay the same. With such equations it might.
+- That the fact is in one place. It may be spread over several.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -324,6 +355,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
+- Repeat 16 with equations for several question types (capital in some wordings, language must stay), and judge on types that are left out. Does a clean change of one fact exist?
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
 - Test the hunch about routes with several wordings and equal lengths, decided beforehand.
 - Two checks before we call these ingredients the AI's own: push them, and compare with plain word counting.

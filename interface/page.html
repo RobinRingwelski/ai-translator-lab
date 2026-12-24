@@ -6,33 +6,106 @@
 <title>AI translator lab</title>
 <link rel="icon" href="data:,">
 <style>
-:root { color-scheme: light dark; --ink: light-dark(#1d2430, #e8eaee); --soft: light-dark(#5b6472, #a3abb8);
-  --page: light-dark(#f4f5f7, #14171c); --card: light-dark(#fff, #1d2128); --line: light-dark(#d9dde3, #363c46);
-  --mark: light-dark(#b4510f, #f0a35e); --heat: 214, 106, 30; }
+/* The look of a cyanotype: one blue ink on paper, and its negative at night.
+   Ink strength always means a measured number. Yellow always means the spot chosen for a swap. */
+:root { color-scheme: light dark;
+  --page: light-dark(#f7f9fa, #0a202e); --panel: light-dark(#e3eaee, #12303f); --empty: light-dark(#e6edf0, #16374a);
+  --ink: light-dark(#0a1f2d, #e9f2f5); --soft: light-dark(#435b69, #a5bfcb); --rule: light-dark(#b7c5cd, #325468);
+  --edge: light-dark(#5b7482, #7f9dac); --full: light-dark(#00334f, #dcf0f7); --on-full: light-dark(#fff, #0a202e);
+  --spot: #ffd43b; --on-spot: #0a1f2d; --error: light-dark(#a3201a, #ffaca3);
+  --gauge: Bahnschrift, "DIN Alternate", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --copy: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
-main { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
-h1 { font-size: 24px; margin: 0; } h2 { font-size: 18px; margin: 0 0 4px; }
-p { margin: 0; } .soft { color: var(--soft); font-size: 14px; }
-section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
 [hidden] { display: none !important; }
-textarea, input, select, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 7px; background: var(--page); padding: 8px 11px; }
-textarea { width: 100%; resize: vertical; margin: 8px 0 10px; }
-button { cursor: pointer; } button.main { background: var(--mark); border-color: var(--mark); color: light-dark(#fff, #1d1409); font-weight: 600; }
-button:disabled { opacity: .55; cursor: wait; } input[type=range] { accent-color: var(--mark); padding: 0; vertical-align: middle; } :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
-.error { color: light-dark(#a8261c, #ff9a90); margin-top: 8px; }
-#answer { font-size: 18px; margin: 8px 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; } #answer b { color: var(--mark); }
-.bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) 46px; gap: 10px; align-items: center; font-size: 14px; }
-.bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bar span:last-child { text-align: right; }
-.bar i { display: block; height: 9px; border-radius: 3px; background: var(--mark); min-width: 1px; }
-.scroll { overflow-x: auto; margin: 12px 0; } table { border-collapse: separate; border-spacing: 2px; font-size: 13px; }
-th { font-weight: 500; padding: 3px 7px; white-space: pre; text-align: center; } tbody th { text-align: right; color: var(--soft); position: sticky; left: 0; background: var(--card); }
-td { min-width: 44px; height: 24px; text-align: center; border-radius: 3px; font-variant-numeric: tabular-nums; }
-.steps { padding-left: 20px; margin: 8px 0 0; } .tag { font-size: 13px; color: var(--mark); }
-.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; } .row label { display: grid; gap: 4px; font-size: 14px; }
-.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 14px; } .three .bar { grid-template-columns: 84px minmax(0, 1fr) 42px; }
-.three h3 { font-size: 14px; margin: 0 0 6px; }
-#verdict { font-weight: 600; margin-top: 12px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--copy); }
+main { max-width: 1560px; margin: 0 auto; padding: 20px clamp(16px, 3vw, 44px) 56px; }
+h1, h2, h3, p, ol { margin: 0; }
+h1, h2, h3, button, input, select, textarea, output, table, .words, .specimen, #reading, #verdict { font-family: var(--gauge); }
+h1 { font-size: 17px; font-weight: 600; } h2 { font-size: 21px; font-weight: 600; line-height: 1.25; } h3 { font-size: 15px; font-weight: 600; }
+.soft { color: var(--soft); } .note { max-width: 74ch; }
+.error { color: var(--error); font-weight: 600; } .error:not(:empty) { margin-top: 10px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+textarea, input, select { font-size: 16px; color: inherit; background: var(--page); border: 1px solid var(--edge); border-radius: 0; padding: 7px 10px; }
+button { font-size: 17px; font-weight: 600; color: var(--on-full); background: var(--full); border: 0; border-radius: 0; padding: 10px 24px; min-width: 128px; cursor: pointer; }
+button:hover { background: color-mix(in oklab, var(--full) 85%, var(--page)); }
+button:disabled { background: var(--edge); color: var(--page); cursor: wait; }
+input[type=range], input[type=radio] { accent-color: var(--full); }
+
+header { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: baseline; margin-bottom: 20px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.over { grid-column: 1 / -1; margin-bottom: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 20px; }
+.ask textarea { font-size: 22px; line-height: 1.35; padding: 12px 14px; min-height: 56px; resize: vertical; field-sizing: content; border: 2px solid var(--full); }
+
+#results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+#results[aria-busy=true] { opacity: .5; }
+.specimen { font-size: clamp(20px, 1.9vw, 27px); line-height: 1.42; margin-top: 8px; max-width: 46em; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--soft); }
+.specimen b { font-weight: 600; color: var(--ink); }
+.specimen u { text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+#underlined { margin-top: 10px; } .top { display: grid; gap: 26px; }
+
+.words { list-style: none; padding: 0; margin: 10px 0 8px; font-size: 15px; }
+.words li { display: grid; grid-template-columns: 7em minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; min-height: 26px; }
+.words .word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .words .chance { text-align: right; font-variant-numeric: tabular-nums; }
+.track { height: 10px; background: var(--empty); } .track i { display: block; height: 100%; min-width: 1px; background: var(--full); }
+
+.main { display: grid; gap: 34px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.key { display: flex; align-items: center; gap: 2px; font: 13px var(--gauge); margin-top: 14px; flex-wrap: wrap; }
+.key span { width: 40px; line-height: 22px; text-align: center; } .key em { font-style: normal; margin-left: 10px; color: var(--soft); }
+#reading { font-size: 17px; min-height: 1.4em; margin: 10px 0 4px; line-height: 1.4; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; margin: 4px -3px 12px; padding: 3px; }
+table { border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th { font-weight: 400; padding: 5px 4px; color: var(--soft); } thead th { text-align: center; }
+tbody th, thead th:first-child { position: sticky; left: -3px; z-index: 2; background: var(--page); text-align: left; padding: 0 12px 0 8px; }
+tbody th { color: var(--ink); font-size: 17px; white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+tbody th small { display: inline-block; min-width: 1.9em; font-size: 13px; color: var(--soft); }
+.ink { background: color-mix(in oklab, var(--full) var(--part), var(--empty)); color: light-dark(var(--by-day), var(--by-night)); }
+td { scroll-margin-top: 84px; min-width: 38px; height: 36px; padding: 0; text-align: center; }
+td[aria-disabled=false] { cursor: pointer; } td[aria-disabled=false]:hover { outline: 2px solid var(--edge); }
+th.on, tbody th.on small { background: var(--spot); color: var(--on-spot); }
+td[aria-selected=true], td[aria-selected=true]:hover { outline: 2px solid light-dark(var(--on-spot), var(--spot)); box-shadow: inset 0 0 0 3px light-dark(var(--spot), var(--page)); }
+td:focus-visible { outline: 3px solid var(--ink) !important; outline-offset: 1px; position: relative; z-index: 1; }
+
+.steps { list-style: none; padding: 0; counter-reset: step; margin: 10px 0; max-width: 860px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 2px 8px; padding: 9px 0; border-top: 1px solid var(--rule); }
+.steps li::before { content: counter(step); font-family: var(--gauge); color: var(--soft); } .steps span { font: 600 15px/1.5 var(--gauge); }
+
+.bench { background: var(--panel); padding: 22px; align-self: start; container-type: inline-size; } .bench .track { background: var(--page); }
+.form { display: grid; gap: 18px 36px; margin-top: 16px; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 12px; align-content: start; }
+.controls label { display: grid; gap: 4px; min-width: 0; } .controls select, .controls input { width: 100%; min-width: 0; height: 40px; }
+.controls .stage { grid-column: 1 / -1; } .controls input[type=range] { padding: 0; height: 28px; margin: 0; } .stage output { font-size: 17px; font-weight: 600; }
+#which { background: var(--spot); color: var(--on-spot); font-weight: 600; } #which option { background: var(--page); color: var(--ink); }
+.stage output { background: var(--spot); color: var(--on-spot); padding: 1px 7px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 4px; }
+fieldset label { display: flex; gap: 9px; align-items: center; min-height: 32px; cursor: pointer; } fieldset input { width: 17px; height: 17px; margin: 0; flex: none; }
+.form button { justify-self: start; }
+#outcome { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--ink); }
+#verdict { font-size: 19px; font-weight: 600; line-height: 1.35; }
+#compare { display: grid; gap: 16px 30px; margin: 16px 0 6px; } #compare h3 { overflow-wrap: anywhere; } #compare .words { margin: 4px 0 0; }
+
+@container (min-width: 640px) {
+  .form { grid-template-columns: 1fr 1fr; } #compare { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+  #compare .words li { grid-template-columns: 5.4em minmax(0, 1fr) 3em; }
+}
+@media (min-width: 760px) { .top { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; } }
+@media (min-width: 1240px) {
+  .top, #results { grid-template-columns: minmax(0, 1fr) 384px; column-gap: 44px; } .top { grid-column: 1 / -1; }
+  .top > :last-child { padding: 0 22px; }
+}
+@media (min-width: 1240px) and (min-height: 860px) { .bench { position: sticky; top: 16px; } }
+/* The table fits from here on, so its stage numbers and the exact reading can stay in view. */
+@media (min-width: 800px) {
+  .scroll { overflow: visible; } .sideways { display: none; }
+  #reading { position: sticky; top: 0; z-index: 4; background: var(--page); height: 36px; line-height: 36px; margin: 6px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  thead th, thead th:first-child { position: sticky; top: 36px; z-index: 3; background: var(--page); } thead th.on { background: var(--spot); }
+}
+@media (max-width: 560px) {
+  #reading { min-height: 2.8em; } .key em { margin: 4px 0 0; }
+  .ask { grid-template-columns: minmax(0, 1fr); } .ask textarea { font-size: 20px; } .bench { margin: 0 -16px; padding: 22px 16px; }
+  .steps li { grid-template-columns: 1.6em minmax(0, 1fr); } .steps span { grid-column: 2; } tbody th { max-width: 124px; }
+}
+@media (forced-colors: active) { .track { border: 1px solid; } .track i { background: CanvasText; forced-color-adjust: none; } td[aria-selected=true] { outline-color: Highlight; } th.on { text-decoration: underline; } }
 </style>
 </head>
 <body>
@@ -43,99 +116,194 @@ td { min-width: 44px; height: 24px; text-align: center; border-radius: 3px; font
 </header>
 
 <section>
-  <label for="prompt"><h2>Your prompt</h2></label>
-  <textarea id="prompt" rows="2">The capital city of France is called</textarea>
-  <button class="main" id="run">Run</button>
+  <div class="ask">
+    <div class="over"><label for="prompt"><h2>Your prompt</h2></label> <span class="soft" id="keys">Enter runs it. Shift + Enter makes a new line.</span></div>
+    <textarea id="prompt" rows="1" spellcheck="false" aria-describedby="keys">The capital city of France is called</textarea>
+    <button id="run">Run</button>
+  </div>
   <p class="error" id="runError" role="alert"></p>
 </section>
 
-<div id="results" hidden style="display:grid;gap:18px;grid-template-columns:minmax(0,1fr)">
-<section>
-  <h2>The AI's answer</h2>
-  <p id="answer" aria-live="polite"></p>
-  <p class="soft">What it considered for the very next word:</p>
-  <div id="next"></div>
-</section>
-
-<section>
-  <h2>Which words does the answer depend on?</h2>
-  <p class="soft">We blank out one word at one stage and look at the first word of the answer. 100 means its chance disappears completely, 0 means its chance did not drop. The AI works from top to bottom. A long word can be split into pieces.</p>
-  <div class="scroll"><table id="inside"></table></div>
-  <p class="soft">Near the end mostly the last word matters, because the next word is always read from there. Blanking a word is a rough tool: it shows that a word matters, not why.</p>
-</section>
-
-<section>
-  <h2>What do we know about this?</h2>
-  <div id="known"></div>
-</section>
-
-<section>
-  <h2>Change a word inside the AI</h2>
-  <p class="soft">The prompt stays the same. We only replace what the AI holds for one word, at the stage you choose. Predict first, then try.</p>
-  <div class="row">
-    <label>Replace <select id="which"></select></label>
-    <label>with <input id="word" size="12" value="Germany"></label>
-    <label>at stage <span><input id="stage" type="range" min="0" max="23" value="12"> <output id="stageOut">12</output></span></label>
-    <label>I predict the AI will
-      <select id="guess"><option value="">choose</option><option value="same">keep its own answer</option><option value="other">give the other word's answer</option><option value="else">say something else</option></select></label>
-    <button class="main" id="swap">Swap</button>
+<div id="results" hidden>
+  <div class="top">
+    <section>
+      <h2>The AI's answer</h2>
+      <p id="answer" class="specimen" aria-live="polite"></p>
+      <p class="soft" id="underlined">Underlined: the first piece of the answer. The table measures this piece.</p>
+    </section>
+    <section>
+      <h2>Considered for the next word</h2>
+      <ul id="next" class="words"></ul>
+      <p class="soft">A full bar would be 100%.</p>
+    </section>
   </div>
-  <p class="error" id="swapError" role="alert"></p>
-  <p id="verdict" aria-live="polite"></p>
-  <div class="three" id="compare"></div>
-</section>
+
+  <div class="main">
+    <section>
+      <h2 id="insideTitle">Which words does the answer depend on?</h2>
+      <p class="soft note">We blank out one word at one stage and look at the first word of the answer. 100 means its chance disappears completely, 0 means its chance did not drop. The AI works from left to right, stage by stage. A long word can be split into pieces.</p>
+      <div class="key" id="key"></div>
+      <p class="soft sideways">Scroll the table sideways for the later stages.</p>
+      <p id="reading"></p>
+      <div class="scroll"><table id="inside" role="grid" aria-labelledby="insideTitle"></table></div>
+      <p class="soft note">Choose a cell to use its word and stage in the swap. Near the end mostly the last word matters, because the next word is always read from there. Blanking a word is a rough tool: it shows that a word matters, not why.</p>
+    </section>
+    <section>
+      <h2>What do we know about this?</h2>
+      <div id="known"></div>
+    </section>
+  </div>
+
+  <section class="bench">
+    <h2>Change a word inside the AI</h2>
+    <p class="soft note">The prompt stays the same. We only replace what the AI holds for one word, at the stage you choose. Predict first, then try.</p>
+    <div class="form">
+      <div class="controls">
+        <label>Replace <select id="which"></select></label>
+        <label>with <input id="word" value="Germany" autocomplete="off" spellcheck="false"></label>
+        <label class="stage"><span>at stage <output id="stageOut" for="stage">12</output></span> <input id="stage" type="range" min="0" max="23" value="12"></label>
+      </div>
+      <fieldset id="guess">
+        <legend>I predict the AI will</legend>
+        <label><input type="radio" name="guess" value="same">keep its own answer</label>
+        <label><input type="radio" name="guess" value="other">give the other word's answer</label>
+        <label><input type="radio" name="guess" value="else">say something else</label>
+      </fieldset>
+      <button id="swap">Swap</button>
+    </div>
+    <p class="error" id="swapError" role="alert"></p>
+    <div aria-live="polite"><div id="outcome" hidden>
+      <p id="verdict"></p>
+      <p class="soft" id="done"></p>
+      <div id="compare"></div>
+      <p class="soft">The four most likely next words. A full bar would be 100%.</p>
+    </div></div>
+  </section>
 </div>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
-let current = "";
+let current = "", shown = null;  // the prompt and the measurements now on the page
 
 function make(tag, text, parent) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; parent?.append(e); return e; }
 function visible(word) {
   if (/^\s*_+$/.test(word)) return "(blank line)";
   return word.trim() || (word.includes("\n") ? "(new line)" : "(space)");
 }
+const piece = word => word === "" ? "·" : visible(word);  // empty: a letter whose text sits in a later piece
 function bars(list, parent) {
   parent.replaceChildren();
   for (const { word, chance } of list) {
-    const row = make("div", undefined, parent); row.className = "bar";
-    make("span", visible(word), row).title = JSON.stringify(word);
-    make("i", undefined, make("div", undefined, row)).style.width = chance * 100 + "%";
-    make("span", (chance * 100).toFixed(chance < .1 ? 1 : 0) + "%", row);
+    const row = make("li", undefined, parent), name = make("span", visible(word), row);
+    name.className = "word"; name.title = JSON.stringify(word);
+    const track = make("div", undefined, row); track.className = "track";
+    make("i", undefined, track).style.width = chance * 100 + "%";
+    make("span", (chance * 100).toFixed(chance < .1 ? 1 : 0) + "%", row).className = "chance";
   }
 }
+// One fixed scale for every cell and every prompt. The number turns light or dark where that reads best.
+function ink(cell, x) {
+  cell.className = "ink";
+  cell.style.setProperty("--part", x * 100 + "%");
+  cell.style.setProperty("--by-day", x > .59 ? "#fff" : x < .005 ? "var(--soft)" : "#000");
+  cell.style.setProperty("--by-night", x > .39 ? "#000" : x < .005 ? "var(--soft)" : "#fff");
+}
 async function ask(path, body) {
-  let reply;
+  let reply, data;
   try { reply = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
   catch { throw new Error("No contact with the program. Is it still running?"); }
-  const data = await reply.json();
+  try { data = await reply.json(); } catch { throw new Error("The program gave an answer this page could not read."); }
   if (!reply.ok) throw new Error(data.error);
   return data;
 }
 async function busy(button, error, work) {
-  const label = button.textContent;
-  button.disabled = true; button.textContent = "Working..."; error.textContent = "";
+  const label = button.textContent, focused = document.activeElement === button;
+  $("run").disabled = $("swap").disabled = true;  // one at a time, so an answer never lands under another prompt
+  button.textContent = "Working..."; error.textContent = "";
   try { await work(); } catch (e) { error.textContent = e.message; }
-  button.disabled = false; button.textContent = label;
+  $("run").disabled = $("swap").disabled = false; button.textContent = label;
+  if (focused && document.activeElement === document.body) button.focus();
 }
 
+for (const x of [0, .25, .5, .75, 1]) ink(make("span", x * 100, $("key")), x);
+make("em", "The same colour scale for every cell and every prompt.", $("key"));
+
+/* ---- the table: one row per word, one column per stage ---- */
+const cellAt = (word, column) => $("inside").tBodies[0]?.rows[word]?.cells[column + 1];
+function read(word, stage) {
+  const column = shown.stages.indexOf(stage), name = piece(shown.words[word].text);
+  if (column < 0) { $("reading").textContent = `“${name}”, stage ${stage}: this stage is not in the table. You can still swap there.`; return; }
+  const x = shown.inside[column][word], first = visible(shown.next[0].word);
+  $("reading").textContent = `“${name}” blanked at stage ${stage}: “${first}” ` + (x ? `loses ${(x * 100).toFixed(1)}% of its chance.` : "does not lose any of its chance.");
+}
+const readChosen = () => { if (shown && $("which").value !== "") read(+$("which").value, +$("stage").value); else $("reading").textContent = ""; };
+function mark() {
+  $("stageOut").textContent = $("stage").value;
+  if (!shown) return;
+  const table = $("inside"), word = $("which").value === "" ? -1 : +$("which").value, column = shown.stages.indexOf(+$("stage").value);
+  table.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
+  table.querySelectorAll("[aria-selected=true]").forEach(e => e.setAttribute("aria-selected", "false"));
+  table.tBodies[0].rows[word]?.cells[0].classList.add("on");
+  if (column >= 0) table.tHead.rows[0].cells[column + 1].classList.add("on");
+  if (word >= 0 && column >= 0) { const cell = cellAt(word, column); cell.setAttribute("aria-selected", "true"); tabTo(cell); }
+  readChosen();
+}
+function tabTo(cell) { $("inside").querySelectorAll("td[tabindex='0']").forEach(e => e.tabIndex = -1); cell.tabIndex = 0; }
+const place = target => { const c = target.closest?.("td"); return c && { cell: c, word: c.parentNode.sectionRowIndex, column: c.cellIndex - 1 }; };
+function choose(at) {
+  if (!at || at.cell.getAttribute("aria-disabled") === "true") return;
+  $("which").value = at.word; $("stage").value = shown.stages[at.column]; mark();
+}
+function draw(r) {
+  const table = $("inside"); table.replaceChildren();
+  const head = make("tr", undefined, make("thead", undefined, table)); make("th", "Stage", head).scope = "row";
+  r.stages.forEach(s => make("th", s, head).scope = "col");
+  const body = make("tbody", undefined, table);
+  r.words.forEach((w, i) => {
+    const line = make("tr", undefined, body), name = make("th", undefined, line);
+    name.scope = "row"; name.title = JSON.stringify(w.text); make("small", i + 1, name); name.append(piece(w.text));
+    r.inside.forEach(row => {
+      const c = make("td", Math.round(row[i] * 100), line); ink(c, row[i]);
+      c.tabIndex = -1; c.setAttribute("aria-selected", "false"); c.setAttribute("aria-disabled", String(!w.text.trim()));
+    });
+  });
+  cellAt(0, 0).tabIndex = 0;
+}
+$("inside").onclick = e => choose(place(e.target));
+$("inside").onmouseover = e => { const at = place(e.target); if (at) read(at.word, shown.stages[at.column]); };
+$("inside").addEventListener("focusin", $("inside").onmouseover);
+$("inside").onmouseleave = readChosen;
+$("inside").addEventListener("focusout", readChosen);
+$("inside").onkeydown = e => {
+  const at = place(e.target); if (!at || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); return choose(at); }
+  const last = shown.stages.length - 1;
+  const to = { ArrowUp: [at.word - 1, at.column], ArrowDown: [at.word + 1, at.column], ArrowLeft: [at.word, Math.max(0, at.column - 1)],
+    ArrowRight: [at.word, Math.min(last, at.column + 1)], Home: [at.word, 0], End: [at.word, last] }[e.key];
+  if (!to) return;
+  e.preventDefault();
+  const next = cellAt(...to); if (next) { tabTo(next); next.focus(); }
+};
+
+/* ---- run a prompt ---- */
 $("run").onclick = () => busy($("run"), $("runError"), async () => {
   const prompt = $("prompt").value;
-  const r = await ask("/look", { prompt });
-  current = prompt;
+  $("results").setAttribute("aria-busy", "true");
+  let r; try { r = await ask("/look", { prompt }); } finally { $("results").removeAttribute("aria-busy"); }
+  current = prompt; shown = r;
   $("results").hidden = false;
-  $("answer").replaceChildren(prompt); make("b", r.answer, $("answer"));
-  bars(r.next, $("next"));
 
-  const table = $("inside"); table.replaceChildren();
-  const head = make("tr", undefined, make("thead", undefined, table)); make("th", "stage", head);
-  r.words.forEach(w => make("th", w.text.trim() || "·", head));
-  const body = make("tbody", undefined, table);
-  r.inside.forEach((row, i) => {
-    const line = make("tr", undefined, body); make("th", r.stages[i], line);
-    row.forEach(x => { const c = make("td", Math.round(x * 100), line); c.style.background = `rgba(var(--heat), ${(x * .75).toFixed(2)})`; });
-  });
+  const first = r.next[0].word, starts = first.trim() !== "" && r.answer.startsWith(first);
+  $("answer").replaceChildren(prompt);
+  const answer = make("b", undefined, $("answer"));
+  if (starts) {
+    const gap = first.length - first.trimStart().length;
+    answer.append(first.slice(0, gap)); make("u", first.slice(gap), answer); answer.append(r.answer.slice(first.length));
+  } else answer.append(r.answer);
+  $("underlined").hidden = !starts;
+  bars(r.next, $("next"));
+  draw(r);
 
   const known = $("known"); known.replaceChildren();
   if (r.studied) {
@@ -144,32 +312,40 @@ $("run").onclick = () => busy($("run"), $("runError"), async () => {
       ["The last word already holds what is asked: a capital.", "tested"],
       ["Late in the calculation it fetches which country it is. Not the finished answer yet.", "tested"],
       ["The last layers combine the two into an answer.", "how: not understood"]]) {
-      const item = make("li", text + " ", list); make("span", "[" + tag + "]", item).className = "tag";
+      const item = make("li", undefined, list); make("div", text, item); make("span", tag, item);
     }
     make("p", "Tested on a group of up to 30 countries together, not on this country in particular.", known).className = "soft";
-  } else make("p", "Not studied. The table above is measured for your prompt, but we have no tested explanation for this kind of text.", known);
+  } else make("p", "Not studied. The table above is measured for your prompt, but we have no tested explanation for this kind of text.", known).className = "note";
 
   const which = $("which"); which.replaceChildren();
-  r.words.forEach((w, i) => { if (w.text.trim()) make("option", w.text.trim(), which).value = i; });
+  r.words.forEach((w, i) => { if (w.text.trim()) make("option", `${i + 1}  ${piece(w.text)}`, which).value = i; });
   const early = r.inside[1].slice(1, -1);  // suggest the word that matters most early on
   if (early.length) which.value = early.indexOf(Math.max(...early)) + 1;
-  $("verdict").textContent = ""; $("swapError").textContent = ""; $("compare").replaceChildren();
+  if (which.selectedIndex < 0) which.selectedIndex = 0;
+  $("swapError").textContent = ""; $("outcome").hidden = true;
+  mark();
 });
+$("prompt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!$("run").disabled) $("run").click(); } };
 
-$("stage").oninput = () => $("stageOut").textContent = $("stage").value;
-$("prompt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!$("run").disabled) $("run").click(); } };
-
+/* ---- swap a word ---- */
+$("stage").oninput = $("which").onchange = mark;
+$("word").onkeydown = e => { if (e.key === "Enter" && !e.isComposing && !$("swap").disabled) $("swap").click(); };
 $("swap").onclick = () => busy($("swap"), $("swapError"), async () => {
-  $("verdict").textContent = ""; $("compare").replaceChildren();
-  const guess = $("guess").value;
+  $("outcome").hidden = true;
+  const guess = document.querySelector("[name=guess]:checked")?.value;
   if (!guess) throw new Error("Choose your prediction first. That is what makes it a test.");
-  const r = await ask("/swap", { prompt: current, position: +$("which").value, word: $("word").value, stage: +$("stage").value });
+  const position = +$("which").value, word = $("word").value, stage = +$("stage").value;
+  const r = await ask("/swap", { prompt: current, position, word, stage });
   const said = { same: "It kept its own answer.", other: "It gave the other word's answer.", else: "It said something else.",
     tie: "Both words lead to the same first word, so this swap cannot tell us anything." }[r.outcome];
   $("verdict").textContent = r.outcome === "tie" ? said : said + (guess === r.outcome ? " Your prediction was right." : " Your prediction was wrong.");
+  $("done").textContent = `Swapped “${piece(shown.words[position].text)}” (word ${position + 1}) for “${word.trim()}” at stage ${stage}.`;
+  $("compare").replaceChildren();
   for (const [title, list] of [["Untouched", r.before], ["After the swap", r.after], ["If you had typed: " + r.other_prompt, r.other]]) {
-    const box = make("div", undefined, $("compare")); make("h3", title, box); bars(list.slice(0, 4), make("div", undefined, box));
+    const box = make("div", undefined, $("compare")); make("h3", title, box);
+    const rows = make("ul", undefined, box); rows.className = "words"; bars(list.slice(0, 4), rows);
   }
+  $("outcome").hidden = false;
 });
 </script>
 </body>
