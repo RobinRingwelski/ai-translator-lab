@@ -832,6 +832,39 @@ In Qwen most answers are there before them in this wording.
 - That the late thinkers do nothing. In the old wording they are needed, in both AIs.
 - The late thinkers were chosen for capitals. Opposites and past tense are fetched earlier (Qwen stage 16-17), so their last step may lie earlier.
 
+**Experiments 43 and 44: does the AI use the word map?**
+
+*The guess from 42:* in the word list France lies closest to Paris. If the AI uses that, moving France should move the fact. The list is used at the start (word to numbers) and at the end (reading the answer out). Five kinds of facts, two wordings, rules beforehand on the averages. Moves are the smallest that do the job.
+
+| Average over the kinds, with / without examples | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. France no nearer to Paris than to other capitals: facts lost (bar 50%) | 21% / 47%: NOT true | 22% / 35%: NOT true |
+| 2. France as near to Berlin as it was to Paris: says Berlin (bar 50%) | 46% / 38%: NOT true | 46% / 44%: NOT true |
+| 3. After 2 the word is still recognised (bar 75%) | 53% / 55%: NOT true | 51% / 50%: NOT true |
+| 4. End, Paris's entry without its France part: facts lost (bar 50%, other direction at most half) | 81% / 96%: true | 80% / 84%: true |
+
+By our rule the start is "partly" used. The average hides two groups, the same in both AIs and both wordings:
+- *Capitals and opposites:* after rule 2's move the word is still recognised (82-100%), and the other answer comes in only 0-6%. Capitals lost when moved away: 2-10%. The nearness is NOT used at the start here.
+- *Language, past tense, plural:* the other answer comes in 61-89%. But the word itself has become the other word: the repeat question then says "Germany" in 53-87%. French is so close to France that moving it moves the country. So this says nothing about using the map.
+
+*44, doubts about rule 4 (afterwards):* to say Paris, the last word must point towards Paris's entry, so taking out any piece might break it. Fair comparison: a random direction that reaches just as far into Paris's entry.
+
+| Lost at the end: France part / random part of the same size | Qwen, with / without examples | SmolLM2, with / without examples |
+|---|---|---|
+| Capital | 76 / 23%, 90 / 48% | 77 / 22%, 82 / 28% |
+| Language | 94 / 63%, 100 / 89% | 97 / 74%, 92 / 76% |
+| Opposite | 40 / 33%, 100 / 74% | 30 / 38%, 49 / 45% |
+| Past tense | 98 / 77%, skipped | 98 / 75%, 100 / 90% |
+| Plural | 97 / 91%, 92 / 87% | 97 / 94%, 96 / 94% |
+
+So the comparison in rule 4 was too easy. Rule 4 is no general support for the map. For capitals a clear difference remains: the last word also holds France itself (nearness 0.20-0.25, where 0.06-0.09 would follow from Paris alone), and that helps Paris to win.
+
+*The picture now for capitals:* the word goes in as France, and where it lies on the map does not matter there. At the end the last word still holds a good deal of France, and because Paris's entry contains some France, that gives Paris a push. It is a help, not the whole answer: what puts the rest of Paris there is still open.
+
+*What it does NOT show*
+- That the push from France is enough. 42 already showed that a plain sum is not.
+- That the start of the map is never used. A move that leaves the word itself alone was only possible for capitals and opposites.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -841,7 +874,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Where is Paris (39-42): in the word list the answer is already the nearest one (86-100%). Does the AI use that? Predict per word from the word list alone which facts go wrong, or push a word away from its answer there and see whether the fact disappears. Rule beforehand.
+- Where is Paris (39-44): at the end the last word holds France, some of Paris that does not come from France, and "a capital". Split Paris's score into these three parts for every country, and find which steps bring the part that is neither. Two wordings, rule beforehand.
+- Compare taking something out with a random piece that reaches equally far into the ANSWER, not only with one of the same size (44).
 - Always use at least two wordings before saying anything about "how the AI does it" (41, 42).
 - The brake (35): is the always-on part simply "the stronger, the more it is lowered"? Then we could predict it from the odds alone, and what is left would be the part that knows the sentence.
 - Repeat 32 (habit and special piece of the late group) in SmolLM2.
