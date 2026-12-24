@@ -38,6 +38,31 @@ def record(texts, how="average", net=None):
     return torch.stack(picked).to(device)
 
 
+@torch.no_grad()
+def record_stage(texts, stage, batch=32):
+    """Like record(), for many texts but only one stage: [text, number].
+
+    Runs only the layers it needs. Texts of similar length go together.
+    """
+    layers = model.model.layers
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    out = [None] * len(texts)
+    try:
+        # One layer extra: the last stage gets rescaled, so ours must not be last.
+        model.model.layers = layers[: stage + 1]
+        for at in range(0, len(order), batch):
+            part = order[at : at + batch]
+            rows = [[START] + tokenizer(texts[i]).input_ids for i in part]
+            longest = max(map(len, rows))
+            ids = torch.tensor([r + [START] * (longest - len(r)) for r in rows], device=device)
+            held = model.model(ids, output_hidden_states=True, use_cache=False).hidden_states[stage]
+            for i, r, h in zip(part, rows, held):
+                out[i] = h[1 : len(r)].mean(0)
+    finally:
+        model.model.layers = layers
+    return torch.stack(out)
+
+
 # Small words that exist in only one of the two languages.
 GERMAN = set("der das und ist nicht ein eine einen einem einer ich er sie wir mit auf für von zu im den dem "
              "sich auch aber wie es haben wurde sind mein meine ihre seine wenn dass bei oder nach".split())

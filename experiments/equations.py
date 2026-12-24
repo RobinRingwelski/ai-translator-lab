@@ -33,17 +33,17 @@ def amounts(x, parts, sparsity, steps=200, start=None):
     return a
 
 
-def solve(x, k, sparsity, seed=0, rounds=150):
+def solve(x, k, sparsity, seed=0, rounds=150, starts=STARTS):
     """Solve for ingredients from several random starts. Returns them and each start's error."""
     gen = torch.Generator().manual_seed(seed)
-    parts = normalize(torch.randn(STARTS, k, len(x), generator=gen) @ x, dim=-1)
+    parts = normalize(torch.randn(starts, k, len(x), generator=gen).to(x.device) @ x, dim=-1)
     a = None
     for _ in range(rounds):
         a = amounts(x, parts, sparsity, 20, a)
-        parts = torch.linalg.solve(a.mT @ a + 1e-4 * torch.eye(k), a.mT @ x)
+        parts = torch.linalg.solve(a.mT @ a + 1e-4 * torch.eye(k, device=x.device), a.mT @ x)
         size = parts.norm(dim=-1, keepdim=True)
         # An unused ingredient gets a fresh random guess.
-        fresh = normalize(torch.randn(STARTS, k, len(x), generator=gen) @ x, dim=-1)
+        fresh = normalize(torch.randn(starts, k, len(x), generator=gen).to(x.device) @ x, dim=-1)
         parts = torch.where(size > 1e-6, parts / size.clamp(min=1e-6), fresh)
         a = a * size.mT
     a = amounts(x, parts, sparsity)

@@ -153,8 +153,37 @@ The theory, in the human's words: the numbers and calculations should be interpr
 - The pushed text is poor and loops, and strong pushes invent words.
 - The English word list was written after seeing some output. It also counts the German word "war" (was) as English war, so the English war column is too high.
 
+**Fourth experiment: ordinary text (failed, and worth it)**
+
+Same maths, on text nobody here chose: 3,000 Wikipedia sentences (WikiText-2) to solve, 3,000 from other articles to test. Stage 6, 64 ingredients, fixed beforehand.
+
+*The blind quiz (`08_ordinary_text.py`, names in `08_names.md`)*
+- Claude named 18 ingredients from examples, without knowing that 6 chosen at random were fake (solved from scrambled numbers). Then Claude used only the names to pick which 3 of 6 new sentences contained each one.
+- Real ingredients: 32 of 36 right (89%). Fake ones: 15 of 18 right (83%). Guessing: 50%.
+- So being able to name an ingredient proves nothing. Fake ones can be named almost as well. Without the fakes this would have looked like a success.
+- Claude suspected 7 fakes while naming; 4 of them were fake, and it missed 2.
+- We did not push these ingredients, because there was no claim left to test.
+
+*Why it failed (`09_why_it_failed.py`)*
+- A few tokens hold enormous numbers: 6 of 42,390 are over 10 times the typical size (the largest 1516, typical 13). All 6 were the first token of a sentence, such as "Only" and "Along". They drown the sentence average.
+- The solution was not repeatable. A second random start found 2% of the same ingredients (in 08).
+- When every token counts equally, 1,500 sentences:
+
+| Ingredients | Found again, real | Found again, scrambled |
+|---|---|---|
+| 16 | 81% | 19% |
+| 64 | 5% | 0% |
+
+- So with that fix and fewer ingredients, the maths does settle on something repeatable. We have NOT checked yet whether those 16 mean anything.
+- Our own 208 sentences have no such giant tokens (largest 18), so experiments 02 to 07 are not affected.
+
+*Lessons*
+- Always look at the sizes of the numbers before averaging.
+- Always put fakes in a naming test.
+- Check that a second start finds the same thing before giving anything a name.
+
 **Ideas for later**
-- Run the same maths on ordinary text we did not choose. Does it find ingredients we can name before checking them?
+- Redo the blind quiz with equal tokens and 16 ingredients. The bar: clearly better than the fakes, not just better than guessing.
 - What is in the unexplained 71%?
 - The calculating: can we predict an ingredient at one stage from the ingredients at the stage before?
 - Where does the model keep who does what to whom? Averages and the last token both miss it. Look at the separate words instead: what differs on "Hund" when the dog bites and when it is bitten?

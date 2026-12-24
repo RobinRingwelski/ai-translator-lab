@@ -10,6 +10,7 @@ This is an open exploration. There is no fixed route, method, model or finish li
 
 The human brings ideas, analogies and hunches, often loose ones. Claude turns them into something we can try, writes the code, runs it and explains what happened in plain language. The human is an experienced .NET developer, new to machine learning.
 
+- Keep the human in the loop. "Build it" does not mean everything is understood. Before building, explain in plain words what we will test, why, and what each outcome would mean. Afterwards, explain what was done and what came out, without assuming the code was read.
 - Take rough ideas seriously. Find the strongest version of an idea and try it.
 - Start small and fast. A quick experiment beats a long plan.
 - Bring your own ideas too, including strange ones. Offer them as options; the human picks the direction.
