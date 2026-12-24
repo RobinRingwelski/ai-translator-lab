@@ -36,11 +36,43 @@ Same 20 everyday sentences in six languages. Surprise in bits per sentence; lowe
 - Limits: only 20 simple sentences, translated by Claude and not checked by a native speaker. Languages need different numbers of words, so small differences between them mean little. Always taking the top guess also encourages loops.
 - Decision: use German vs English, because the human reads German and can judge the output.
 
-**First experiment (planned, not run)**
-- Question: is there a combination of internal numbers that separates German from English text with the same meaning?
-- Check 1: does it beat random combinations?
-- Check 2: does it work on sentences we have not used?
-- Check 3: if we push that combination up or down, does the model switch language?
+**First experiment: German vs English (done)**
+
+Question: is there a combination of internal numbers that means "German"?
+
+The recipe: average the 896 numbers over 20 German sentences, subtract the average over the same sentences in English. One recipe per stage. (This way of finding a combination already exists.)
+
+*Reading (`02_read_german.py`), tested on 20 new pairs*
+- The recipe sorts 100% correctly at stages 1-24, and 95% at stage 0.
+- That alone proves little. Random recipes typically get 62-88%, and the best 5% get 82-100%, highest in the late stages.
+- Surprise, and against our first hunch: one single number, chosen on the first sentences, often does as well (100% at stages 2, 3 and 16-24).
+- It is not just "not English". On a scale where English = 0 and German = 1, in the middle stages Danish lands near 0.8, French and Spanish at 0.5-0.6, and Chinese near 0.1.
+
+*Pushing (`03_push_german.py`), tested on 10 new openings per language*
+
+Setting chosen on 8 other openings: stage 6, strength 1 (the average German-English gap).
+
+| Push, all the same size | English openings that turned German |
+|---|---|
+| None | 0 of 10 |
+| German recipe | 9 of 10 |
+| Random | 0 of 100 |
+| Mixed-up labels | 0 of 100 |
+| Best single number | 0 of 10 |
+
+- Pushed backwards, 9 of 10 German openings continued in English; the other gave only digits. Random pushes: 0 of 100.
+- So a single number can be enough to READ the language, but the one we tried was not enough to CHANGE it. The combination was.
+- Too strong a push breaks it: at strength 4, most stages gave no German at all.
+
+*What we can say:* at stage 6 of this model, this combination controls which language it writes in, on the openings we tried.
+
+*Limits*
+- One model, 10 openings per language, short continuations, always the top guess.
+- Language is judged by counting small common words: 0 wrong and 4 unclear on 80 known sentences. The one "failure" was a multiple-choice text where the letter "A." counted as an English word.
+- Only one single number was tried, at one stage. Others might work.
+- The pushed German is clumsy, like the model's normal German.
 
 **Ideas for later**
-- None yet.
+- Does the meaning survive the switch? Some pushed texts stayed on topic (war, old man and old woman). Not measured. If language can be removed, is what is left the meaning?
+- How few numbers does the recipe need before the switch stops working?
+- Does a stronger or different mix give Danish, which sits close to German?
