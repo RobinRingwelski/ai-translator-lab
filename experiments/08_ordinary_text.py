@@ -27,10 +27,12 @@ from pathlib import Path
 
 import torch
 
+from which_model import SAVES
+
 STAGE, INGREDIENTS, SPARSITY, SENTENCES = 6, 64, 0.05, 3000
 REAL, FAKE = 12, 6
 DATA = Path(__file__).resolve().parent.parent / "data"
-SAVED = DATA / "ordinary_text.pt"
+SAVED = SAVES / "ordinary_text.pt"
 sys.stdout.reconfigure(encoding="utf-8")
 
 

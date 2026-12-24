@@ -12,16 +12,16 @@ Run from the project folder (after 08 ... solve):
     .venv/Scripts/python.exe experiments/09_why_it_failed.py
 """
 
-from pathlib import Path
 
 import torch
 from torch.nn.functional import normalize
 
 from equations import SPARSITY, answer_key, solve
 from lab import START, device, model, tokenizer
+from which_model import SAVES
 
 STAGE, COUNT = 6, 1500
-saved = torch.load(Path(__file__).resolve().parent.parent / "data" / "ordinary_text.pt")
+saved = torch.load(SAVES / "ordinary_text.pt")
 texts = sorted((t for _, t in saved["old"][:COUNT]), key=len)
 
 plain, equal, sizes, words = [], [], [], []

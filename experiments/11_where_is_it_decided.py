@@ -30,14 +30,12 @@ Run from the project folder, about 20 seconds per family, then the summary:
 
 import random
 import sys
-from pathlib import Path
 
 import torch
 from torch.nn.functional import normalize
 
 from lab import STAGES, carry_on, device, read, swapped, tokenizer
-
-DATA = Path(__file__).resolve().parent.parent / "data"
+from which_model import SAVES as DATA
 
 PAIRS = 40
 FAMILIES = {

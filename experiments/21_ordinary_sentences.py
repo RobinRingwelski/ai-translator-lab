@@ -36,7 +36,7 @@ from blank import handover, kept_without, kind_of_answer
 from lab import STAGES, device, read, tokenizer
 
 LENGTH, SENTENCES, BATCH, LEAST = 24, 480, 32, 0.2
-SAVED = importlib.import_module("08_ordinary_text").DATA / "ordinary_sentences.pt"
+SAVED = importlib.import_module("08_ordinary_text").SAVES / "ordinary_sentences.pt"
 
 
 def choose():

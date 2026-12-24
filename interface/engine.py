@@ -12,10 +12,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "experiments"))
 
 from lab import STAGES, carry_on, device, model, read, swapped, tokenizer
 from sentences import NEW_ENGLISH, NEW_GERMAN, plain
+from which_model import DEFAULT, NAME
 
 MAX_PIECES = 60
 SHOWN_STAGES = [*range(0, STAGES, 2), STAGES - 1]
-# Our explanation was only tested for this question and these countries (experiments 13 and 14).
+# Our explanation was only tested for this question, these countries (experiments 13 and 14) and this AI.
 COUNTRIES = importlib.import_module("13_open_the_last_step").COUNTRIES.split()
 STUDIED = re.compile(f"The capital city of ({'|'.join(COUNTRIES)}) is called")
 
@@ -97,7 +98,7 @@ def measure(prompt):
         "next": top(chance[0]),
         "stages": SHOWN_STAGES,
         "inside": inside,
-        "studied": bool(STUDIED.fullmatch(prompt.strip())),
+        "studied": NAME == DEFAULT and bool(STUDIED.fullmatch(prompt.strip())),
     }
 
 

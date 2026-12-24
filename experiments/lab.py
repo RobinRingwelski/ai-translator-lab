@@ -2,20 +2,38 @@
 
 import re
 import sys
-from pathlib import Path
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.utils import logging
 
-MODEL = Path(__file__).resolve().parent.parent / "models" / "Qwen2.5-0.5B"
+from which_model import MODEL
+
+if not MODEL.is_dir():  # or transformers would go and look for it on the internet
+    raise FileNotFoundError(f"There is no model in {MODEL}. See Setup in README.md.")
 
 sys.stdout.reconfigure(encoding="utf-8")
 logging.disable_progress_bar()
 device = "cuda" if torch.cuda.is_available() else "cpu"
 tokenizer = AutoTokenizer.from_pretrained(MODEL)
 model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float32).to(device).eval()
-START = tokenizer.convert_tokens_to_ids("<|endoftext|>")  # marks "a new text begins"
+START = tokenizer.bos_token_id  # marks "a new text begins"
+if START is None:  # Qwen names no start marker, but uses this one
+    START = tokenizer.convert_tokens_to_ids("<|endoftext|>")
+    if tokenizer.convert_ids_to_tokens(START) != "<|endoftext|>":
+        raise ValueError("We do not know how this model marks the start of a text.")
+if tokenizer.pad_token_id is None:  # filler, which the model never looks at
+    tokenizer.pad_token = tokenizer.convert_ids_to_tokens(START)
+
+# Some tokenizers put the start marker in front by themselves. Then "the first 12
+# pieces" would be 11, and " Paris" would never be one piece. So we switch that off
+# and remember it: LEAD is what this model expects in front of every text.
+LEAD = []
+if tokenizer("a").input_ids != tokenizer("a", add_special_tokens=False).input_ids:
+    LEAD = [START] if tokenizer("a").input_ids[0] == START else []
+    tokenizer.backend_tokenizer.post_processor = None
+    if tokenizer("a").input_ids != tokenizer("a", add_special_tokens=False).input_ids:
+        raise ValueError("This tokenizer keeps adding markers by itself.")
 
 
 @torch.no_grad()
