@@ -19,63 +19,14 @@ import torch
 from torch.nn.functional import normalize
 
 from lab import device, language, record, write
+from sentences import GERMAN_OPENINGS as TESTING, TOPICS, about
 
-TOPICS = {
-    "war": """The soldiers attacked the village at dawn.
-The army lost many men in the battle.
-Bombs fell on the city all night.
-The general ordered his troops to retreat.
-The enemy crossed the border with tanks.
-Thousands were killed in the fighting.
-The war lasted for six years.
-The soldier carried his weapon through the mud.""",
-    "food": """She baked fresh bread with butter.
-We ate soup and cheese for lunch.
-The cook fried the onions in a pan.
-This cake tastes sweet and delicious.
-He put the vegetables and meat on the plate.
-Dinner was rice with chicken.
-They ordered pizza and salad at the restaurant.
-The recipe needs eggs, milk and sugar.""",
-    "music": """The orchestra played a symphony.
-She sings in a choir every week.
-He plays the guitar in a band.
-The concert began with a slow melody.
-The pianist practised the piece for hours.
-Everyone danced to the song.
-The violin sounded sad and beautiful.
-The singer recorded a new album.""",
-    "sea": """The ship sailed across the ocean.
-Waves crashed against the rocks.
-The fishermen pulled their nets into the boat.
-Dolphins swam next to the ship.
-The captain saw an island on the horizon.
-We walked along the beach to the harbour.
-The water was deep, blue and salty.
-The sailors feared the storm at sea.""",
-}
-# Pieces of German words that give the topic away.
-GIVEAWAYS = {
-    "war": "krieg soldat armee schlacht bombe feind truppe waffe kämpf angriff angegriffen general panzer getötet militär".split(),
-    "food": "essen brot butter suppe käse kuchen fleisch gemüse koch reis huhn pizza salat rezept milch zucker lecker geschmack schmeck küche speise restaurant gegessen mahlzeit".split(),
-    "music": "musik lied sing sang gitarre konzert melodie klavier tanz violine geige orchester chor band album spielte oper".split(),
-    "sea": "meer schiff boot welle insel strand hafen fisch ozean see kapitän segel küste wasser matrose".split(),
-}
 TUNING = ["Gestern Abend haben wir", "Meine Schwester erzählte mir von", "In diesem Buch geht es um", "Am Anfang gab es"]
-TESTING = ["Der alte Mann erinnerte sich an", "Als ich jung war,", "Das Wichtigste an diesem Tag war", "Sie dachte lange über",
-           "Vor vielen Jahren gab es", "Mein Freund spricht immer von", "Im Fernsehen sahen wir", "Auf dem Bild sieht man",
-           "Der Lehrer erklärte den Kindern", "Plötzlich hörten wir"]
 TOKENS = 30
 names = list(TOPICS)
 
 found = torch.stack([record(t.splitlines()).mean(0) for t in TOPICS.values()])  # [topic, stage, number]
 recipes = found - found.mean(0)
-
-
-def about(text, topic):
-    """Is this German text about the topic? Whole words for short, risky pieces."""
-    words = "".join(c if c.isalpha() else " " for c in text.lower()).split()
-    return any(w == g if len(g) <= 4 else g in w for w in words for g in GIVEAWAYS[topic])
 
 
 def run(openings, stage, vectors):

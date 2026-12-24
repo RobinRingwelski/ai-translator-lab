@@ -111,7 +111,52 @@ Topic recipes made ONLY from English sentences (8 per topic), pushed while the m
 - Topics are judged by a word list written before the run. It can miss texts: "Fluss" does not count as sea.
 - The results for trick sentences jump around between stages. The 16 and 1 out of 16 hold at three stages in a row.
 
+**Third experiment: hide the answers (done)**
+
+The theory, in the human's words: the numbers and calculations should be interpretable if a pattern is found, like a system of equations. The testable version: what the model holds is a sum of ingredients, and they can be found WITHOUT being told what to look for. (This idea already exists.)
+
+*Finding them (`06_hidden_answers.py`)*
+- 104 mixed sentences: German and English, about war, food, music, sea or nothing in particular. No labels used.
+- We solve for ingredients and amounts together. Amounts cannot be negative, and each sentence should need only a few ingredients. Settings fixed before the first run: stage 6, 8 ingredients.
+- Then we open the answer key and test on 104 new sentences. Guessing = 50%. Average over 10 random starts:
+
+| | German | English | War | Food | Music | Sea |
+|---|---|---|---|---|---|---|
+| Our ingredients | 100% | 80% | 94% | 97% | 87% | 86% |
+| From scrambled numbers | 77% | 77% | 64% | 61% | 56% | 58% |
+| Untrained model | 67% | 74% | 48% | 53% | 48% | 47% |
+| Shared letters, no AI | 80% | 93% | 53% | 54% | 52% | 57% |
+
+- It found German and all four topics. It did not find "English": plain letters do better there.
+- 8 or 16 ingredients work about equally well for topics (91-96% at low sparsity). With 4, topics drop to 69-78%.
+- The ingredients rebuild only 29% of the numbers of new sentences. The other 71% is unexplained.
+
+*Adding and subtracting them (`07_add_ingredients.py`), 10 openings per test*
+
+| Pushed | Opening | Result |
+|---|---|---|
+| German | English | 9 of 10 turned German (random: 0 of 80) |
+| Topic as found | German | On topic, but always in ENGLISH |
+| Topic minus its language part | German | On topic in German: war 9, food 10, music 10, sea 4 of 10 |
+| Topic + German | English | On topic in German: war 5, food 8, music 4, sea 3 of 10 |
+
+- Surprise: the topics came out as "topic + English" stuck together. Subtracting the language gave the topic alone, and adding German gave a German topic text from an English opening.
+- Random pushes of the same size: each topic in 0-4% of 80 texts.
+- The last two rows were thought of after seeing the topics come out in English. Nothing was tuned for them, and they were run once.
+
+*What we can say:* for language and these four topics, in this model at stage 6, the theory holds. The ingredients can be found without labels, and they add and subtract.
+
+*Limits*
+- We chose the sentences, so language and topic were the biggest differences there. The maths finds what varies most. On ordinary mixed text it may find other things, or nothing clear.
+- This is about what the model STORES at one stage, not how it CALCULATES from one stage to the next.
+- Who does what to whom is still missing.
+- The pushed text is poor and loops, and strong pushes invent words.
+- The English word list was written after seeing some output. It also counts the German word "war" (was) as English war, so the English war column is too high.
+
 **Ideas for later**
+- Run the same maths on ordinary text we did not choose. Does it find ingredients we can name before checking them?
+- What is in the unexplained 71%?
+- The calculating: can we predict an ingredient at one stage from the ingredients at the stage before?
 - Where does the model keep who does what to whom? Averages and the last token both miss it. Look at the separate words instead: what differs on "Hund" when the dog bites and when it is bitten?
 - How few numbers does the recipe need before the switch stops working?
 - Does a stronger or different mix give Danish, which sits close to German?
