@@ -635,6 +635,40 @@ It holds in every version. Rare words do rely more on these thinkers. Only our e
 - That these are two separate things inside the model. They do not simply add up: special alone should then give -0.58, and we measured -0.26.
 - Splitting this way always gives an average and a rest. What is a finding is what each does, not that there are two.
 
+**Experiment 33: does it hold in a second AI?**
+
+*The second AI:* SmolLM2-360M by Hugging Face. 362 million numbers, 32 layers, 15 lookers, 960 numbers per piece. Other makers and their own mix of training text, though both have probably read some of the same web pages.
+
+*How:* "19 to 22" means nothing in another AI. So the late group is chosen on one set of 2000 sentences and judged on another, with averages from a third (different articles). All rules were fixed before running. First the method had to find what we know in Qwen. It did: it chose exactly 19 to 22.
+
+| | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| Late group chosen | 19-22 of 24 layers | 25-28 of 32 layers |
+| A. Rare loses more than common, fair average | +23 points | +18 points |
+| A. The same, nothing in its place | +20 points | +16 points |
+| B. Its average moves the leaning to common words | +0.43 | +0.30 |
+| B. Strongest other group of four | +0.19 | +0.13 |
+
+Shuffled pairs 0.0% everywhere. A and B HOLD in both.
+
+*A gap we found afterwards:* the groups of four in B leave out the last layers (23 in Qwen, 29 to 31 in SmolLM2). 30 and 32 left out 23 too. One thinker at a time, from the same measurements:
+
+| Its average moves the leaning | Qwen | SmolLM2 |
+|---|---|---|
+| The very last thinker, alone | +0.54 / +0.58 | +0.33 / +0.34 |
+| Strongest other late thinker, alone | +0.13 | +0.06 |
+
+(Two values: the choosing and the judging set.) So the habit is real, but thinkers 19 to 22 are not its main source. The very last thinker is. No rule was fixed for this, so it is an observation, though it shows in both sets and both AIs.
+
+*What we can say:* rare words rely more on late thinkers, in two AIs by different makers. The late group sits at about the same depth (79-92% and 78-91% of the way).
+
+*What it does NOT show*
+- That there is ONE special group. Every group from about two thirds of the way on shows A: it grows gradually.
+- That all AIs do this. Two small ones, of a similar design.
+- The special piece (32) was not tested in the second AI.
+
+*Faster:* only the last word is calculated again when thinkers are replaced. Same group chosen, largest difference with the slow way 0.00004.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -644,6 +678,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
+- The very last thinker: does it carry most of the habit? Predict it on new sentences, in both AIs, with 29 to 32 repeated for it (see 33).
 - What is in the special piece of thinkers 19 to 22? Can we tell from it which word it lifts, before looking at the answer?
 - The habit: is it one push, or several for different situations (after a comma, in the middle of a word)?
 - Repeats: which parts fetch the earlier word? Can we switch that off and predict what the model says instead?

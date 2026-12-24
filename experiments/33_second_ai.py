@@ -161,6 +161,12 @@ def check_tools(lab, parts, ids):
             raise SystemExit(f"STOP: carrying on from stage {stage} does not give the same answer in {NAME}.")
     if not same(parts.swap_parts(held, looks, thoughts, everyone, range(lab.STAGES))):
         raise SystemExit(f"STOP: putting its own parts back changes the answer in {NAME}.")
+    from fingerprint import replace_thinkers
+    half = thoughts.mean(0) / 2
+    for which in ([0], [lab.STAGES // 2, lab.STAGES // 2 + 1], [lab.STAGES - 1]):
+        slow = parts.swap_parts(held, None, half.expand(len(ids), -1, -1), [], which)
+        if not torch.allclose(replace_thinkers(held, half, which), slow, atol=1e-2):
+            raise SystemExit(f"STOP: the fast way of replacing thinkers is not exact in {NAME}.")
     for n in range(lab.STAGES - 1):
         after = held[:, n, -1] + sum(parts.looker_adds(looks, n, h) for h in range(parts.HEADS)) + thoughts[:, n]
         if (after - held[:, n + 1, -1]).norm() > 0.01 * held[:, n + 1, -1].norm():
@@ -185,8 +191,10 @@ def fair_average(lab, parts, rows, log_common):
     return (total["rare"] / many["rare"] + total["common"] / many["common"]) / 2
 
 
-def without(lab, parts, rows, fill, log_common, groups):
+def without(lab, rows, fill, log_common, groups):
     """Replace each group of thinkers: share of the chance lost and leaning, both [sentence, group, filling]."""
+    from fingerprint import replace_thinkers
+
     out = defaultdict(list)
     for part in batches(rows):
         ids = torch.tensor(part, device=lab.device)
@@ -195,7 +203,7 @@ def without(lab, parts, rows, fill, log_common, groups):
         lost, lean = [], []
         for g in groups:
             for f in FILLINGS:
-                now = parts.swap_parts(held, None, fill[f].expand(len(ids), -1, -1), [], g)
+                now = replace_thinkers(held, fill[f], g)
                 lost.append((1 - (now.gather(1, top.indices[:, None])[:, 0] - top.values).exp()).clamp(-1, 1))
                 lean.append(now.exp() @ log_common)
         shape = lambda x: torch.stack(x, 1).unflatten(1, (len(groups), len(FILLINGS))).cpu()
@@ -218,13 +226,13 @@ def measure():
     late = late_layers(lab.STAGES)
     s = {"model": NAME, "stages": lab.STAGES}
     for k in ("choose", "judge"):
-        s[k] = without(lab, parts, sets[k], fill, log_common, [[n] for n in late])
+        s[k] = without(lab, sets[k], fill, log_common, [[n] for n in late])
     enough = {k: len(pairs_of(s[k]["sure"], s[k]["common"])) for k in ("choose", "judge")}
     if min(enough.values()) < LEAST:
         raise SystemExit(f"STOP: too few pairs {enough}, so no verdict.")
     first = late[choose_group(rare_minus_common(s["choose"]))]
     s["groups"] = sorted([first, *other_groups(first, lab.STAGES)])
-    s["together"] = without(lab, parts, sets["judge"], fill, log_common, [list(range(g, g + 4)) for g in s["groups"]])
+    s["together"] = without(lab, sets["judge"], fill, log_common, [list(range(g, g + 4)) for g in s["groups"]])
     s["first"] = first
     torch.save(s, SAVED)
     memory = f", at most {torch.cuda.max_memory_allocated() / 1e9:.1f} GB on the graphics card" if lab.device == "cuda" else ""

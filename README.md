@@ -22,6 +22,7 @@ The setup works: we can run the model and read its internal numbers. Results so 
 - **Rare words need the late parts, common words hardly do:** we removed each of the 360 parts, one at a time, for 3000 answers. Four parts near the end (thinkers 19 to 22) stood out. First it looked like they matter for content (names, ordinary words) and not for grammar words. But content is also rarer. Comparing equally common words, most of that difference disappeared (7 points left), while rare words lose 13 to 14 points more than common ones, within content and within grammar words. All compared at about equal certainty.
 - **A guess that failed:** we predicted that without these four parts the AI falls back to common words. It does when they give their average (85% of the changed answers are more common, and more so than after equal damage elsewhere). But when they give nothing at all, it does not. So the pull towards common words is in the average of these parts themselves, not in the AI without them.
 - **A habit and something special:** we split what these four parts give into their average (the habit) and the rest, which differs per sentence (the special piece), and put in only one of them, on 2000 new sentences. The habit pulls towards common words. A rare answer keeps 58% of its chance with only the special piece and 17% with only the habit. For common answers it is the other way round (80% and 98%), but that half is weaker: with a habit built only from rare answers, the difference is 8 points and misses our bar of 10.
+- **It holds in a second AI:** we repeated two findings on SmolLM2-360M, made by others, with rules fixed beforehand. Rare words rely more on late parts there too (18 points more with a fair average, 16 with nothing), and what those parts do on average also pushes towards common words. Afterwards we saw that in both AIs the very last thinker alone pushes even harder. That still needs its own test.
 - **Not found yet:** who does what to whom. What we read follows the word order, although the model itself answers such questions correctly.
 
 See the notes for details and limits.
@@ -60,6 +61,17 @@ docker compose up -d --build
 ```
 
 Then open http://localhost:8123. The page is written for people who know nothing about AI. It goes step by step: the AI guesses the next word, which of your words mattered, when they mattered, what happens when you change a word halfway, and what we do and do not know. Explanations only appear for the one kind of question we have studied.
+
+## Another AI
+
+`LAB_MODEL` chooses another folder in `models/`. Its measurements go to their own folder in `data/`. Only experiment 33 is made for this; many older ones use layer numbers of Qwen2.5-0.5B.
+
+```powershell
+.venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('HuggingFaceTB/SmolLM2-360M', revision='f8027fd0eaeea54caa13c31d31b9fdc459c38b49', local_dir='models/SmolLM2-360M')"
+$env:LAB_MODEL = "SmolLM2-360M"
+.venv\Scripts\python.exe experiments/33_second_ai.py
+Remove-Item Env:LAB_MODEL
+```
 
 ## Tests
 

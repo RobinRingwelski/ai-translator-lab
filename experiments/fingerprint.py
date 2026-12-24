@@ -48,17 +48,14 @@ def fingerprints(ids, usual_looks, usual_thoughts):
     return torch.cat(out, 1), best.indices, best.values.detach()
 
 
-@torch.no_grad()
-def remove_each_part(ids, usual_looks, usual_thoughts):
-    """Like fingerprints(), but by really replacing every part, one at a time.
+def last_word_only(held):
+    """Returns look(n, h): what the lookers of layer n fetch when the last word holds h.
 
-    Only the last word changes, and earlier words cannot see it. So they are
+    When only the last word changes, earlier words cannot see it. So they are
     calculated once, and only the last word is calculated again.
     """
-    held, chance = read(ids)
-    best = chance.max(-1)
-    many, length = ids.shape
-    turn = model.model.rotary_emb(held[:, 0], torch.arange(length, device=ids.device)[None])
+    many, _, length = held.shape[:3]
+    turn = model.model.rotary_emb(held[:, 0], torch.arange(length, device=held.device)[None])
     before = tuple(t[:, :-1] for t in turn)
     now = tuple(t[:, -1:] for t in turn)
     split = lambda x: x.unflatten(-1, (-1, SIZE)).transpose(1, 2)
@@ -77,6 +74,28 @@ def remove_each_part(ids, usual_looks, usual_thoughts):
         v = torch.cat([earlier[n][1].repeat(times, 1, 1, 1), split(a.v_proj(x))], 2)
         groups = HEADS // k.shape[1]
         return scaled_dot_product_attention(q, repeat_kv(k, groups), repeat_kv(v, groups))[:, :, 0]
+
+    return look
+
+
+@torch.no_grad()
+def replace_thinkers(held, thoughts, which):
+    """The same as swap_parts(held, None, thoughts, [], which), but much faster. thoughts: [layer, number], the same for every sentence."""
+    look = last_word_only(held)
+    h = held[:, min(which), -1]
+    for n in range(min(which), STAGES):
+        h = h + layers[n].self_attn.o_proj(look(n, h).flatten(1))
+        h = h + (thoughts[n] if n in which else layers[n].mlp(layers[n].post_attention_layernorm(h)))
+    return model.lm_head(model.model.norm(h)).log_softmax(-1)
+
+
+@torch.no_grad()
+def remove_each_part(ids, usual_looks, usual_thoughts):
+    """Like fingerprints(), but by really replacing every part, one at a time."""
+    held, chance = read(ids)
+    best = chance.max(-1)
+    many = len(ids)
+    look = last_word_only(held)
 
     def finish(n, h):
         """From after layer n to the drop in the log-chance of the answer."""

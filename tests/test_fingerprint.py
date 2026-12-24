@@ -3,7 +3,7 @@
 import pytest
 import torch
 
-from fingerprint import agreement, fingerprints, group, nearest, remove_each_part
+from fingerprint import agreement, fingerprints, group, nearest, remove_each_part, replace_thinkers
 from lab import STAGES, device, read, tokenizer
 from parts import HEADS, read_parts, swap_parts
 
@@ -52,6 +52,15 @@ def test_the_fast_removal_is_the_same_as_the_slow_one(two):
             slow = pick(chance) - pick(swap_parts(held, many(usual_looks), many(usual_thoughts), lookers, thinkers))
             at = layer * (HEADS + 1) + (HEADS if part == "thinker" else part)
             assert torch.allclose(drops[:, at], slow, atol=2e-3), (layer, part)
+
+
+def test_fast_replacing_of_thinkers_is_the_same_as_the_slow_one(two):
+    _, _, thoughts, held, _, _ = two
+    usual = thoughts.mean(0) * 0.5
+    for which in ([0], [5, 6, 7, 8], [19, 20, 21, 22], [23]):
+        slow = swap_parts(held, None, usual.expand(2, -1, -1), [], which)
+        fast = replace_thinkers(held, usual, which)
+        assert torch.allclose(fast.exp(), slow.exp(), atol=1e-4), which
 
 
 def test_grouping_finds_clumps_we_planted():
