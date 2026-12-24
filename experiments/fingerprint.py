@@ -89,6 +89,28 @@ def replace_thinkers(held, thoughts, which):
     return model.lm_head(model.model.norm(h)).log_softmax(-1)
 
 
+def steps_of(held, looks, thoughts):
+    """What the last word holds between all steps: [sentence, 2 * layers + 1, number].
+
+    Point 2n is before the lookers of layer n, point 2n + 1 before its thinker. The last point is after everything.
+    """
+    out = []
+    for n in range(STAGES):
+        h = held[:, n, -1]
+        out += [h, h + (looks[:, n].flatten(1) @ layers[n].self_attn.o_proj.weight.T)]
+    return torch.stack([*out, out[-1] + thoughts[:, -1]], 1).detach()
+
+
+@torch.no_grad()
+def carry_last(held, point, h):
+    """The chances when the last word holds h from this point on. The earlier words stay as they are."""
+    look = last_word_only(held)
+    for p in range(point, 2 * STAGES):
+        layer = layers[p // 2]
+        h = h + (layer.mlp(layer.post_attention_layernorm(h)) if p % 2 else layer.self_attn.o_proj(look(p // 2, h).flatten(1)))
+    return model.lm_head(model.model.norm(h)).log_softmax(-1)
+
+
 @torch.no_grad()
 def remove_each_part(ids, usual_looks, usual_thoughts):
     """Like fingerprints(), but by really replacing every part, one at a time."""

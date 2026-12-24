@@ -3,8 +3,8 @@
 import pytest
 import torch
 
-from fingerprint import agreement, fingerprints, group, nearest, remove_each_part, replace_thinkers
-from lab import STAGES, device, read, tokenizer
+from fingerprint import agreement, carry_last, fingerprints, group, nearest, remove_each_part, replace_thinkers, steps_of
+from lab import STAGES, carry_on, device, read, tokenizer
 from parts import HEADS, read_parts, swap_parts
 
 TEXTS = ["The capital city of France is called", "The capital city of Germany is called"]
@@ -61,6 +61,24 @@ def test_fast_replacing_of_thinkers_is_the_same_as_the_slow_one(two):
         slow = swap_parts(held, None, usual.expand(2, -1, -1), [], which)
         fast = replace_thinkers(held, usual, which)
         assert torch.allclose(fast.exp(), slow.exp(), atol=1e-4), which
+
+
+def test_carrying_on_from_any_step_gives_the_untouched_answer(two):
+    _, looks, thoughts, held, chance, _ = two
+    steps = steps_of(held, looks, thoughts)
+    assert steps.shape[1] == 2 * STAGES + 1
+    for point in (0, 1, 2, 23, 30, 2 * STAGES - 1, 2 * STAGES):
+        assert torch.allclose(carry_last(held, point, steps[:, point]).exp(), chance.exp(), atol=1e-4), point
+
+
+def test_carrying_on_with_another_last_word_is_the_same_as_the_slow_way(two):
+    _, looks, thoughts, held, _, _ = two
+    steps = steps_of(held, looks, thoughts)
+    for stage in (3, 12, 21):
+        other = steps.flip(0)[:, 2 * stage]
+        slow = held[:, stage].clone()
+        slow[:, -1] = other
+        assert torch.allclose(carry_last(held, 2 * stage, other).exp(), carry_on(slow, stage).exp(), atol=1e-4), stage
 
 
 def test_grouping_finds_clumps_we_planted():

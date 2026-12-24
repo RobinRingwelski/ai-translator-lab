@@ -731,6 +731,42 @@ It holds in SmolLM2 and not as a whole in Qwen. So the claim, which needed both,
 - That there are two separate mechanisms. We only see two effects.
 - Rule 2 also has a softer reading: the special piece carries information about the next word, and any such information moves the odds the right way.
 
+**Experiments 36 to 38: where is Paris?**
+
+*Question:* where does the AI look up that the capital of France is Paris? One-piece country names that both questions work for: 34 in Qwen, 44 in SmolLM2. "Capital" is what the untouched model itself says, right or wrong (Qwen says Istanbul for Turkey).
+
+*36, the guess:* the fact is in the leftover: what exists only for France AND capital together. Moving the leftover of Germany into the question about France should at some point give Berlin.
+
+*Result: failed in both.* It never gave the other capital in more than 2% (Qwen) and 0% (SmolLM2), not even at the very end. Rules 2 to 4 needed a tipping point, so they cannot be judged. I had written beforehand that about 100% at the end was guaranteed. That was wrong: it assumes that "Paris" cannot be in what France has in every question.
+
+*37, what the failure points to:* is Paris a sum? What the last word holds for France in ANOTHER question + the usual difference between the questions, taken from the other countries only. Measured at the very end, where no later step can help. Bar 50%, fixed before running, needed in both.
+
+| Rule | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. The sum from the language question says the capital | 53%: true | 66%: true |
+| 2. Own capital is the highest of all capitals, in the language / river question (guessing 2-3%) | 65% / 71%: true | 55% / 27%: NOT true |
+| 3. The sum from the river question says the capital | 0%: NOT true | 50%: true, exactly on the bar |
+
+Only rule 1 holds in both. By our own rule the answer is "partly". A push of the same size in a random direction, or none, gives 0%.
+
+*38, doubts (afterwards, no rules)*
+- In the word list, before any calculation, France already resembles Paris more than any other capital (85% of the countries in Qwen, 73% in SmolLM2). So 2-3% is the wrong luck level for rule 2: it could simply be a copied word.
+- Check: give the last word the average of the other countries in the capital question, plus the country's part. Best of 7 strengths, picked on the same countries, so generous to both.
+
+| At the very end | Qwen | SmolLM2 |
+|---|---|---|
+| Copied word from the word list | 0% | 0% |
+| The country's part from the river question | 76% (strength 2; at 1: 0%) | 68% (strength 1.5; at 1: 50%) |
+
+So a copied word is not enough, and the river question really does carry something about the capital. In Qwen it is there but too weak for a plain sum.
+
+*The picture now:* in the river question, where the answer is just "the", the last word also gets a part that points to Paris. The question seems to decide mostly whether capitals are pushed up. In Qwen the own capital becomes readable in one step of the lookers of layer 21 (language question: 9% to 88%), in SmolLM2 mainly around the lookers of layer 26. Lookers only fetch from other words, so something about Paris is probably prepared earlier, at the words before.
+
+*What it does NOT show*
+- Where the fact is stored. Read straight as words, the capital is not visible at the country word in the middle layers. Our reading may be too simple.
+- That a sum explains the answer. It misses about half (Qwen) and a third (SmolLM2) of the countries.
+- Anything beyond capitals and one way of asking.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -740,6 +776,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
+- Where is Paris (36-38): which earlier words do the lookers of layer 21 (Qwen) and 26 (SmolLM2) fetch it from, and from which layer is it ready there? Swap the country word layer by layer and see whether the part that points to the capital changes along. Rule beforehand, luck level = the copied word.
 - The brake (35): is the always-on part simply "the stronger, the more it is lowered"? Then we could predict it from the odds alone, and what is left would be the part that knows the sentence.
 - Repeat 32 (habit and special piece of the late group) in SmolLM2.
 - What is in the special piece of thinkers 19 to 22? Can we tell from it which word it lifts, before looking at the answer?
