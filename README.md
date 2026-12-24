@@ -26,6 +26,7 @@ See the notes for details and limits.
 - [NOTES.md](NOTES.md): what we tried, including what failed
 - [CLAUDE.md](CLAUDE.md): how the human and Claude work together
 - `experiments/`: one script per experiment
+- `interface/`: a page to look inside while the model answers
 
 ## Setup
 
@@ -38,6 +39,16 @@ python -m venv .venv
 .venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-0.5B', local_dir='models/Qwen2.5-0.5B')"
 .venv\Scripts\python.exe experiments/00_look_inside.py
 ```
+
+## The interface
+
+A small page to try it yourself. It runs only on your own computer.
+
+```powershell
+.venv\Scripts\python.exe interface/server.py
+```
+
+Then open http://localhost:8123. Write a prompt and see the answer, which words it depends on at each stage, and what happens when you replace a word inside the model. Explanations only appear for the one kind of question we have studied.
 
 ## Tests
 

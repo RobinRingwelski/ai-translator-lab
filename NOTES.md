@@ -316,6 +316,13 @@ Each layer has 14 "lookers" (attention heads: fetch from earlier words) and 1 "t
 
 *A warning for ourselves:* reading the lookers directly as words showed "Paris" for 90% of the countries, which looked like a ready answer. It was misleading. The same reading favoured the capital equally often whether we asked for the capital or the language (32% both times).
 
+**The interface (`interface/`)**
+
+A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
+- *Which words matter:* one word at one stage is replaced by the average of what the model holds over 80 ordinary sentences. We show how much of the chance of the first answer word is lost. An average is a rough blank: the model may never hold it in real life. A chance that goes UP is shown as 0.
+- *Swap:* the same swap as in 11, for one word. The human predicts first.
+- *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
+
 **Ideas for later**
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
 - Test the hunch about routes with several wordings and equal lengths, decided beforehand.

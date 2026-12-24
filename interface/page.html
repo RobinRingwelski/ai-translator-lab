@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI translator lab</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --ink: light-dark(#1d2430, #e8eaee); --soft: light-dark(#5b6472, #a3abb8);
+  --page: light-dark(#f4f5f7, #14171c); --card: light-dark(#fff, #1d2128); --line: light-dark(#d9dde3, #363c46);
+  --mark: light-dark(#b4510f, #f0a35e); --heat: 214, 106, 30; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+h1 { font-size: 24px; margin: 0; } h2 { font-size: 18px; margin: 0 0 4px; }
+p { margin: 0; } .soft { color: var(--soft); font-size: 14px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+[hidden] { display: none !important; }
+textarea, input, select, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 7px; background: var(--page); padding: 8px 11px; }
+textarea { width: 100%; resize: vertical; margin: 8px 0 10px; }
+button { cursor: pointer; } button.main { background: var(--mark); border-color: var(--mark); color: light-dark(#fff, #1d1409); font-weight: 600; }
+button:disabled { opacity: .55; cursor: wait; } input[type=range] { accent-color: var(--mark); padding: 0; vertical-align: middle; } :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.error { color: light-dark(#a8261c, #ff9a90); margin-top: 8px; }
+#answer { font-size: 18px; margin: 8px 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; } #answer b { color: var(--mark); }
+.bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) 46px; gap: 10px; align-items: center; font-size: 14px; }
+.bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bar span:last-child { text-align: right; }
+.bar i { display: block; height: 9px; border-radius: 3px; background: var(--mark); min-width: 1px; }
+.scroll { overflow-x: auto; margin: 12px 0; } table { border-collapse: separate; border-spacing: 2px; font-size: 13px; }
+th { font-weight: 500; padding: 3px 7px; white-space: pre; text-align: center; } tbody th { text-align: right; color: var(--soft); position: sticky; left: 0; background: var(--card); }
+td { min-width: 44px; height: 24px; text-align: center; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.steps { padding-left: 20px; margin: 8px 0 0; } .tag { font-size: 13px; color: var(--mark); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; } .row label { display: grid; gap: 4px; font-size: 14px; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 14px; } .three .bar { grid-template-columns: 84px minmax(0, 1fr) 42px; }
+.three h3 { font-size: 14px; margin: 0 0 6px; }
+#verdict { font-weight: 600; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>AI translator lab</h1>
+  <p class="soft">Look inside a small AI (Qwen2.5-0.5B) while it answers. It continues your text; it does not chat.</p>
+</header>
+
+<section>
+  <label for="prompt"><h2>Your prompt</h2></label>
+  <textarea id="prompt" rows="2">The capital city of France is called</textarea>
+  <button class="main" id="run">Run</button>
+  <p class="error" id="runError" role="alert"></p>
+</section>
+
+<div id="results" hidden style="display:grid;gap:18px;grid-template-columns:minmax(0,1fr)">
+<section>
+  <h2>The AI's answer</h2>
+  <p id="answer" aria-live="polite"></p>
+  <p class="soft">What it considered for the very next word:</p>
+  <div id="next"></div>
+</section>
+
+<section>
+  <h2>Which words does the answer depend on?</h2>
+  <p class="soft">We blank out one word at one stage and look at the first word of the answer. 100 means its chance disappears completely, 0 means its chance did not drop. The AI works from top to bottom. A long word can be split into pieces.</p>
+  <div class="scroll"><table id="inside"></table></div>
+  <p class="soft">Near the end mostly the last word matters, because the next word is always read from there. Blanking a word is a rough tool: it shows that a word matters, not why.</p>
+</section>
+
+<section>
+  <h2>What do we know about this?</h2>
+  <div id="known"></div>
+</section>
+
+<section>
+  <h2>Change a word inside the AI</h2>
+  <p class="soft">The prompt stays the same. We only replace what the AI holds for one word, at the stage you choose. Predict first, then try.</p>
+  <div class="row">
+    <label>Replace <select id="which"></select></label>
+    <label>with <input id="word" size="12" value="Germany"></label>
+    <label>at stage <span><input id="stage" type="range" min="0" max="23" value="12"> <output id="stageOut">12</output></span></label>
+    <label>I predict the AI will
+      <select id="guess"><option value="">choose</option><option value="same">keep its own answer</option><option value="other">give the other word's answer</option><option value="else">say something else</option></select></label>
+    <button class="main" id="swap">Swap</button>
+  </div>
+  <p class="error" id="swapError" role="alert"></p>
+  <p id="verdict" aria-live="polite"></p>
+  <div class="three" id="compare"></div>
+</section>
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let current = "";
+
+function make(tag, text, parent) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; parent?.append(e); return e; }
+function visible(word) {
+  if (/^\s*_+$/.test(word)) return "(blank line)";
+  return word.trim() || (word.includes("\n") ? "(new line)" : "(space)");
+}
+function bars(list, parent) {
+  parent.replaceChildren();
+  for (const { word, chance } of list) {
+    const row = make("div", undefined, parent); row.className = "bar";
+    make("span", visible(word), row).title = JSON.stringify(word);
+    make("i", undefined, make("div", undefined, row)).style.width = chance * 100 + "%";
+    make("span", (chance * 100).toFixed(chance < .1 ? 1 : 0) + "%", row);
+  }
+}
+async function ask(path, body) {
+  let reply;
+  try { reply = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("No contact with the program. Is it still running?"); }
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.error);
+  return data;
+}
+async function busy(button, error, work) {
+  const label = button.textContent;
+  button.disabled = true; button.textContent = "Working..."; error.textContent = "";
+  try { await work(); } catch (e) { error.textContent = e.message; }
+  button.disabled = false; button.textContent = label;
+}
+
+$("run").onclick = () => busy($("run"), $("runError"), async () => {
+  const prompt = $("prompt").value;
+  const r = await ask("/look", { prompt });
+  current = prompt;
+  $("results").hidden = false;
+  $("answer").replaceChildren(prompt); make("b", r.answer, $("answer"));
+  bars(r.next, $("next"));
+
+  const table = $("inside"); table.replaceChildren();
+  const head = make("tr", undefined, make("thead", undefined, table)); make("th", "stage", head);
+  r.words.forEach(w => make("th", w.text.trim() || "·", head));
+  const body = make("tbody", undefined, table);
+  r.inside.forEach((row, i) => {
+    const line = make("tr", undefined, body); make("th", r.stages[i], line);
+    row.forEach(x => { const c = make("td", Math.round(x * 100), line); c.style.background = `rgba(var(--heat), ${(x * .75).toFixed(2)})`; });
+  });
+
+  const known = $("known"); known.replaceChildren();
+  if (r.studied) {
+    const list = make("ol", undefined, known); list.className = "steps";
+    for (const [text, tag] of [
+      ["The last word already holds what is asked: a capital.", "tested"],
+      ["Late in the calculation it fetches which country it is. Not the finished answer yet.", "tested"],
+      ["The last layers combine the two into an answer.", "how: not understood"]]) {
+      const item = make("li", text + " ", list); make("span", "[" + tag + "]", item).className = "tag";
+    }
+    make("p", "Tested on a group of up to 30 countries together, not on this country in particular.", known).className = "soft";
+  } else make("p", "Not studied. The table above is measured for your prompt, but we have no tested explanation for this kind of text.", known);
+
+  const which = $("which"); which.replaceChildren();
+  r.words.forEach((w, i) => { if (w.text.trim()) make("option", w.text.trim(), which).value = i; });
+  const early = r.inside[1].slice(1, -1);  // suggest the word that matters most early on
+  if (early.length) which.value = early.indexOf(Math.max(...early)) + 1;
+  $("verdict").textContent = ""; $("swapError").textContent = ""; $("compare").replaceChildren();
+});
+
+$("stage").oninput = () => $("stageOut").textContent = $("stage").value;
+$("prompt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!$("run").disabled) $("run").click(); } };
+
+$("swap").onclick = () => busy($("swap"), $("swapError"), async () => {
+  $("verdict").textContent = ""; $("compare").replaceChildren();
+  const guess = $("guess").value;
+  if (!guess) throw new Error("Choose your prediction first. That is what makes it a test.");
+  const r = await ask("/swap", { prompt: current, position: +$("which").value, word: $("word").value, stage: +$("stage").value });
+  const said = { same: "It kept its own answer.", other: "It gave the other word's answer.", else: "It said something else.",
+    tie: "Both words lead to the same first word, so this swap cannot tell us anything." }[r.outcome];
+  $("verdict").textContent = r.outcome === "tie" ? said : said + (guess === r.outcome ? " Your prediction was right." : " Your prediction was wrong.");
+  for (const [title, list] of [["Untouched", r.before], ["After the swap", r.after], ["If you had typed: " + r.other_prompt, r.other]]) {
+    const box = make("div", undefined, $("compare")); make("h3", title, box); bars(list.slice(0, 4), make("div", undefined, box));
+  }
+});
+</script>
+</body>
+</html>

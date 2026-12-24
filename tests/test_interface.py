@@ -1,0 +1,106 @@
+"""Tests for the interface: does it show what the model really does?"""
+
+import json
+import sys
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pytest
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "interface"))
+
+import engine
+from lab import STAGES, device, read, tokenizer
+from server import make_server
+
+FRANCE = "The capital city of France is called"
+
+
+def test_chances_are_the_models_own():
+    _, chance = read(torch.tensor([tokenizer(FRANCE).input_ids], device=device))
+    shown = engine.look(FRANCE)["next"]
+    assert shown[0]["word"] == " Paris"
+    assert shown[0]["chance"] == pytest.approx(chance[0].exp().max().item(), abs=1e-3)
+
+
+def test_words_put_back_together_give_the_prompt():
+    for text in (FRANCE, "Der alte Mann aß Käse.", "你好吗"):
+        assert "".join(w["text"] for w in engine.look(text)["words"]) == text
+
+
+def test_inside_view_has_every_word_and_stays_between_0_and_1():
+    seen = engine.look(FRANCE)
+    assert len(seen["inside"]) == len(seen["stages"])
+    assert all(len(row) == len(seen["words"]) and all(0 <= x <= 1 for x in row) for row in seen["inside"])
+
+
+def test_inside_view_agrees_with_experiment_11():
+    """The country matters early and not at the end; the last word the other way round."""
+    seen = engine.look(FRANCE)
+    country, last = [w["text"] for w in seen["words"]].index(" France"), len(seen["words"]) - 1
+    early, late = seen["inside"][seen["stages"].index(2)], seen["inside"][seen["stages"].index(22)]
+    assert early[country] > 0.8 and late[country] < 0.05
+    assert late[last] > 0.8
+
+
+def test_swap_at_the_start_gives_the_other_answer_and_at_the_end_does_nothing():
+    start, end = engine.swap(FRANCE, 4, "Germany", 0), engine.swap(FRANCE, 4, "Germany", STAGES - 1)
+    assert start["after"][0] == start["other"][0]
+    assert end["after"][0]["word"] == end["before"][0]["word"]
+    assert (start["outcome"], end["outcome"]) == ("other", "same")
+    assert start["other_prompt"] == "The capital city of Germany is called"
+
+
+@pytest.mark.parametrize("call", [
+    lambda: engine.look("   "),
+    lambda: engine.look("word " * 500),
+    lambda: engine.swap(FRANCE, 4, "", 6),
+    lambda: engine.swap(FRANCE, 4, "Liechtenstein", 6),  # more than one piece
+    lambda: engine.swap(FRANCE, 99, "Germany", 6),
+    lambda: engine.swap(FRANCE, 4, "Germany", 99),
+])
+def test_impossible_requests_are_refused_with_a_reason(call):
+    with pytest.raises(engine.Refused) as why:
+        call()
+    assert len(str(why.value)) > 10
+
+
+def test_explanations_only_for_what_we_studied():
+    assert engine.look(FRANCE)["studied"]
+    assert not engine.look("The best way to learn something is")["studied"]
+    assert not engine.look("The capital city of banana is called")["studied"]
+
+
+@pytest.fixture(scope="module")
+def address():
+    server = make_server(0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_address[1]}"
+    server.shutdown()
+
+
+def ask(address, path, body, **headers):
+    request = urllib.request.Request(address + path, json.dumps(body).encode(), {"Content-Type": "application/json", **headers})
+    try:
+        with urllib.request.urlopen(request) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        return e.code, json.load(e)
+
+
+def test_server_answers_and_refuses(address):
+    assert urllib.request.urlopen(address + "/").status == 200
+    assert ask(address, "/look", {"prompt": FRANCE})[0] == 200
+    status, reply = ask(address, "/look", {"prompt": ""})
+    assert status == 400 and reply["error"]
+    assert ask(address, "/look", {"prompt": 5})[0] == 400
+    assert ask(address, "/nothing", {})[0] == 404
+
+
+def test_server_is_only_for_this_computer(address):
+    assert address.startswith("http://127.0.0.1")
+    assert ask(address, "/look", {"prompt": FRANCE}, Host="evil.example")[0] == 403
+    assert ask(address, "/look", {"prompt": FRANCE}, Origin="http://evil.example")[0] == 403
