@@ -32,7 +32,11 @@ def smallest_change(switches, wanted):
     """The smallest change of the weights so that switches x change = wanted, one equation per row."""
     # Double precision: the equations can be nearly the same as each other.
     s, w = switches.double(), wanted.double()
-    return (torch.linalg.pinv(s, rtol=1e-6) @ w).T.float()
+    # Work in the small table equations x equations. Much faster than the 4864 switches.
+    size, way = torch.linalg.eigh(s @ s.T)
+    use = size > size[-1] * 1e-12  # leave out equations that only repeat others
+    way = way[:, use]
+    return (s.T @ (way @ ((way.T @ w) / size[use, None]))).T.float()
 
 
 @contextmanager

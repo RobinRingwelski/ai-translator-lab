@@ -25,6 +25,14 @@ def test_the_smallest_change_solves_the_equations():
     assert change.norm() < (change + unseen).norm()
 
 
+def test_the_fast_way_gives_the_standard_answer_also_with_repeated_equations():
+    torch.manual_seed(1)
+    switches, wanted = torch.randn(30, 400, device=device), torch.randn(30, 9, device=device)
+    switches[20:], wanted[20:] = switches[:10], wanted[:10]
+    slow = (torch.linalg.pinv(switches.double(), rtol=1e-6) @ wanted.double()).T.float()
+    assert torch.allclose(smallest_change(switches, wanted), slow, atol=1e-5)
+
+
 def test_switches_times_weights_is_what_the_thinker_adds():
     seen = {}
     handle = layers[21].mlp.register_forward_hook(lambda _m, _a, out: seen.update(out=out[:, -1].clone()))

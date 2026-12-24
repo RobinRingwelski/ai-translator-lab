@@ -249,7 +249,7 @@ The test: take what it holds at "Germany" in a LANGUAGE question and put it into
 | Group | Cases | Country (Berlin) | Finished answer (German) | Rule says |
 |---|---|---|---|---|
 | Countries | 80 | 83-99% | 0% | only the country |
-| Countries, asked as question and answer | 80 | 76-89% | 1-7% | only the country |
+| Countries, asked as question and answer (bad question, see the correction before 17) | 80 | 76-89% | 1-7% | does not count |
 | Animals (baby, home, group) | 80 | 57-76% | 3-5% | only the animal |
 
 (Ranges are over early, middle and late stages. The first run had 24 cases of the first group; the rest was added to see if it held.)
@@ -347,6 +347,55 @@ Each layer has 14 "lookers" (attention heads: fetch from earlier words) and 1 "t
 - That the fact is not in these thinkers. The equations never said that the language must stay the same. With such equations it might.
 - That the fact is in one place. It may be spread over several.
 
+**Correction to 12, 15 and 16: a bad question**
+
+To "Question: What is the capital of Germany? Answer:" the untouched model answers "Germany". For 19 of 32 countries it names the country, for 9 it says "The", and only 4 answers are a capital. We had not looked.
+- In 15 and 16 the column "new words 3, question and answer" says almost nothing about capitals. "It does not carry over to the question-and-answer form" is withdrawn.
+- "Which language do people speak in ...? Answer:" has the same problem for about half of the countries.
+- In 12 the row "asked as question and answer" used the same kind of wording. "Only the country is handed over" is hardly a surprise when the answer IS the country. That row no longer counts as support. The main run of 12 and the animals used other wordings.
+- Lesson: print the untouched answers and read them before using a question.
+
+**Experiments 17 and 18: equations that also say what must stay**
+
+*Question:* 16 changed the capital but broke the language. The equations never said that the language must stay. Does a clean change of one fact exist if they do?
+
+*How:* one thinker at the last word, solved as in 16. Extra equations: more wordings for the capital (must change), and other topics of the same country (must stay). 14 other countries must stay in all of them. In every round one capital wording and one WHOLE topic are left out, and only those are judged. Bars fixed beforehand: capital at least 50% the other country's, left-out topic at least 80% own, left-out countries at least 90% own.
+
+*17, 48 pairs:*
+
+| | Capital changes | Left-out topic stays | Left-out countries stay |
+|---|---|---|---|
+| Thinker 21, as in 16 | 83% | 26% | 96% |
+| + more wordings | 90% | 22% | 94% |
+| + other topics | 83% | 77% | 96% |
+| + both | 96% | 72% | 93% |
+| Thinker 22, as in 16 | 77% | 49% | 97% |
+| + more wordings | 90% | 32% | 94% |
+| **+ other topics** | **75%** | **85%** | **97%** |
+| + both | 88% | 74% | 95% |
+| Random, same size | 0% | 94-97% | 96-99% |
+
+- The "must stay" equations help topics they have never seen. More capital wordings make the change stronger, but less precise.
+- One of 8 settings passed, not by much, and currency stayed in only 59%. So we repeated that one setting.
+
+*18, the same setting, 60 new pairs, new wordings and topics:* it holds.
+
+| | The other country's | Own | Cases |
+|---|---|---|---|
+| Capital, new wordings | 73% | 0% | 161 |
+| New topics (neighbour, sport, sea, climate, rule, internet, phone) | 1% | 91% | 280 |
+| Left-out countries, capital | | 94% | |
+| Other cities (port city, city in the south) | 53% | 0% | 36 |
+
+- **The change is not about the capital only.** Asked for another city in France, the model never gives its old answer, and in about half of the cases it names the other country's capital. A random change leaves these answers alone (97%).
+- So what we can change cleanly from other topics is closer to "the city that goes with France".
+- A first run of 18 could not judge the topics (6 cases): the model gave no real answer to most of those questions. We chose new ones on the untouched model only. The capital wordings were the same in both runs.
+
+*What it does NOT show*
+- That "capital" and "city" cannot be separated. The equations never said that other cities must stay.
+- That this is where the model stores the fact. We found a place where it CAN be changed.
+- That the change is complete. We only look at the first word of the answer. In about a quarter of the cases the new answer is neither capital.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -355,7 +404,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Repeat 16 with equations for several question types (capital in some wordings, language must stay), and judge on types that are left out. Does a clean change of one fact exist?
+- Add "other cities must stay" to the equations of 18. Can capital and city be separated, or are they one thing for this model?
+- Repeat the second run of 12 with a wording that the model really answers.
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
 - Test the hunch about routes with several wordings and equal lengths, decided beforehand.
 - Two checks before we call these ingredients the AI's own: push them, and compare with plain word counting.
