@@ -43,7 +43,7 @@ GROUPS = {f"{a}-{a + 3}": list(range(a, a + 4)) for a in (3, 7, 11, 15, 19)}
 OTHERS = [g for g in GROUPS if g != LATE]
 
 
-def new_sentences(old):
+def new_sentences(old, start=7000):
     """The 2000 sentences, grouped by length, and how common every piece is (log 10 of the count)."""
     used = {tuple(x[:12]) for x in old.tolist()}
     rows, count = [], Counter()
@@ -55,7 +55,7 @@ def new_sentences(old):
                 rows.append(ids)
     random.Random(28).shuffle(rows)  # the order of 28, which used the first 7000
     rng = random.Random(29)
-    cases = sorted((r[: rng.randrange(12, len(r))] for r in rows[7000:9000]), key=len)
+    cases = sorted((r[: rng.randrange(12, len(r))] for r in rows[start : start + 2000]), key=len)
     by_length = defaultdict(list)
     for c in cases:
         by_length[len(c)].append(c)

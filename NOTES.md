@@ -604,6 +604,37 @@ It holds in every version. Rare words do rely more on these thinkers. Only our e
 
 *Lesson:* "switched off" is not one thing. What we put in its place can create the result. From now on: always at least a fair average and nothing.
 
+**Experiment 32: a habit and something special?**
+
+*The picture from 30:* thinkers 19 to 22 do two things. *How we tested it:* split what they give at the last word into the habit (their fair average) and the special piece (this sentence minus the habit), and put in only one. 2000 new sentences. "Kept" = how much of the answer's chance is left. Bar: 10 points.
+
+| 19-22 give only | Leaning to common words | Rare answer keeps | Common answer keeps |
+|---|---|---|---|
+| Habit | +0.36 | 17% | 98% |
+| Special | -0.26 | 58% | 80% |
+| Nothing | -0.22 | 8% | 73% |
+| Special of another sentence | -0.30 | 3% | 42% |
+
+| Prediction | Result | Strict habit | Equally sure |
+|---|---|---|---|
+| 1. The habit pulls to common words (>= 0.2, twice the groups 11-14 and 15-18) | +0.58, others +0.04 and +0.19: true | +0.41, others +0.02 and +0.09: true | - |
+| 2. Rare: special keeps more than habit | +42 points: true | +40: true | +44: true |
+| 3. Common: habit keeps more than special | +17 points: true | **+8: NOT true** | +19: true |
+| 4. Rare: own special keeps more than another's | +55 points: true | +58: true | - |
+
+*Strict habit* (added after seeing the first result, same sentences): the habit was half built from common answers, which may be why it helps them. Built from rare answers only, prediction 3 has the right direction (margin +5 to +11, shuffled 0.0%) but misses the bar. So part of it came from how we built the habit.
+
+*What we can say*
+- The habit is real and pulls towards common words, far more than in the two groups before it. It showed on new sentences and with the strict habit.
+- A rare word needs the special piece, and it must be the one of its own sentence.
+- That the habit alone is enough for common words: probably, but only clearly with a habit that has seen common answers.
+
+*What it does NOT show*
+- That 2 and 4 are special to these four thinkers. Group 15-18 shows 2 even more strongly (special keeps 95% of a rare answer, habit 41%). Only the change of roles, rare against common, is clearer in 19-22: with 11-14 and 15-18 the habit keeps at most 2 points more for common answers.
+- What is IN the special piece.
+- That these are two separate things inside the model. They do not simply add up: special alone should then give -0.58, and we measured -0.26.
+- Splitting this way always gives an average and a rest. What is a finding is what each does, not that there are two.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -613,7 +644,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Test the new picture from 30 on new sentences: is the part of thinkers 19 to 22 that differs per sentence what makes a rare word win? Put only that part in, or only the average, and predict the result.
+- What is in the special piece of thinkers 19 to 22? Can we tell from it which word it lifts, before looking at the answer?
+- The habit: is it one push, or several for different situations (after a comma, in the middle of a word)?
 - Repeats: which parts fetch the earlier word? Can we switch that off and predict what the model says instead?
 - Repeat the second run of 12 with a wording that the model really answers.
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
