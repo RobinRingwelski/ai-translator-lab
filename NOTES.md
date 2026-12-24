@@ -694,6 +694,43 @@ The claim does NOT hold as a whole.
 - That the habit names common words directly. Read straight as words it goes with how common a word is, +0.23 in Qwen and +0.53 in SmolLM2. In SmolLM2 it pushes "the", "a" and the comma. In Qwen it mostly pushes digits and beginnings of names, and pushes rare nouns down.
 - The late group and the last thinker overlap in "together", and pushes do not simply add up. The shares in rule 3 are rough.
 
+**Experiment 35: the brake**
+
+*The guess from 34:* the special piece of the last thinker holds common words back when they do not fit.
+
+*How:* habit plus special piece is the untouched model. So we compare the untouched model with the habit alone. "Fits" is decided by the text, not by the model: did a rare or a common piece really come next? "Odds" = the chance of all 14 common pieces together (the, of, a comma, ...) against all others, on a log scale. 2000 new sentences per AI. Bar: 0.5, fixed before running.
+
+| Rule | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. A rare piece came next: the special piece lowers the odds | 0.70: true | 0.99: true |
+| 2. More than when a common piece came next, at equal odds before | 1.25: true | 1.52: true |
+| 3. More than the special piece of another sentence | **0.22, shuffled 2.4%: NOT true** | 0.56: true |
+| 4. Rules 1 and 2 with the strict habit | 1.15 and 1.21: true | 1.01 and 1.59: true |
+
+It holds in SmolLM2 and not as a whole in Qwen. So the claim, which needed both, does NOT hold as it was put.
+
+*A closer look (afterwards, no rules):* without matching, the odds drop MORE where a common piece came next (Qwen 1.71 against 0.70). That does not fit "only when they do not fit". It depends on how strong common words stand:
+
+| Odds with the habit alone (Qwen) | Drop, rare came next | Drop, common came next | Drop by another sentence's piece (rare) |
+|---|---|---|---|
+| -2 to 0 | 1.22 | -0.09 | 0.62 |
+| 0 to 2 | 1.71 | 1.04 | 0.90 |
+| 2 to 4 | 2.64 | 1.97 | 1.11 |
+| over 4 | 3.32 (10 cases) | 4.19 | 2.17 |
+
+*The picture now*
+- A part that is always on: the stronger common words stand, the more they are lowered, fitting or not. The piece of another sentence does this too.
+- A part that depends on the sentence: at equal strength, words that do not fit drop by 1.7 in both AIs, words that fit by 0.5 (Qwen) and 0.2 (SmolLM2).
+- Choosing when is typical for the last thinker. The other late thinkers also lower common words where a rare one comes next (up to 1.13), but hardly choose (at most 0.34).
+- It mostly holds back its own habit. Against no last thinker at all, the odds are not lower: +0.69 and +0.38 where a rare piece came next, +0.03 and +0.13 where a common one did.
+
+*Why rule 3 failed in Qwen (a hunch):* in 448 of the 1013 sentences common words stood so low already (below -4) that there was little to hold back.
+
+*What it does NOT show*
+- What the text really allowed. One next word is a rough measure: often several would have fitted.
+- That there are two separate mechanisms. We only see two effects.
+- Rule 2 also has a softer reading: the special piece carries information about the next word, and any such information moves the odds the right way.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -703,7 +740,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- The last thinker: when only its special piece is left, common answers lose about half their chance (34). Does that piece hold common words back? Test it on its own, with a rule beforehand.
+- The brake (35): is the always-on part simply "the stronger, the more it is lowered"? Then we could predict it from the odds alone, and what is left would be the part that knows the sentence.
 - Repeat 32 (habit and special piece of the late group) in SmolLM2.
 - What is in the special piece of thinkers 19 to 22? Can we tell from it which word it lifts, before looking at the answer?
 - The habit: is it one push, or several for different situations (after a comma, in the middle of a word)?

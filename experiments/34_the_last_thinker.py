@@ -40,6 +40,20 @@ SAVED = SAVES / "last_thinker.pt"
 USED, NEW = 2000, 1500
 
 
+def habits_of(lab, parts, rows, log_common):
+    """The fair and the strict habit of every thinker: [layer, number]"""
+    total, many = {}, defaultdict(int)
+    for part in second.batches(rows):
+        ids = torch.tensor(part, device=lab.device)
+        common = log_common[lab.read(ids)[1].argmax(-1)]
+        thoughts = parts.read_parts(ids)[1]
+        for k, me in (("rare", common <= second.RARE), ("common", common > second.COMMON)):
+            total[k] = total.get(k, 0) + thoughts[me].sum(0)
+            many[k] += me.sum().item()
+    strict = total["rare"] / many["rare"]
+    return {"fair": (strict + total["common"] / many["common"]) / 2, "strict": strict}, dict(many)
+
+
 def measure():
     import lab
     import parts
@@ -51,18 +65,9 @@ def measure():
     judge = sets["judge"][USED:]
     assert len(judge) == NEW
 
-    total, many = {}, defaultdict(int)
-    for part in second.batches(sets["averages"][:USED]):
-        ids = torch.tensor(part, device=lab.device)
-        common = log_common[lab.read(ids)[1].argmax(-1)]
-        thoughts = parts.read_parts(ids)[1]
-        for k, me in (("rare", common <= second.RARE), ("common", common > second.COMMON)):
-            total[k] = total.get(k, 0) + thoughts[me].sum(0)
-            many[k] += me.sum().item()
-    strict = total["rare"] / many["rare"]
-    habits = {"fair": (strict + total["common"] / many["common"]) / 2, "strict": strict}
-    nothing, last = torch.zeros_like(strict), lab.STAGES - 1
-    print(f"{NAME}: {len(judge)} new sentences, averages from {dict(many)} answers.", flush=True)
+    habits, many = habits_of(lab, parts, sets["averages"][:USED], log_common)
+    nothing, last = torch.zeros_like(habits["fair"]), lab.STAGES - 1
+    print(f"{NAME}: {len(judge)} new sentences, averages from {many} answers.", flush=True)
 
     singles, together = second.late_layers(lab.STAGES), list(range(first, lab.STAGES))
     out = defaultdict(list)

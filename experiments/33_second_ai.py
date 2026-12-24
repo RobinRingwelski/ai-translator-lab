@@ -127,8 +127,8 @@ def rule_b(push, first):
 
 # --- Measuring
 
-def sentences_for(lab):
-    """The three sets, each grouped by length, and how common every piece is (log 10 of the count)."""
+def sentences_for(lab, keep_next=0):
+    """The three sets, and how common every piece is (log 10 of the count). keep_next=1 leaves the piece after the cut in the row."""
     everything = [(a, t) for a, t in importlib.import_module("08_ordinary_text").sentences() if "<unk>" not in t]
     random.Random(33).shuffle(everything)  # the same order for every model
     rng, sets, count = random.Random(34), {k: [] for k in SETS}, Counter()
@@ -138,7 +138,7 @@ def sentences_for(lab):
             count.update(ids)
             rows = sets[SETS[article % 3]]
             if 16 <= len(ids) <= 40 and len(rows) < SENTENCES:
-                rows.append(lab.LEAD + ids[: rng.randrange(12, len(ids))])
+                rows.append(lab.LEAD + ids[: rng.randrange(12, len(ids)) + keep_next])
     log_common = torch.tensor([count[i] + 1.0 for i in range(lab.model.config.vocab_size)], device=lab.device).log10()
     return sets, log_common
 

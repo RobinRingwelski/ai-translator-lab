@@ -41,8 +41,10 @@ def test_same_text_gives_identical_numbers(two):
 def test_separate_starts_give_identical_numbers():
     code = ("import sys, hashlib; sys.path.insert(0, 'experiments'); from lab import record; "
             "print(hashlib.sha256(record(['The old man sat down.']).cpu().numpy().tobytes()).hexdigest())")
-    runs = {subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True).stdout for _ in range(2)}
-    assert len(runs) == 1 and len(runs.pop().strip()) == 64
+    torch.cuda.empty_cache()  # a second copy of the model has to fit next to ours
+    runs = [subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True) for _ in range(2)]
+    assert all(r.returncode == 0 for r in runs), "\n".join(r.stderr[-1500:] for r in runs)
+    assert runs[0].stdout == runs[1].stdout and len(runs[0].stdout.strip()) == 64
 
 
 # --- Reading the numbers

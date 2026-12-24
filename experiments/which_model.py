@@ -6,8 +6,10 @@ are never mixed: their pieces of text, layers and parts have different numbers.
 """
 
 import os
+import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows cannot print every piece otherwise
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT = "Qwen2.5-0.5B"
 MODEL = ROOT / "models" / (os.environ.get("LAB_MODEL") or DEFAULT)
