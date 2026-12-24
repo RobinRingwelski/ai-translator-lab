@@ -431,6 +431,47 @@ To "Question: What is the capital of Germany? Answer:" the untouched model answe
 - How the model uses this difference by itself, or that the fact is stored here.
 - Anything beyond capitals and countries. 15 to 20 are all about ONE kind of fact, with sentences we wrote ourselves. More tests of this kind will not tell us how the model gets its answers in general. The next step should be broad.
 
+**Experiments 21 and 22: ordinary sentences**
+
+*Question:* 11 to 20 were about a few kinds of questions we wrote ourselves. Do "few words decide" and "handed over late" hold for how the model works in general?
+
+*How (21):* 480 sentences from 463 Wikipedia articles, cut after 24 pieces. The model's own next piece is the answer, if its chance is at least 20% (75% of the sentences tried).
+- *Which words:* blank out one piece at stage 0. It decides if at least half of the chance is lost. The last piece is not counted.
+- *When:* at each stage, blank out everything but the last piece. The first stage from which half of the chance is kept is the handover.
+- A blank is the average of what the model holds. As a check: another sentence's numbers. The two agree within 3 stages for 76% of the sentences.
+
+*Results of 21, by the rules fixed beforehand*
+
+| Deciding pieces | none | 1 | 2-3 | 4-6 | 7 or more |
+|---|---|---|---|---|---|
+| Answers | 28% | 31% | 28% | 10% | 3% |
+
+| Handover at stage | 0 | 1-7 | 8-13 | 14-19 | 20-23 | Median |
+|---|---|---|---|---|---|---|
+| Ordinary sentences | 0% | 8% | 35% | 48% | 8% | 14 |
+| The same, other sentence as blank | 5% | 11% | 23% | 51% | 10% | 15 |
+| Capitals | 0% | 0% | 0% | 9% | 91% | 22 |
+
+- *Few words decide:* yes, 87% have 3 or fewer. Half of the deciding pieces are within 3 pieces of the end.
+- *Handed over late (stage 14 or later in 75%):* in between, 56%. Capitals are not typical. What we learned about timing from them does not hold in general.
+- *Kinds of answers work differently (4 stages, both halves):* not shown. Medians per kind lie between 12 and 18, except repeats (19 to 21), which had only 13 cases, too few to count.
+
+*22: two patterns from 21, on new sentences, rules fixed before running*
+
+| | Handover, average as blank | Handover, other sentence as blank |
+|---|---|---|
+| Repeats (60) against content words the model was equally sure of (60) | 19 / 16, holds | 20 / 17, holds |
+| 4 or more deciding pieces (24) against none (13) | 20 / 15, holds | 21 / 17, does not hold (shuffled 6.9%, bar 5%) |
+
+- *Repeats:* saying a word that was already in the text is handed over about 3 stages later. This is exactly at the bar we set. With equally few deciding pieces (1 to 3) the difference is 2 to 2.5 stages.
+- *More deciding words, later:* weak. It misses the bar with the second blank, there are few cases, and it is partly built in: an answer that survives losing any single word is sturdier anyway.
+
+*What it does NOT show*
+- Why repeats come later, or which parts do it.
+- What happens in the 28% where no single earlier word decides. The last piece alone is not enough there either (median stage 11), so the information seems to be spread over several words.
+- Anything about answers the model is unsure of (below 20%), or about texts longer than 24 pieces.
+- "Kinds" are simple rules for sorting words. Better groups may exist.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -439,7 +480,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- **Go broad:** does the picture from capitals (few words matter, handed over late to the last word) hold for hundreds of ordinary sentences and many kinds of answers?
+- Let the numbers find the groups: sort answers by HOW they are made (which parts matter), without telling it our kinds, and see if the groups mean something.
+- Repeats: which parts fetch the earlier word? Can we switch that off and predict what the model says instead?
 - Repeat the second run of 12 with a wording that the model really answers.
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
 - Test the hunch about routes with several wordings and equal lengths, decided beforehand.
