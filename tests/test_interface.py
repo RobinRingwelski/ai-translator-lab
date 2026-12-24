@@ -74,6 +74,16 @@ def test_explanations_only_for_what_we_studied():
     assert not engine.look("The capital city of banana is called")["studied"]
 
 
+def test_examples_on_the_page_work_and_can_be_changed():
+    """Every example must be measurable, and its suggested word must fit in part 4."""
+    page = (Path(engine.__file__).with_name("page.html")).read_text(encoding="utf-8")
+    examples = json.loads("[" + page.split("const EXAMPLES = [")[1].split("];")[0] + "]")
+    assert FRANCE == examples[0][0]
+    for text, old, new in examples:
+        words = [w["text"].strip() for w in engine.look(text)["words"]]
+        assert engine.swap(text, words.index(old), new, 0)["outcome"] == "other", text
+
+
 @pytest.fixture(scope="module")
 def address():
     server = make_server(0)

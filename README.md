@@ -57,7 +57,7 @@ Or with Docker Desktop (the model must be in `models/`, see Setup). This version
 docker compose up -d --build
 ```
 
-Then open http://localhost:8123. Write a prompt and see the answer, which words it depends on at each stage, and what happens when you replace a word inside the model. Explanations only appear for the one kind of question we have studied.
+Then open http://localhost:8123. The page is written for people who know nothing about AI. It goes step by step: the AI guesses the next word, which of your words mattered, when they mattered, what happens when you change a word halfway, and what we do and do not know. Explanations only appear for the one kind of question we have studied.
 
 ## Tests
 

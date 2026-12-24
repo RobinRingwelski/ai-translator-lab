@@ -68,6 +68,12 @@ def nothing_special():
 
 def look(prompt):
     """The answer, what else it considered, and which words the answer depends on at each stage."""
+    pieces(prompt)  # refuses what cannot be done
+    return measure(prompt)
+
+
+@lru_cache(maxsize=32)  # the same prompt always gives the same measurements
+def measure(prompt):
     ids = pieces(prompt)
     held, chance = read(torch.tensor([ids], device=device))
     answer = chance[0].argmax()

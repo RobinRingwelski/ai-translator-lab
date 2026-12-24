@@ -71,7 +71,7 @@ def make_server(port):
 
 
 if __name__ == "__main__":
-    engine.nothing_special()  # prepare first, so nobody has to wait for the page
+    engine.look("The capital city of France is called")  # the page opens with this one, so have it ready
     server = make_server(8123)
     print("Ready: http://localhost:8123  (Ctrl+C to stop)", flush=True)
     try:
