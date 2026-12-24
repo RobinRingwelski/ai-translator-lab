@@ -205,7 +205,44 @@ Same maths, on text nobody here chose: 3,000 Wikipedia sentences (WikiText-2) to
 - Fakes were "found again" 50% of the time here, more than the 19% in 09, so repeatability alone is weak evidence.
 - NOT tested: whether the AI uses these ingredients (pushing), and whether plain word counting without any AI would find the same ones.
 
+**Sixth experiment: where is the answer decided? (`11_where_is_it_decided.py`)**
+
+New direction from the human: do not judge the AI by what it should answer. Ask why it answers what it does, and accept that there may be no accurate "why".
+
+*Is the answer the same every time?* Two separate starts of the model gave exactly the same numbers and the same text. With the dice roll on, the text differed. All experiments here run with it off, or read the chances directly.
+
+*The swap:* two sentences that differ in one word (France / Germany). While the model reads one, we replace what it holds at one place and stage with what it held for the other, and see whether its answer moves to the other sentence's answer. 5 sentence types, 40 pairs each. Right or wrong answers do not matter.
+
+How often the other answer took over completely:
+
+| Stage | Swap at the word that differs | Same place, random | Same place, third sentence | Swap at the last word | Same place, random | Same place, third sentence |
+|---|---|---|---|---|---|---|
+| 0 | 100% | 9% | 0% | 0% | 0% | 0% |
+| 8 | 79% | 6% | 3% | 5% | 1% | 1% |
+| 14 | 65% | 8% | 3% | 12% | 3% | 4% |
+| 18 | 34% | 3% | 6% | 39% | 6% | 9% |
+| 20 | 22% | 3% | 4% | 56% | 8% | 5% |
+| 22 | 1% | 1% | 1% | 94% | 8% | 0% |
+
+*What is NOT a finding:* 100% at stage 0 and about 100% at the end are guaranteed by the design. The differing word is the only difference at the start, and the next word is always read from the last word.
+
+*What we can say*
+- When the handover happens. What matters sits at the differing word for a long time and moves to the last word late, mostly between stages 14 and 22 of 24.
+- It differs per sentence type. Typical stage where the last word takes over: feeling 15, place 16, opposite 19, kind 20, capital 22.
+- For capitals, opposites and kinds, almost nothing passes through the words in between (at most 4%). For feelings and places, a part does (41% and 27%).
+- Both halves of the pairs gave a similar map, with differences of up to about 20 points.
+
+*What it does NOT show*
+- It shows WHERE and WHEN, not WHY. We do not know what is moved, or how the model gets from "France" to "Paris".
+- "Facts go straight, open sentences go through the other words" is only a hunch: 5 sentence types, one wording each, and the sentences also differ in length.
+
+*Flaws*
+- The "shift" score is too generous: numbers from a third sentence score up to 47%, just for moving away from the first answer. The table above uses the strict measure instead.
+- For many opposites and feelings the model's top answer is a blank line ("____"), as in a school exercise. Those pairs compare a blank with a word.
+
 **Ideas for later**
+- What is handed over? Does the model already hold "Paris" at the word "France", or only "France", with the last word working out the rest?
+- Test the hunch about routes with several wordings and equal lengths, decided beforehand.
 - Two checks before we call these ingredients the AI's own: push them, and compare with plain word counting.
 - Let the human take the quiz.
 - What is in the unexplained 71%?

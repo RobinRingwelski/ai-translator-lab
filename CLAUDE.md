@@ -27,6 +27,12 @@ Wrong results here rarely crash. They look convincing. So before believing somet
 - Does it hold on examples we have not used yet?
 - If we change the thing we found, does the AI's behaviour change as expected?
 
+A failure is a result. The goal is to find out what is true, not to make experiments succeed. There may be no accurate "why" to find, and that is a fine outcome too.
+
+- Decide before running what would count as a success and what as a failure.
+- Report both in the same neutral tone, and always say what a result does NOT show.
+- Judge an explanation by what the AI actually does, not by what the correct answer would be.
+
 While playing around, anything goes. These questions apply when we want to say "we found something".
 
 ## Where we are starting

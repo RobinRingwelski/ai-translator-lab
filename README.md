@@ -14,6 +14,7 @@ The setup works: we can run the model and read its internal numbers. Results so 
 - **Topic:** with the language removed, a German sentence lands next to its English translation. A topic taken only from English sentences also changes what the model writes about in German (26 of 40 texts).
 - **Found without being told:** treating the numbers as a system of equations, the maths found German and four topics from unlabelled sentences. The pieces add and subtract: a topic minus its language part, pushed into German writing, gave German text on that topic (33 of 40). We picked those sentences ourselves.
 - **Ordinary text:** on Wikipedia sentences, the first try failed: fake ingredients could be named almost as well as real ones (83% vs 89% in a blind quiz). After fixing a flaw in how we averaged, real ones scored 100% and fakes 80%. Not yet tested: whether the model uses these ingredients.
+- **Where an answer is decided:** swapping the model's inner numbers between two sentences shows that what decides the answer stays at the key word (such as "France") for a long time, and moves to the last word between stages 14 and 22 of 24. This shows where and when, not why.
 - **Not found yet:** who does what to whom. What we read follows the word order, although the model itself answers such questions correctly.
 
 See the notes for details and limits.
