@@ -35,7 +35,7 @@ from pathlib import Path
 import torch
 from torch.nn.functional import normalize
 
-from lab import device, model, tokenizer
+from lab import STAGES, carry_on, device, read, swapped, tokenizer
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -47,33 +47,6 @@ FAMILIES = {
     "feeling": ("The man was very {} that day because he", "sad happy tired angry hungry rich sick proud afraid busy lonely nervous drunk lucky late quiet cold bored excited poor"),
     "place": ("When they arrived at the {} they saw a", "beach farm hospital airport church school castle restaurant zoo station forest museum prison hotel lake market bank library harbor theater"),
 }
-layers = model.model.layers
-STAGES = len(layers)  # stage n = what goes into layer n+1, so 0 is the plain input
-
-
-@torch.no_grad()
-def read(ids):
-    """What the model holds: [sentence, stage, token, number], and its chances (as logs)."""
-    out = model(ids, output_hidden_states=True, use_cache=False, logits_to_keep=1)
-    return torch.stack(out.hidden_states[:STAGES], 1), out.logits[:, -1].log_softmax(-1)
-
-
-@torch.no_grad()
-def carry_on(held, stage):
-    """Continue the calculation from what is held at a stage: [sentence, token, number] -> chances."""
-    model.model.layers = layers[stage:]
-    try:
-        return model(inputs_embeds=held, use_cache=False, logits_to_keep=1).logits[:, -1].log_softmax(-1)
-    finally:
-        model.model.layers = layers
-
-
-def swapped(held, stage, replacement, positions):
-    """The chances after replacing the tokens at these positions, at one stage."""
-    new = held[:, stage].clone()
-    new[:, positions] = replacement[:, positions]
-    return carry_on(new, stage)
-
 
 chosen = [f for f in FAMILIES if f in sys.argv[1:]]
 worst = 0.0

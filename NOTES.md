@@ -240,8 +240,39 @@ How often the other answer took over completely:
 - The "shift" score is too generous: numbers from a third sentence score up to 47%, just for moving away from the first answer. The table above uses the strict measure instead.
 - For many opposites and feelings the model's top answer is a blank line ("____"), as in a school exercise. Those pairs compare a blank with a word.
 
+**Seventh experiment: what is handed over? (`12_what_is_handed_over.py`)**
+
+Question: at the word "France", has the model already worked out "Paris", or does it only hold "France"?
+
+The test: take what it holds at "Germany" in a LANGUAGE question and put it into a CAPITAL question about France. "Berlin" means only the country was handed over. "German" means the finished answer was. The rule was fixed before the first run: only stages where a normal swap works at least half the time, and one outcome must be twice as common as the other.
+
+| Group | Cases | Country (Berlin) | Finished answer (German) | Rule says |
+|---|---|---|---|---|
+| Countries | 80 | 83-99% | 0% | only the country |
+| Countries, asked as question and answer | 80 | 76-89% | 1-7% | only the country |
+| Animals (baby, home, group) | 80 | 57-76% | 3-5% | only the animal |
+
+(Ranges are over early, middle and late stages. The first run had 24 cases of the first group; the rest was added to see if it held.)
+
+*What we can say:* before the handover, the key word tells the last word WHICH country or animal it is, not the finished answer to the question. The step from country to answer happens at the last word.
+
+*What it does NOT show*
+- HOW the last word gets from "Germany" and "capital" to "Berlin". The why is still open; we only know better where to look.
+- That "Paris" is absent at "France". The word may hold many facts about the country at once, whatever the question was. We only show that no question-specific finished answer is passed on.
+- The second look (reading the numbers directly as words) found no answer at the country word in the middle stages: close to guessing for countries, slightly above for animals. That is one simple way of reading, so it is only a hint.
+
+*Weak spots*
+- Animals are less clear: 40% of the outcomes there were neither answer. So the question does leave some trace on the word.
+- Mostly capitals and languages in the first group. The model answered "the" or a blank to the other questions.
+- In the question-and-answer group the model often just repeats the country ("continent of Germany": Germany). Those cases say little.
+- A first new wording gave 0 usable cases and was replaced.
+
+**Tests for our tools (`tests/`)**
+- 21 tests: same input gives identical numbers, also across separate starts; swapping in the same numbers changes nothing; the solver finds ingredients we planted and does not find them in scrambled numbers.
+- Checked by breaking the tools on purpose: each time the right tests failed.
+
 **Ideas for later**
-- What is handed over? Does the model already hold "Paris" at the word "France", or only "France", with the last word working out the rest?
+- What happens at the last word, around stage 21, that turns "Germany" plus "capital" into "Berlin"? Which part of that one layer does it, and where does the fact come from?
 - Test the hunch about routes with several wordings and equal lengths, decided beforehand.
 - Two checks before we call these ingredients the AI's own: push them, and compare with plain word counting.
 - Let the human take the quiz.

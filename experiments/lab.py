@@ -98,3 +98,31 @@ def write(openings, stage, pushes, new_tokens=24):
             handle.remove()
         texts += tokenizer.batch_decode(out[:, batch.input_ids.shape[1]:], skip_special_tokens=True)
     return texts
+
+
+layers = model.model.layers
+STAGES = len(layers)  # stage n = what goes into layer n+1, so 0 is the plain input
+
+
+@torch.no_grad()
+def read(ids):
+    """What the model holds: [sentence, stage, token, number], and its chances (as logs)."""
+    out = model(ids, output_hidden_states=True, use_cache=False, logits_to_keep=1)
+    return torch.stack(out.hidden_states[:STAGES], 1), out.logits[:, -1].log_softmax(-1)
+
+
+@torch.no_grad()
+def carry_on(held, stage):
+    """Continue the calculation from what is held at a stage: [sentence, token, number] -> chances."""
+    model.model.layers = layers[stage:]
+    try:
+        return model(inputs_embeds=held, use_cache=False, logits_to_keep=1).logits[:, -1].log_softmax(-1)
+    finally:
+        model.model.layers = layers
+
+
+def swapped(held, stage, replacement, positions):
+    """The chances after replacing the tokens at these positions, at one stage."""
+    new = held[:, stage].clone()
+    new[:, positions] = replacement[:, positions]
+    return carry_on(new, stage)

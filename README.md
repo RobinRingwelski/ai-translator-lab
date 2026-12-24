@@ -15,6 +15,7 @@ The setup works: we can run the model and read its internal numbers. Results so 
 - **Found without being told:** treating the numbers as a system of equations, the maths found German and four topics from unlabelled sentences. The pieces add and subtract: a topic minus its language part, pushed into German writing, gave German text on that topic (33 of 40). We picked those sentences ourselves.
 - **Ordinary text:** on Wikipedia sentences, the first try failed: fake ingredients could be named almost as well as real ones (83% vs 89% in a blind quiz). After fixing a flaw in how we averaged, real ones scored 100% and fakes 80%. Not yet tested: whether the model uses these ingredients.
 - **Where an answer is decided:** swapping the model's inner numbers between two sentences shows that what decides the answer stays at the key word (such as "France") for a long time, and moves to the last word between stages 14 and 22 of 24. This shows where and when, not why.
+- **What is handed over:** the key word passes on *which* country it is, not the finished answer. Numbers taken from Germany in a language question, placed in a capital question, make the model say "Berlin", not "German". The step that turns the country into an answer happens later, at the last word.
 - **Not found yet:** who does what to whom. What we read follows the word order, although the model itself answers such questions correctly.
 
 See the notes for details and limits.
@@ -35,6 +36,14 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-0.5B', local_dir='models/Qwen2.5-0.5B')"
 .venv\Scripts\python.exe experiments/00_look_inside.py
+```
+
+## Tests
+
+Our tools have automated tests. Our findings do not: their pass/fail rules are written in each experiment before it runs.
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q
 ```
 
 ## Before we say "we found something"

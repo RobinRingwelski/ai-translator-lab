@@ -33,6 +33,11 @@ A failure is a result. The goal is to find out what is true, not to make experim
 - Report both in the same neutral tone, and always say what a result does NOT show.
 - Judge an explanation by what the AI actually does, not by what the correct answer would be.
 
+## Test-driven, in two ways
+
+- **Tools** have a known right answer, so they get automated tests, written before the code. They live in `tests/`. Run them after every change to shared code. Now and then, break a tool on purpose to see that a test notices.
+- **Findings** do not have a known right answer. Write the expectations and the pass/fail rule into the experiment before the first run. Never write a test that demands a certain "why".
+
 While playing around, anything goes. These questions apply when we want to say "we found something".
 
 ## Where we are starting
