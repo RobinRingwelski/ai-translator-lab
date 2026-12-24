@@ -174,3 +174,36 @@ def plain(lang):
     """The sentences of one language, as normal text."""
     lines = SENTENCES[lang].splitlines()
     return [line.replace(" ", "") for line in lines] if lang == "Chinese" else lines
+
+
+# Who does what to whom. Same words, swapped roles.
+# English A, English B, then German as: "der A", "den A", "der B", "den B", verb.
+ROLES = """dog|man|bites|der Hund|den Hund|der Mann|den Mann|beißt
+doctor|teacher|calls|der Arzt|den Arzt|der Lehrer|den Lehrer|ruft
+father|son|is looking for|der Vater|den Vater|der Sohn|den Sohn|sucht
+king|thief|sees|der König|den König|der Dieb|den Dieb|sieht
+brother|friend|visits|der Bruder|den Bruder|der Freund|den Freund|besucht
+cook|waiter|asks|der Koch|den Koch|der Kellner|den Kellner|fragt
+wolf|bear|hunts|der Wolf|den Wolf|der Bär|den Bären|jagt
+boss|neighbour|knows|der Chef|den Chef|der Nachbar|den Nachbarn|kennt
+driver|policeman|hears|der Fahrer|den Fahrer|der Polizist|den Polizisten|hört
+boy|grandfather|loves|der Junge|den Jungen|der Großvater|den Großvater|liebt
+painter|poet|praises|der Maler|den Maler|der Dichter|den Dichter|lobt
+uncle|lawyer|pays|der Onkel|den Onkel|der Anwalt|den Anwalt|bezahlt
+farmer|soldier|saves|der Bauer|den Bauern|der Soldat|den Soldaten|rettet
+monkey|bird|watches|der Affe|den Affen|der Vogel|den Vogel|beobachtet
+guest|owner|greets|der Gast|den Gast|der Besitzer|den Besitzer|begrüßt
+donkey|fox|kicks|der Esel|den Esel|der Fuchs|den Fuchs|tritt"""
+
+
+def roles():
+    """Three lists of (A does it to B, B does it to A): English, German, and
+    German with the object first, which flips the word order but not the meaning."""
+    english, german, flipped = [], [], []
+    for line in ROLES.splitlines():
+        a, b, does, der_a, den_a, der_b, den_b, tut = line.split("|")
+        cap = lambda x: x[0].upper() + x[1:]
+        english.append((f"The {a} {does} the {b}.", f"The {b} {does} the {a}."))
+        german.append((f"{cap(der_a)} {tut} {den_b}.", f"{cap(der_b)} {tut} {den_a}."))
+        flipped.append((f"{cap(den_b)} {tut} {der_a}.", f"{cap(den_a)} {tut} {der_b}."))
+    return english, german, flipped

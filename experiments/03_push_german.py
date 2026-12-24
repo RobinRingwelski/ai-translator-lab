@@ -14,15 +14,13 @@ Run from the project folder:
     .venv/Scripts/python.exe experiments/03_push_german.py
 """
 
-import re
 from collections import Counter
 
 import torch
 
-from lab import START, device, model, record, tokenizer
+from lab import device, language, record, write
 from sentences import NEW_ENGLISH, NEW_GERMAN, plain
 
-NEW_TOKENS = 24
 CONTROLS = 10
 
 TUNING = ["Last summer my family and I travelled to", "The best way to learn something is",
@@ -36,40 +34,6 @@ TESTING_DE = ["Der alte Mann setzte sich und", "Mein Lieblingsessen ist", "Nach 
               "Das Problem mit dieser Idee ist", "Gestern traf ich eine Frau, die", "Ein guter Freund ist jemand",
               "Die Firma teilte mit, dass", "In der Nacht ist der Wald", "Kinder brauchen",
               "Das Buch erzählt die Geschichte von"]
-
-# Small words that exist in only one of the two languages.
-GERMAN = set("der das und ist nicht ein eine einen einem einer ich er sie wir mit auf für von zu im den dem "
-             "sich auch aber wie es haben wurde sind mein meine ihre seine wenn dass bei oder nach".split())
-ENGLISH = set("the a and is not of to with for from i you he she we it that this have had are my his her at on by "
-              "as be or if when there your our their were".split())
-
-
-def language(text):
-    words = re.findall(r"\w+", text.lower())
-    g, e = sum(w in GERMAN for w in words), sum(w in ENGLISH for w in words)
-    return "German" if g > e else "English" if e > g else "unclear"
-
-
-@torch.no_grad()
-def write(openings, stage, pushes):
-    """Continue each opening while adding its own push at one stage."""
-    texts = []
-    for i in range(0, len(openings), 60):
-        batch = tokenizer(openings[i : i + 60], return_tensors="pt", padding=True, padding_side="left").to(device)
-        push = pushes[i : i + 60, None]
-
-        def hook(_module, _inputs, output):
-            return (output[0] + push, *output[1:]) if isinstance(output, tuple) else output + push
-
-        # Stage n is what comes out of layer n, and layers are counted from 0 here.
-        handle = model.model.layers[stage - 1].register_forward_hook(hook)
-        try:
-            out = model.generate(**batch, max_new_tokens=NEW_TOKENS, do_sample=False, pad_token_id=START)
-        finally:
-            handle.remove()
-        texts += tokenizer.batch_decode(out[:, batch.input_ids.shape[1]:], skip_special_tokens=True)
-    return texts
-
 
 def tally(texts):
     c = Counter(map(language, texts))

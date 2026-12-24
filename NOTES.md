@@ -72,7 +72,46 @@ Setting chosen on 8 other openings: stage 6, strength 1 (the average German-Engl
 - Only one single number was tried, at one stage. Others might work.
 - The pushed German is clumsy, like the model's normal German.
 
+**Second experiment: is what is left the meaning? (done)**
+
+Removing the language = subtracting each language's own average, taken from the first 20 pairs. (Comparing texts this way already exists.)
+
+*Matching (`04_find_meaning.py`), 20 new pairs*
+- Question: among 39 other new sentences, German and English mixed, is the nearest one the translation? Guessing gets 3%.
+- With the language removed: 98% at stage 5 (chosen on the first pairs), 100% at stages 6-20.
+- With the language left in: 0-50%.
+- Letters alone: 5-20%. An untrained model of the same shape: 0-3%. So it is not just spelling.
+- The "random" column adds a random gap between the languages instead of removing one, so it is a weak comparison. The untrained model and the letters are the ones that count.
+
+*Trick sentences: who does what to whom, 16 items, guessing = 8*
+- "Der Hund beißt den Mann" matched the right English sentence 16 of 16 (last token, stages 9-11).
+- "Den Mann beißt der Hund" means the same but names the man first: 1 of 16. So the pattern we read follows WHO IS NAMED FIRST, not who does it.
+- Yet the model knows. Asked who does it, it got 15 of 16 in English, 15 in normal German and 16 in flipped German.
+- So the roles are in there somewhere, and our way of reading misses them.
+
+*Pushing a topic across languages (`05_push_meaning.py`), 10 new German openings*
+
+Topic recipes made ONLY from English sentences (8 per topic), pushed while the model writes German. Setting chosen on 4 other openings: stage 6, strength 4.
+
+| Pushed | Texts about that topic | About one of the other topics |
+|---|---|---|
+| War | 5 of 10 | 0 |
+| Food | 8 of 10 | 0 |
+| Music | 8 of 10 | 0 |
+| Sea | 5 of 10 | 0 |
+
+- Without a push, each topic turned up in 0-1 of 10 texts. With random pushes of the same size, in 0-2% of 80 texts.
+- 38 of 40 pushed texts were judged to be still German.
+
+*What we can say:* in this model, topics are held in a form that English and German share, and we can read it and push it. We have NOT found full meaning: who does what to whom is missing from what we read.
+
+*Limits*
+- One model, two related languages, short simple sentences, four broad topics.
+- The pushed German is poor and loops a lot. Some texts slid into digits or exercise questions.
+- Topics are judged by a word list written before the run. It can miss texts: "Fluss" does not count as sea.
+- The results for trick sentences jump around between stages. The 16 and 1 out of 16 hold at three stages in a row.
+
 **Ideas for later**
-- Does the meaning survive the switch? Some pushed texts stayed on topic (war, old man and old woman). Not measured. If language can be removed, is what is left the meaning?
+- Where does the model keep who does what to whom? Averages and the last token both miss it. Look at the separate words instead: what differs on "Hund" when the dog bites and when it is bitten?
 - How few numbers does the recipe need before the switch stops working?
 - Does a stronger or different mix give Danish, which sits close to German?

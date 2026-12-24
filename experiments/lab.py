@@ -1,5 +1,6 @@
-"""Shared tools: load the model, and record the numbers inside it."""
+"""Shared tools: load the model, record the numbers inside it, and push them."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -18,15 +19,54 @@ START = tokenizer.convert_tokens_to_ids("<|endoftext|>")  # marks "a new text be
 
 
 @torch.no_grad()
-def record(texts):
+def record(texts, how="average", net=None):
     """What the model holds while reading each text: [text, stage, number].
 
-    Averaged over the tokens of the text. The start marker is left out: it is
-    the same for every text.
+    how="average": averaged over the tokens of the text. The start marker is
+                   left out: it is the same for every text.
+    how="last":    only the last token, which has seen the whole text.
+    net:           use another model instead of the normal one.
     """
+    net = net or model
     rows = [[START] + tokenizer(t).input_ids for t in texts]
     longest = max(map(len, rows))
     # Filler goes at the end, where it cannot affect the real tokens.
-    ids = torch.tensor([r + [START] * (longest - len(r)) for r in rows], device=device)
-    states = torch.stack(model.model(ids, output_hidden_states=True).hidden_states, 1)
-    return torch.stack([states[i, :, 1 : len(r)].mean(1) for i, r in enumerate(rows)])
+    ids = torch.tensor([r + [START] * (longest - len(r)) for r in rows], device=net.device)
+    states = torch.stack(net.model(ids, output_hidden_states=True).hidden_states, 1)
+    first = 1 if how == "average" else None
+    picked = [states[i, :, (first or len(r) - 1) : len(r)].mean(1) for i, r in enumerate(rows)]
+    return torch.stack(picked).to(device)
+
+
+# Small words that exist in only one of the two languages.
+GERMAN = set("der das und ist nicht ein eine einen einem einer ich er sie wir mit auf für von zu im den dem "
+             "sich auch aber wie es haben wurde sind mein meine ihre seine wenn dass bei oder nach".split())
+ENGLISH = set("the a and is not of to with for from i you he she we it that this have had are my his her at on by "
+              "as be or if when there your our their were".split())
+
+
+def language(text):
+    words = re.findall(r"\w+", text.lower())
+    g, e = sum(w in GERMAN for w in words), sum(w in ENGLISH for w in words)
+    return "German" if g > e else "English" if e > g else "unclear"
+
+
+@torch.no_grad()
+def write(openings, stage, pushes, new_tokens=24):
+    """Continue each opening while adding its own push at one stage."""
+    texts = []
+    for i in range(0, len(openings), 60):
+        batch = tokenizer(openings[i : i + 60], return_tensors="pt", padding=True, padding_side="left").to(device)
+        push = pushes[i : i + 60, None]
+
+        def hook(_module, _inputs, output):
+            return (output[0] + push, *output[1:]) if isinstance(output, tuple) else output + push
+
+        # Stage n is what comes out of layer n, and layers are counted from 0 here.
+        handle = model.model.layers[stage - 1].register_forward_hook(hook)
+        try:
+            out = model.generate(**batch, max_new_tokens=new_tokens, do_sample=False, pad_token_id=START)
+        finally:
+            handle.remove()
+        texts += tokenizer.batch_decode(out[:, batch.input_ids.shape[1]:], skip_special_tokens=True)
+    return texts

@@ -8,7 +8,13 @@ We try to work out our own approach rather than start from existing tools.
 
 ## Status
 
-The setup works: we can run the model and read its internal numbers. First result: we found a combination of numbers inside the model that controls whether it writes English or German. Adding it turned 9 of 10 new English openings German; random pushes of the same size turned 0 of 100. This is a small test on one model, see the notes for its limits.
+The setup works: we can run the model and read its internal numbers. Results so far, all small tests on one model:
+
+- **Language:** a combination of numbers inside the model controls whether it writes English or German. Adding it turned 9 of 10 new English openings German; random pushes of the same size turned 0 of 100.
+- **Topic:** with the language removed, a German sentence lands next to its English translation. A topic taken only from English sentences also changes what the model writes about in German (26 of 40 texts).
+- **Not found yet:** who does what to whom. What we read follows the word order, although the model itself answers such questions correctly.
+
+See the notes for details and limits.
 
 - First model: Qwen2.5-0.5B
 - Language: Python with PyTorch
