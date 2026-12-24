@@ -669,6 +669,31 @@ Shuffled pairs 0.0% everywhere. A and B HOLD in both.
 
 *Faster:* only the last word is calculated again when thinkers are replaced. Same group chosen, largest difference with the slow way 0.00004.
 
+**Experiment 34: does the very last thinker carry most of the habit?**
+
+*The claim:* the observation at the end of 33. Four rules, fixed before running, all needed in both AIs. 1500 sentences not used in 33. "Strict" = the habit is built only from rare answers.
+
+| Rule | Qwen2.5-0.5B (thinker 23) | SmolLM2-360M (thinker 31) |
+|---|---|---|
+| 1. Its habit moves the leaning by >= 0.2, twice any other late thinker | +0.57, next +0.14: true | +0.33, next +0.06: true |
+| 2. The same, strict | +0.68, next +0.12: true | +0.39, next +0.06: true |
+| 3. At least half of the late group and all after it together | 56%: true | 32%: NOT true |
+| 4. Rare: special keeps >= 10 points more than habit | -23, strict -19: NOT true | +10, strict +8: NOT true |
+| 4. Common: habit keeps >= 10 points more than special | +92, strict +107: true | +66, strict +75: true |
+
+The claim does NOT hold as a whole.
+
+*What we can say*
+- In both AIs the last thinker has by far the strongest habit of the late thinkers, and it pushes towards common words. Also with the strict habit, so we did not build that in.
+- Common answers gain from the habit alone (127% to 148% of their chance) and lose with only the special piece (41% to 61%). The medians agree: the habit keeps more in 85% to 96% of the common answers.
+- "Most of the habit" is too strong. In SmolLM2 it is spread over several thinkers.
+- The last thinker does not work like the late group in 32. There, rare words clearly needed the special piece. Here, in Qwen, the habit does better on average and it is about even per answer (54% to 46%).
+
+*What it does NOT show*
+- Why. The special piece of the last thinker may hold common words back when they do not fit. That is a new guess.
+- That the habit names common words directly. Read straight as words it goes with how common a word is, +0.23 in Qwen and +0.53 in SmolLM2. In SmolLM2 it pushes "the", "a" and the comma. In Qwen it mostly pushes digits and beginnings of names, and pushes rare nouns down.
+- The late group and the last thinker overlap in "together", and pushes do not simply add up. The shares in rule 3 are rough.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -678,7 +703,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- The very last thinker: does it carry most of the habit? Predict it on new sentences, in both AIs, with 29 to 32 repeated for it (see 33).
+- The last thinker: when only its special piece is left, common answers lose about half their chance (34). Does that piece hold common words back? Test it on its own, with a rule beforehand.
+- Repeat 32 (habit and special piece of the late group) in SmolLM2.
 - What is in the special piece of thinkers 19 to 22? Can we tell from it which word it lifts, before looking at the answer?
 - The habit: is it one push, or several for different situations (after a comma, in the middle of a word)?
 - Repeats: which parts fetch the earlier word? Can we switch that off and predict what the model says instead?
