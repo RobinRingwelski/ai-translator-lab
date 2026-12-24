@@ -24,7 +24,7 @@ import torch
 first_try = importlib.import_module("08_ordinary_text")
 
 STAGE, INGREDIENTS, SPARSITY, SENTENCES, EACH, SEED = 6, 16, 0.05, 3000, 10, 1
-SAVED = first_try.DATA / "quiz_again.pt"
+SAVED = first_try.SAVES / "quiz_again.pt"
 
 
 def do_solve():

@@ -1,7 +1,7 @@
 """Look at, and swap, the separate parts that work at the LAST word.
 
-Each layer has 14 "lookers" (attention heads), which fetch information from
-earlier words, and one "thinker" (the MLP), which works on what a word holds.
+Each layer has "lookers" (attention heads; 14 in Qwen2.5-0.5B), which fetch
+information from earlier words, and one "thinker" (the MLP), which works on what a word holds.
 """
 
 import torch
@@ -10,7 +10,7 @@ from lab import STAGES, carry_on, model
 
 layers = model.model.layers
 HEADS = model.config.num_attention_heads
-SIZE = model.config.hidden_size // HEADS  # numbers per looker
+SIZE = getattr(model.config, "head_dim", None) or model.config.hidden_size // HEADS  # numbers per looker
 
 
 @torch.no_grad()
