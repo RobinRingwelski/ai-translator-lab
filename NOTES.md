@@ -767,6 +767,35 @@ So a copied word is not enough, and the river question really does carry somethi
 - That a sum explains the answer. It misses about half (Qwen) and a third (SmolLM2) of the countries.
 - Anything beyond capitals and one way of asking.
 
+**Experiments 39 and 40: trace it back**
+
+*Question:* when does the country word have ready what is needed for "Paris", and when is it fetched? Own part = what the word holds minus the average of the other countries. "Ready": from a stage on, the own part no longer changes. "Fetched": swapping the country word no longer changes the answer.
+
+*39: four rules, fixed before running, needed in both. All four true in both.*
+
+| Rule | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. The bare word is not enough (at most 50% right) | 0% | 20% |
+| 2. Ready at least 3 stages before swapping stops working | stage 13 and 21 | stage 1 and 26 |
+| 3. The own part from the river question works too (at least 50%, and 20 points more than the bare word) | 91% | 100% |
+| 4. The last word gets it straight from the country word (the other sentence's "is" instead) | 100% (0%) | 99% (0%) |
+
+Qwen's "stage 13" is only the 80% bar: it is 94% right from stage 1, then dips to 79% in between. In both, one single layer does nearly all of it.
+
+*40, what does that mean? (afterwards, no rules)* "Ready" could mean that Paris is there, or only that the word can be recognised as France. It is the second:
+- The own part after the first layer, taken from "Yesterday my neighbour talked about France", works as well (91% / 95%). It needs only the thinker of layer 0, not the lookers. That thinker sees nothing but the word itself. So rule 1 shows that the word is put into another form, not that a fact is prepared.
+- What the main lookers bring to the last word reads as the country (Qwen layer 21: 56% country, 44% language, 0% capital; SmolLM2 layer 26: 50% / 48% / 0%, layer 27: 75% / 25% / 0%). The same with the country word frozen after layer 0.
+- The late thinkers at the last word are needed. If they give the average of the other countries, few capitals stay right: 24% in Qwen without 21-23, 11% in SmolLM2 without 26-31. As many thinkers just before them: 91% and 100%. No single one does it: the most important one alone costs 35 points (Qwen 23) and 11 points (SmolLM2 31).
+
+*The picture now:* the first layer turns the word into "this is France". It waits there. Late on, the last word fetches it, still as France. There the last thinkers turn it into Paris, several of them together.
+
+*Correction of 37 and 38:* "the river question already carries something about Paris" was too much. What is fetched there reads as the country and its language. France resembles Paris in the word list, so "own capital highest among the capitals" (37 rule 2) shows no more than that the country arrived. In 38 we did check for a copied word, but in the form it has BEFORE layer 0, and that form does not work anywhere later on. That was the wrong check.
+
+*What it does NOT show*
+- That the fact is stored in those thinkers. They are needed; other things may be needed too. Removing their own part could also break more than the fact.
+- That no trace of Paris is in what is fetched. "Reads as France" means France is stronger, not that Paris is absent.
+- Anything beyond capitals and one way of asking.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -776,7 +805,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Where is Paris (36-38): which earlier words do the lookers of layer 21 (Qwen) and 26 (SmolLM2) fetch it from, and from which layer is it ready there? Swap the country word layer by layer and see whether the part that points to the capital changes along. Rule beforehand, luck level = the copied word.
+- Where is Paris (39, 40): test with rules beforehand and other facts (language, for example) that the late thinkers turn the country into the answer. Give them "France" fetched in a river question together with the usual "capital" part: do they make Paris out of it?
 - The brake (35): is the always-on part simply "the stronger, the more it is lowered"? Then we could predict it from the odds alone, and what is left would be the part that knows the sentence.
 - Repeat 32 (habit and special piece of the late group) in SmolLM2.
 - What is in the special piece of thinkers 19 to 22? Can we tell from it which word it lifts, before looking at the answer?

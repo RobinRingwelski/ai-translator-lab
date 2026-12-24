@@ -144,3 +144,26 @@ def swapped(held, stage, replacement, positions):
     new = held[:, stage].clone()
     new[:, positions] = replacement[:, positions]
     return carry_on(new, stage)
+
+
+@torch.no_grad()
+def hold_word(held, position, given, first=0):
+    """The chances when the word at this position holds given[:, n] at every stage n from `first` on.
+
+    It is put back again before every layer, so the word itself cannot develop any
+    other way. The words after it are calculated again and see it like this.
+    given: [sentence, stage, number].
+    """
+    def put(n):
+        def hook(_module, args):
+            new = args[0].clone()
+            new[:, position] = given[:, n]
+            return (new, *args[1:])
+        return hook
+
+    handles = [layers[n].register_forward_pre_hook(put(n)) for n in range(first, STAGES)]
+    try:
+        return carry_on(held[:, first], first)
+    finally:
+        for h in handles:
+            h.remove()
