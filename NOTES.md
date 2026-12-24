@@ -472,6 +472,50 @@ To "Question: What is the capital of Germany? Answer:" the untouched model answe
 - Anything about answers the model is unsure of (below 20%), or about texts longer than 24 pieces.
 - "Kinds" are simple rules for sorting words. Better groups may exist.
 
+**Experiments 23 to 26: let the numbers form groups**
+
+*Question:* our own kinds of answers mostly did not differ in timing (21). Do answers fall into groups by HOW they are made, if only the numbers decide?
+
+*How:* 3000 new Wikipedia sentences, three sets of 1000 with different articles. A fingerprint for every answer: for each of the 360 parts (336 lookers, 24 thinkers), the share of the chance that is lost when that part does its average thing at the last word. Similar fingerprints form a group.
+
+*23, a shortcut that failed:* estimating all removals from how sensitive the answer is to each part. Correlation with really removing them 0.26, we needed 0.7. (Lookers 0.78, thinkers 0.26.) Not used. Instead we really remove every part, but calculate only the last word again. A test shows this gives the same numbers, about 47 times faster.
+
+*24, groups, rules fixed before 23:*
+
+| Groups | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| Found again by two separate sets (bar 0.7) | 0.96 | 0.92 | 0.57 | 0.74 | 0.78 | 0.67 | 0.53 | 0.55 | 0.55 |
+
+- They fit better than 20 fake clouds with the same averages and correlations, and (25) than 20 tougher fakes that also copy the values of every single part.
+- They go together with our kinds, which they never saw (0.34 bits, shuffled at most 0.05). But they are not the same sorting (agreement 0.09).
+
+*25, doubts:* nearly every group was about thinkers 0 and 23. Without those two, only 2 or 3 groups are found again (0.88 and 0.70), and they are different groups (agreement with the old ones 0.13 and 0.14). So the groups pass the rules, but which groups we get depends on two loud parts. We do not read more into them.
+
+*What came out of it:* one group had many names, words and parts of words, and relied on thinkers 19 to 23. Prediction, tested on the two sets we had not looked at in this way: content relies more on thinkers 19 to 22 than grammar words and signs. Pairs that the model was equally sure of, bar 10 points:
+
+| Average share of the chance lost | Content | Grammar and signs | Difference |
+|---|---|---|---|
+| Set 1, 293 pairs | 29% | 1% | 28 points |
+| Set 2, 283 pairs | 31% | 2% | 29 points |
+
+*26, a doubt about that:* "removed" meant "gets its average", and most answers are grammar words and signs. Did the average favour them? With the same 576 pairs:
+
+| The thinker is replaced by | Content | Grammar and signs | Difference |
+|---|---|---|---|
+| Average of grammar and signs | 32% | 2% | 30 points |
+| Fair average, half and half | 30% | 2% | 28 points |
+| Average of content | 28% | 2% | 27 points |
+| Nothing (zero) | 31% | 6% | 25 points |
+
+It holds. Shuffled pairs never gave such a difference (25).
+
+*Fits with before:* for capitals, thinkers 21 to 23 were needed to turn "France" and "capital" into an answer (14), and thinker 22 was where we could change it (17, 18). Now the same region matters for content in ordinary text.
+
+*What it does NOT show*
+- WHAT these thinkers do. "Looks up knowledge" would fit, but we have not tested that.
+- That it is about meaning. Content words are also rarer than grammar words. Being rare could be the real reason.
+- That grammar is made without thinkers. No single one of these four is needed. Together they might be.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -480,7 +524,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Let the numbers find the groups: sort answers by HOW they are made (which parts matter), without telling it our kinds, and see if the groups mean something.
+- Is it content, or just rare words? Compare rare and common words within content, on answers the model is equally sure of.
+- What do thinkers 19 to 22 add for content? Is it the same for names, words and parts of words?
 - Repeats: which parts fetch the earlier word? Can we switch that off and predict what the model says instead?
 - Repeat the second run of 12 with a wording that the model really answers.
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
