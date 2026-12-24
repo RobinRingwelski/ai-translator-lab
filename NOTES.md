@@ -396,6 +396,41 @@ To "Question: What is the capital of Germany? Answer:" the untouched model answe
 - That this is where the model stores the fact. We found a place where it CAN be changed.
 - That the change is complete. We only look at the first word of the answer. In about a quarter of the cases the new answer is neither capital.
 
+**Experiments 19 and 20: can capital and other cities be separated?**
+
+*Question:* in 18 the other cities of the country changed along with the capital. Was the change too rough, or does the model keep them together?
+
+*How:* the setting of 18, plus six city sentences that must stay ("A well-known port in France is the city of"). Judged on city sentences that are not in the equations, and only where the untouched model names a real city other than the capital. We read the untouched answers first.
+
+*19, 60 pairs, bars fixed beforehand:*
+
+| | Without city equations | With city equations | Random change | Bar |
+|---|---|---|---|---|
+| Capital: the other country's | 73% | 55% | 0% | 50% |
+| Other cities: own | 5% | 93% | 93% | 80% |
+| Topics: own | 92% | 92% | 95% | 80% |
+| Left-out countries: own capital | 93% | 96% | 99% | 90% |
+
+- It passes, but the capital only just, and it differs a lot between sentences (28% to 78%).
+- Capital questions without the word "capital" ("The parliament of France is in the city of") changed in 87% without and 40% with the city equations. So the change is not tied to the word "capital".
+
+*Doubt:* the sentences that stopped changing ended in "the city of", like most city sentences in the equations. Did the equations only learn to leave that ending alone?
+
+*20, 45 new pairs, designed after seeing 19, rule fixed before running.* Capital and city sentences that end the same way:
+
+| Capital sentences in the equations | Capital changes, same ending | Other cities stay, same ending | Capital changes, other ending | Other cities stay, other ending |
+|---|---|---|---|---|
+| Other ending | 31% | 92% | 55% | 78% |
+| Same ending | 71% | 89% | 74% | 83% |
+| **Both (decides)** | **72%** | **87%** | **81%** | **76%** |
+
+- By the rule: separated by meaning, not only by the ending. But the ending does matter: without an example of it in the equations, the change carries over badly.
+- So the change in 18 was too rough. The model gives us enough to tell "capital of France" from "other city in France" here.
+
+*What it does NOT show*
+- How the model uses this difference by itself, or that the fact is stored here.
+- Anything beyond capitals and countries. 15 to 20 are all about ONE kind of fact, with sentences we wrote ourselves. More tests of this kind will not tell us how the model gets its answers in general. The next step should be broad.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -404,7 +439,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Add "other cities must stay" to the equations of 18. Can capital and city be separated, or are they one thing for this model?
+- **Go broad:** does the picture from capitals (few words matter, handed over late to the last word) hold for hundreds of ordinary sentences and many kinds of answers?
 - Repeat the second run of 12 with a wording that the model really answers.
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
 - Test the hunch about routes with several wordings and equal lengths, decided beforehand.
