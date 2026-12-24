@@ -39,10 +39,12 @@ def record(texts, how="average", net=None):
 
 
 @torch.no_grad()
-def record_stage(texts, stage, batch=32):
+def record_stage(texts, stage, batch=32, equal=False):
     """Like record(), for many texts but only one stage: [text, number].
 
     Runs only the layers it needs. Texts of similar length go together.
+    equal=True scales every token to the same size before averaging, so a few
+    giant ones cannot drown the rest.
     """
     layers = model.model.layers
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
@@ -57,7 +59,8 @@ def record_stage(texts, stage, batch=32):
             ids = torch.tensor([r + [START] * (longest - len(r)) for r in rows], device=device)
             held = model.model(ids, output_hidden_states=True, use_cache=False).hidden_states[stage]
             for i, r, h in zip(part, rows, held):
-                out[i] = h[1 : len(r)].mean(0)
+                h = h[1 : len(r)]
+                out[i] = (h / h.norm(dim=-1, keepdim=True) if equal else h).mean(0)
     finally:
         model.model.layers = layers
     return torch.stack(out)

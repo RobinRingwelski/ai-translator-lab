@@ -182,8 +182,32 @@ Same maths, on text nobody here chose: 3,000 Wikipedia sentences (WikiText-2) to
 - Always put fakes in a naming test.
 - Check that a second start finds the same thing before giving anything a name.
 
+**Fifth experiment: the quiz again, with the fix (passed)**
+
+`10_quiz_again.py`, names in `10_names.md`. Every token counts equally, 16 ingredients, 10 real and 10 fake in the quiz, freshly drawn sentences. The bar was set beforehand: real must beat fake by a gap that luck gives less than 5% of the time.
+
+| | Right picks | Rebuilt (new text) | Found again |
+|---|---|---|---|
+| Real | 30 of 30 (100%) | 30% | 75% |
+| Fake (from scrambled numbers) | 24 of 30 (80%) | 7% | 50% |
+| Guessing | 50% | | |
+
+- Luck gives a gap this big 1.6% of the time. Passed.
+- The 10 real ones, as named before the quiz: measurements with units, naval and military operations, lists of people's names, chemistry, hedging and commentary, public services and social policy, Hindu and Indian religion, story scenes, sports scores, release and opening dates.
+- While naming, Claude guessed which 10 were fake and got 9 right. Last time that did not work (4 of 7). The real ones now look different from the fakes to a reader.
+
+*What we can say:* on Wikipedia text, at stage 6, the maths finds ingredients without labels that a reader can name, and the names predict new sentences better than names for fakes do.
+
+*Limits*
+- The gap is real but not huge: fakes still score 80%. A random mix of numbers also picks out similar sentences.
+- Claude named, answered and guessed the fakes, so it was not fully blind. A human taking the quiz would be a better test.
+- This was the second attempt. The fix was chosen because it made the solution repeatable, not by looking at quiz scores.
+- Fakes were "found again" 50% of the time here, more than the 19% in 09, so repeatability alone is weak evidence.
+- NOT tested: whether the AI uses these ingredients (pushing), and whether plain word counting without any AI would find the same ones.
+
 **Ideas for later**
-- Redo the blind quiz with equal tokens and 16 ingredients. The bar: clearly better than the fakes, not just better than guessing.
+- Two checks before we call these ingredients the AI's own: push them, and compare with plain word counting.
+- Let the human take the quiz.
 - What is in the unexplained 71%?
 - The calculating: can we predict an ingredient at one stage from the ingredients at the stage before?
 - Where does the model keep who does what to whom? Averages and the last token both miss it. Look at the separate words instead: what differs on "Hund" when the dog bites and when it is bitten?

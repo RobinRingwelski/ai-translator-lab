@@ -13,7 +13,7 @@ The setup works: we can run the model and read its internal numbers. Results so 
 - **Language:** a combination of numbers inside the model controls whether it writes English or German. Adding it turned 9 of 10 new English openings German; random pushes of the same size turned 0 of 100.
 - **Topic:** with the language removed, a German sentence lands next to its English translation. A topic taken only from English sentences also changes what the model writes about in German (26 of 40 texts).
 - **Found without being told:** treating the numbers as a system of equations, the maths found German and four topics from unlabelled sentences. The pieces add and subtract: a topic minus its language part, pushed into German writing, gave German text on that topic (33 of 40). We picked those sentences ourselves.
-- **Failed on ordinary text, so far:** on Wikipedia sentences, the ingredients could be named, but fake ones could be named almost as well (89% vs 83% in a blind quiz). We found one cause, a handful of tokens with enormous numbers, and have not repeated the quiz yet.
+- **Ordinary text:** on Wikipedia sentences, the first try failed: fake ingredients could be named almost as well as real ones (83% vs 89% in a blind quiz). After fixing a flaw in how we averaged, real ones scored 100% and fakes 80%. Not yet tested: whether the model uses these ingredients.
 - **Not found yet:** who does what to whom. What we read follows the word order, although the model itself answers such questions correctly.
 
 See the notes for details and limits.
