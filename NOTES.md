@@ -491,7 +491,7 @@ To "Question: What is the capital of Germany? Answer:" the untouched model answe
 
 *25, doubts:* nearly every group was about thinkers 0 and 23. Without those two, only 2 or 3 groups are found again (0.88 and 0.70), and they are different groups (agreement with the old ones 0.13 and 0.14). So the groups pass the rules, but which groups we get depends on two loud parts. We do not read more into them.
 
-*What came out of it:* one group had many names, words and parts of words, and relied on thinkers 19 to 23. Prediction, tested on the two sets we had not looked at in this way: content relies more on thinkers 19 to 22 than grammar words and signs. Pairs that the model was equally sure of, bar 10 points:
+*What came out of it (explained differently in 27 and 28: it is mostly about rare words):* one group had many names, words and parts of words, and relied on thinkers 19 to 23. Prediction, tested on the two sets we had not looked at in this way: content relies more on thinkers 19 to 22 than grammar words and signs. Pairs that the model was equally sure of, bar 10 points:
 
 | Average share of the chance lost | Content | Grammar and signs | Difference |
 |---|---|---|---|
@@ -516,6 +516,44 @@ It holds. Shuffled pairs never gave such a difference (25).
 - That it is about meaning. Content words are also rarer than grammar words. Being rare could be the real reason.
 - That grammar is made without thinkers. No single one of these four is needed. Together they might be.
 
+**Experiments 27 and 28: content, or just rare?**
+
+*Question:* 25 and 26 found that content relies on thinkers 19 to 22 and grammar words hardly do. Content words are also rarer. Which of the two is it?
+
+*How:* count every piece in all our Wikipedia sentences (1.3 million pieces). Compare answers the model was about equally sure of: other kind but equally common (within a factor 1.5), and same kind but at least 10 times as common. A difference counts from 10 points.
+
+*27, the 3000 answers of 24:*
+
+| Share of the chance lost | | | Difference | Pairs |
+|---|---|---|---|---|
+| Equally common: content / grammar and signs | 20% | 12% | 8 points | 124 |
+| Equally common: whole content words / grammar words | 16% | 15% | 1 point | 60 |
+| Content: rare / common | 36% | 24% | 12 points | 347 |
+
+By the rule: rarity. But the cleanest comparison had only 60 pairs, so we repeated it.
+
+*28, 1510 answers from new sentences, whole words only:*
+
+| Times in our text | 3-30 | 30-300 | 300-1,000 | 1,000-3,000 | 3,000-10,000 | over 10,000 |
+|---|---|---|---|---|---|---|
+| Content | 32% | 23% | 19% | 12% | - | - |
+| Grammar words | 15% | 16% | 6% | 4% | 4% | -4% |
+
+| | | | Difference (95% margin) | Pairs |
+|---|---|---|---|---|
+| Equally common: content / grammar words | 17% | 10% | 7 points (4 to 10) | 356 |
+| Content: rare / common | 28% | 14% | 14 points (10 to 18) | 276 |
+| Grammar words: rare / common | 13% | 0% | 13 points (11 to 15) | 342 |
+
+- Rarity matters, within both kinds. "Content relies on these thinkers" was mostly "rare words rely on these thinkers".
+- By the rule, being content plays no LARGE part. It passes only just, and the 7 points that are left are not luck (shuffled 0.0%). So: a small part, or a sign that our way of sorting and counting is rough.
+- For the most common words, removing one of these thinkers even helps a little (-4%).
+
+*What it does NOT show*
+- Why. A guess that fits: late in the calculation the model leans towards common words, and these thinkers push towards the special word that fits here. Not tested.
+- "Rare" is counted in Wikipedia, not in what the model was trained on. We cannot see that.
+- Rare words also differ in other ways, such as length and how surprising they are. We only held certainty equal.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -524,8 +562,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Is it content, or just rare words? Compare rare and common words within content, on answers the model is equally sure of.
-- What do thinkers 19 to 22 add for content? Is it the same for names, words and parts of words?
+- Test the guess from 28: without thinkers 19 to 22, does the model fall back to common words? Predict which word it will say instead.
 - Repeats: which parts fetch the earlier word? Can we switch that off and predict what the model says instead?
 - Repeat the second run of 12 with a wording that the model really answers.
 - How do thinkers 21, 22 and 23 combine "Germany" and "capital" into "Berlin"? Is there something like a stored fact in there that we can point at, change, and predict the effect of?
