@@ -17,8 +17,27 @@ Newest first. Failures included.
 - For "The capital of France is", its top guess is " Paris" at 31.6%.
 - Watch out: the last stage has been through an extra rescaling step. Do not compare its numbers directly with earlier stages.
 
+**Language check (`experiments/01_language_check.py`)**
+
+Same 20 everyday sentences in six languages. Surprise in bits per sentence; lower means the model knows the language better.
+
+| Language | Bits | vs English | 95% range | Scrambled word order |
+|---|---|---|---|---|
+| English | 39.3 | 1.00x | - | 2.45x worse |
+| Chinese | 45.1 | 1.15x | 1.09-1.21 | 1.73x worse |
+| Spanish | 55.6 | 1.41x | 1.34-1.49 | 1.89x worse |
+| French | 56.5 | 1.44x | 1.33-1.55 | 2.00x worse |
+| German | 61.0 | 1.55x | 1.46-1.65 | 1.74x worse |
+| Danish | 98.3 | 2.50x | 2.35-2.67 | 1.20x worse |
+
+- German is close to French and Spanish. Scrambling hurt all 20 German sentences, so the model knows German word order, not just German words.
+- Danish is clearly weak. Do not use it with this model.
+- Surprise: the model reads German much better than it writes it. Its German loops and has grammar mistakes, and it gave Berlin 1.5 million inhabitants (far too few).
+- Limits: only 20 simple sentences, translated by Claude and not checked by a native speaker. Languages need different numbers of words, so small differences between them mean little. Always taking the top guess also encourages loops.
+- Decision: use German vs English, because the human reads German and can judge the output.
+
 **First experiment (planned, not run)**
-- Question: is there a combination of internal numbers that separates French from English text with the same meaning?
+- Question: is there a combination of internal numbers that separates German from English text with the same meaning?
 - Check 1: does it beat random combinations?
 - Check 2: does it work on sentences we have not used?
 - Check 3: if we push that combination up or down, does the model switch language?

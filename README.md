@@ -8,7 +8,7 @@ We try to work out our own approach rather than start from existing tools.
 
 ## Status
 
-The setup works: we can run the model and read its internal numbers. No experiments run and no findings yet.
+The setup works: we can run the model and read its internal numbers. We have measured how well the model knows six languages, and will start with German and English. No findings about its inner workings yet.
 
 - First model: Qwen2.5-0.5B
 - Language: Python with PyTorch
