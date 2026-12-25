@@ -34,6 +34,7 @@ from collections import defaultdict
 import torch
 
 import lab
+from cool import rest
 from lab import STAGES, device, model, read, tokenizer
 from parts import HEADS, looker_adds, read_parts, swap_parts
 from which_model import NAME
@@ -79,6 +80,7 @@ def collect(rows):
             out["answer"].append(chance.argmax(-1).cpu())
             out["sure"].append(chance.max(-1).values.exp().cpu())
             out["rows"] += some[at : at + 32]
+            rest()
     return {k: v if k == "rows" else torch.cat(v) for k, v in out.items()}
 
 

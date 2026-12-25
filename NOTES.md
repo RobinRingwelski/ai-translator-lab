@@ -953,6 +953,31 @@ So these lookers bring what the sentence is about, mostly places and peoples, al
 - That other lookers have nothing to say. We only tested three, chosen for capitals.
 - That the AI uses the topic for something. That was not tested.
 
+**Experiments 51 and 52: the topic**
+
+*Question:* do the 3 lookers of 47 read the topic, and does the AI use it when it writes on? 2000 sentences per AI, never used before; only the quarter where the reading is strongest (624 in Qwen, 538 in SmolLM2). Everyday words and words that look like one already in the sentence do not count. Every sentence gets a partner from another article. Then the AI writes 25 pieces: untouched, with the average in the place of what the 3 lookers bring ("none"), or with what they brought in the partner's sentence ("swapped").
+
+*Stopped twice on 25 December 2026* because the graphics card got too full and hot. After that only breaks, saving and memory use were changed, not the rules. The reading part of Qwen had already come in by then and came out the same again.
+
+| Rule, fixed beforehand | Qwen2.5-0.5B | SmolLM2-360M |
+|---|---|---|
+| 1. Words read stand in the own article at least 2 times as often as in the partner's, and 5 points more (random lookers at most half the difference) | 41.0% against 3.4% (random +2.6 points): true | 31.4% against 2.7% (+0.2): true |
+| 2. "None": the lead of the own article in the words written falls by at least 25% (random at most half) | 36.0 to 31.8 points, 12% (random -0.8 points): NOT true | 34.0 to 31.0 points, 9% (-0.1): NOT true |
+| 3. "Swapped": words written stand at least 5 points more often in the partner's article (random at most half) | +2.3 (margin 0.3 to 4.2; random -0.1): NOT true | +2.5 (margin 0.8 to 4.2; random -0.1): NOT true |
+
+*So:* they do read the topic, in both AIs. By our rule the AI does NOT use it when writing on. The effects are not zero: small, in the expected direction, the same size in both AIs, with margins above 0, and absent with random lookers on average. So more like "a little" than "not at all".
+
+*52, looking closer (afterwards, no rules)*
+- Words read in the partner's sentence turn up in 4.3% / 3.7% of the swapped texts, against 0.2% / 0.7% untouched. So now and then the lookers do push their words into the text.
+- "Swapped" takes the own article down further than "none": 46.6 to 43.8 to 40.1% in Qwen, 43.1 to 39.9 to 37.9% in SmolLM2 (that last step has a margin that reaches below 0).
+- We thought that the topic might matter more where it does not stand in the sentence itself. No clear sign of that: the fall with "none" is 2.1 against 3.0 points in Qwen, 3.9 against 3.0 in SmolLM2.
+
+*Why so little? (a hunch)* The words of the sentence are still there, and every other looker can go on reading them. We only changed 3 of them.
+
+*What it does NOT show*
+- That the topic does not matter to the AI. Only that these 3 lookers are not what keeps it on its subject.
+- Anything about sentences where these lookers say little: only the strongest quarter was used.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -962,7 +987,9 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- The translator (49, 50) reads the topic, not the next word. Test that with rules beforehand and without other forms of words already in the sentence. And: does it matter later on? Take the topic away and see whether the AI writes on about something else.
+- What does keep the AI on its subject (51)? Find ALL lookers that read the topic (choose on half of the articles, judge on the other half) and swap them together. Rule beforehand.
+- The topic reader works on ordinary text in two AIs (51): show it in the interface, with how strongly it speaks.
+- Long runs: `cool.py` takes breaks and stops at 82 degrees. Use `rest()` between batches in every new experiment.
 - The next word is often visible in the last word itself before these lookers (41% / 27%). Read the last word stage by stage on ordinary sentences: when does the answer appear, and which part brings it?
 - Do other lookers have their own subject (people, plurals, opposites)? Same method, choose on one half of the words, judge on the other.
 - Compare taking something out with a random piece that reaches equally far into the ANSWER, not only with one of the same size (44).
