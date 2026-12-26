@@ -70,7 +70,7 @@ Or with Docker Desktop (the model must be in `models/`, see Setup). This version
 docker compose up -d --build
 ```
 
-Then open http://localhost:8123. The page is written for people who know nothing about AI. It goes step by step: the AI guesses the next word, which of your words mattered, when they mattered, what happens when you change a word halfway, and what we do and do not know. Explanations only appear for the one kind of question we have studied.
+Then open http://localhost:8123. The page is written for people who know nothing about AI. You start a sentence and watch the AI calculate the next word, round by round: the numbers of every word, its guess so far, and the few small parts we think we recognise. Afterwards you can change a word halfway, and read how little of this we understand so far.
 
 ## Another AI
 

@@ -1043,6 +1043,9 @@ Lesson: a name needs a test on text where its subject occurs. Write new sentence
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
+- *Live view (26 Dec 2026):* the human wanted to SEE the calculation, not read a guide. `/run` sends the state after every round as soon as it is ready: the 896 numbers of every word as squares, the guess so far, and which known cells are on. The page plays it slowly; the AI itself needs under a second.
+- *The guess so far* reads the last word with the model's own last step, too early. In early rounds that is mostly nonsense, and the page says so. (This way of reading exists already elsewhere.)
+- *Known cells:* `experiments/56_dictionary_for_the_page.py` writes `interface/dictionary.json`: the 35 cells of 54 and 55 whose WHERE name passed the blind test, plus the two furniture cells (own sentences only). On = at least half its usual peak; that line was chosen for the page, not tested. What a cell pushes is only shown where that passed too. A cell can light up in the wrong place: "the word on" also lights at "the". So the page says "What we think we recognise".
 - *Which words matter:* one word at one stage is replaced by the average of what the model holds over 80 ordinary sentences. We show how much of the chance of the first answer word is lost. An average is a rough blank: the model may never hold it in real life. A chance that goes UP is shown as 0.
 - *Swap:* the same swap as in 11, for one word. The human predicts first.
 - *Written for newcomers:* the page says "cover" for blank out and "after n rounds" for stage n. Someone who knew nothing about the project (an AI helper playing that role, not a real person) read the text and told us where it got lost.

@@ -28,6 +28,19 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def send_live(self, messages):
+        """One line per message, sent as soon as it is calculated."""
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        try:
+            for message in messages:
+                self.wfile.write(json.dumps(message).encode() + b"\n")
+                self.wfile.flush()
+        except ConnectionError:
+            pass  # the page was closed or started another sentence: stop calculating
+
     def from_here(self):
         """Refuse other websites that try to use this page through the browser."""
         origin = self.headers.get("Origin")
@@ -45,9 +58,9 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 100_000))
         if not self.from_here():
             return self.reply(403, {"error": "Only for this computer."})
-        jobs = {"/look": lambda a: engine.look(a.get("prompt")),
-                "/cells": lambda a: engine.cells(a.get("prompt")),
+        jobs = {"/cells": lambda a: engine.cells(a.get("prompt")),
                 "/swap": lambda a: engine.swap(a.get("prompt"), a.get("position"), a.get("word"), a.get("stage"))}
+        jobs["/run"] = lambda a: engine.run(a.get("prompt"))
         if self.path not in jobs:
             return self.reply(404, {"error": "Not found."})
         try:
@@ -56,6 +69,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             with one_at_a_time:
                 result = jobs[self.path](asked)
+                if self.path == "/run":
+                    return self.send_live(result)
         except engine.Refused as why:
             return self.reply(400, {"error": str(why)})
         except ValueError:
@@ -72,7 +87,7 @@ def make_server(port):
 
 
 if __name__ == "__main__":
-    engine.look("The capital city of France is called")  # the page opens with this one, so have it ready
+    list(engine.run("The cat sat on the"))  # the first time is slow, so do that before anyone waits for it
     server = make_server(8123)
     print("Ready: http://localhost:8123  (Ctrl+C to stop)", flush=True)
     try:

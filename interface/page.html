@@ -3,375 +3,390 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI translator lab</title>
+<title>AI Translator</title>
 <link rel="icon" href="data:,">
 <style>
-/* The look of a cyanotype: one blue ink on paper, and its negative at night.
-   Ink strength always means a measured number. Yellow always means the word being looked at or replaced. */
+/* One blue ink on paper, and its negative at night. Blue squares are numbers above zero, rust below zero.
+   Yellow always means the word you are looking at. */
 :root { color-scheme: light dark;
-  --page: light-dark(#f7f9fa, #0a202e); --panel: light-dark(#e3eaee, #12303f); --empty: light-dark(#e6edf0, #16374a);
-  --ink: light-dark(#0a1f2d, #e9f2f5); --soft: light-dark(#435b69, #a5bfcb); --rule: light-dark(#b7c5cd, #325468);
-  --edge: light-dark(#5b7482, #7f9dac); --full: light-dark(#00334f, #dcf0f7); --on-full: light-dark(#fff, #0a202e);
-  --spot: #ffd43b; --on-spot: #0a1f2d; --error: light-dark(#a3201a, #ffaca3);
+  --page: light-dark(#f7f9fa, #0a202e); --panel: light-dark(#e9eff2, #10303f); --empty: light-dark(#d9e3e8, #1c4054);
+  --ink: light-dark(#0a1f2d, #e9f2f5); --soft: light-dark(#435b69, #a5bfcb); --edge: light-dark(#5b7482, #7f9dac);
+  --full: light-dark(#00486e, #bfe6f7); --on-full: light-dark(#fff, #0a202e); --below: light-dark(#b4461c, #ff9468);
+  --spot: #ffd43b; --error: light-dark(#a3201a, #ffaca3);
   --gauge: Bahnschrift, "DIN Alternate", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --copy: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 var(--copy); }
-main { max-width: 920px; margin: 0 auto; padding: 36px 20px 72px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--copy); }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
 h1, h2, h3, p, ol, ul { margin: 0; }
-h1, h2, h3, button, input, select, textarea, output, table, summary, .words, .specimen, .tiles, .fact, #verdict { font-family: var(--gauge); }
-h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 600; line-height: 1.15; text-wrap: balance; } h2 { font-size: 25px; font-weight: 600; line-height: 1.25; text-wrap: balance; } h3 { font-size: 15px; font-weight: 600; }
-.soft { color: var(--soft); } p, li { max-width: 68ch; }
+h1, h2, h3, button, input, select, textarea, output, table, summary, legend, .gauge { font-family: var(--gauge); }
+h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 600; line-height: 1.1; } h2 { font-size: 18px; font-weight: 600; line-height: 1.3; } h3 { font-size: 17px; font-weight: 600; margin-top: 8px; }
+header p { font-size: 19px; max-width: 58ch; margin-top: 10px; } p, li { max-width: 68ch; } .soft { color: var(--soft); } .small { font-size: 14px; line-height: 1.45; }
 .error { color: var(--error); font-weight: 600; } .error:not(:empty) { margin-top: 10px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-
 textarea, input, select { font-size: 16px; color: inherit; background: var(--page); border: 1px solid var(--edge); border-radius: 0; padding: 7px 10px; }
-button { font-size: 17px; font-weight: 600; color: var(--on-full); background: var(--full); border: 0; border-radius: 0; padding: 10px 24px; min-width: 128px; cursor: pointer; }
-button:hover { background: color-mix(in oklab, var(--full) 85%, var(--page)); }
-button:disabled { background: var(--edge); color: var(--page); cursor: wait; }
+button { font-size: 17px; font-weight: 600; color: var(--on-full); background: var(--full); border: 0; border-radius: 0; padding: 10px 22px; cursor: pointer; }
+button:hover { background: color-mix(in oklab, var(--full) 85%, var(--page)); } button:disabled { background: var(--edge); color: var(--page); cursor: wait; }
+button.plain { font-size: 15px; font-weight: 400; padding: 7px 13px; color: var(--ink); background: var(--panel); } button.plain:hover { background: var(--empty); } button.plain:disabled { color: var(--soft); background: var(--panel); }
 input[type=range], input[type=radio] { accent-color: var(--full); }
 
-header { display: grid; gap: 12px; margin-bottom: 32px; } header .name { font: 600 15px var(--gauge); color: var(--soft); }
-.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 8px; }
-.ask textarea { font: 21px/1.35 var(--gauge); padding: 12px 14px; min-height: 56px; resize: vertical; field-sizing: content; border: 2px solid var(--full); }
+form { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 28px; }
+form label { grid-column: 1 / -1; font: 600 16px var(--gauge); margin-bottom: 6px; }
+form textarea { font: 22px/1.35 var(--gauge); padding: 12px 14px; min-height: 58px; resize: none; field-sizing: content; border: 2px solid var(--full); }
+form button { font-size: 19px; padding: 0 30px; min-height: 58px; }
 .examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-.plain { font-size: 15px; font-weight: 400; min-width: 0; padding: 6px 12px; color: var(--ink); background: var(--panel); }
-.plain:hover { background: var(--empty); outline: 1px solid var(--edge); } .plain:disabled { background: var(--panel); color: var(--soft); }
-#wait { margin-top: 16px; font-weight: 600; }
-#results[aria-busy=true] { opacity: .45; }
-.step { border-top: 2px solid var(--full); margin-top: 52px; padding-top: 18px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
-.specimen { font-size: 23px; line-height: 1.45; max-width: none; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--soft); }
-.specimen b { font-weight: 600; color: var(--ink); } .specimen u { text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
-.words { list-style: none; padding: 0; margin: 0; font-size: 16px; max-width: 520px; }
-.words li { display: grid; grid-template-columns: 7em minmax(0, 1fr) 4em; gap: 10px; align-items: center; min-height: 28px; }
-.words .word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .words .chance { text-align: right; font-variant-numeric: tabular-nums; }
-.track { height: 12px; background: var(--empty); } .track i { display: block; height: 100%; min-width: 1px; background: var(--full); }
 
-.tiles { display: flex; flex-wrap: wrap; gap: 6px; }
-.tiles button { min-width: 44px; padding: 8px 11px 6px; font-size: 20px; line-height: 1.2; font-weight: 600; border: 0; }
-.tiles button.joined { margin-left: -5px; } .tiles small { display: block; min-width: 3.1em; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
-.tiles button:hover, .tiles button[aria-pressed=true] { outline: 3px solid var(--edge); outline-offset: 0; }
-.tiles button[aria-pressed=true] { box-shadow: 0 7px 0 var(--spot); }
-.ink, .tiles button.ink:hover { background: color-mix(in oklab, var(--full) var(--part), var(--empty)); color: light-dark(var(--by-day), var(--by-night)); }
-.fact { font-size: 19px; line-height: 1.45; min-height: 2.9em; margin-top: 4px; }
-.meaning { background: var(--panel); padding: 14px 18px; max-width: none; } .meaning:empty { display: none; }
-.key { display: flex; align-items: center; gap: 10px; font: 14px var(--gauge); color: var(--soft); flex-wrap: wrap; }
-.key i { width: 130px; height: 12px; background: linear-gradient(90deg in oklab, var(--empty), var(--full)); }
-.play { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; align-items: center; }
-.play input, .controls input[type=range] { width: 100%; padding: 0; height: 28px; margin: 0; }
-.ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); } .play .ends { grid-column: 2; }
-summary { cursor: pointer; font-weight: 600; } details > * + * { margin-top: 10px; }
-.scroll { overflow-x: auto; } table { border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
-th { font-weight: 400; padding: 4px; color: var(--soft); } td { min-width: 36px; height: 32px; padding: 0; text-align: center; }
-tbody th, thead th:first-child { position: sticky; left: 0; background: var(--page); text-align: left; white-space: nowrap; padding-right: 10px; } tbody th { color: var(--ink); font-size: 16px; }
+#intro { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+#intro li { border-top: 2px solid var(--full); padding-top: 12px; } #intro strong { display: block; font: 600 19px/1.3 var(--gauge); margin-bottom: 4px; }
 
-.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; } .controls label { display: grid; gap: 4px; min-width: 0; }
-.controls select, .controls label > input:not([type=range]) { width: 100%; height: 42px; } .controls .stage { grid-column: 1 / -1; }
-#which { background: var(--spot); color: var(--on-spot); font-weight: 600; } #which option { background: var(--page); color: var(--ink); }
-output { font-weight: 600; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
-fieldset label { display: flex; gap: 9px; align-items: center; min-height: 34px; cursor: pointer; } fieldset input { width: 17px; height: 17px; margin: 0; flex: none; }
-.step > button { justify-self: start; } #outcome { display: grid; gap: 12px; }
-#verdict { font-size: 21px; font-weight: 600; line-height: 1.35; }
-#compare { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } #compare h3 { font-weight: 400; font-size: 15px; color: var(--soft); overflow-wrap: anywhere; } #compare p { font: 600 23px/1.3 var(--gauge); overflow-wrap: anywhere; }
-#known, #parts, #partsOut { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); } #parts { margin-top: 8px; }
-.share { display: flex; height: 34px; font: 600 15px/34px var(--gauge); } .share span { padding: 0 10px; overflow: hidden; white-space: nowrap; }
-.share .done { background: var(--full); color: var(--on-full); } .share .open { flex: 1; background: var(--empty); outline: 1px dashed var(--edge); outline-offset: -1px; }
-#cells td { height: auto; min-width: 0; padding: 8px; text-align: left; vertical-align: top; line-height: 1.4; background: var(--panel); } #cells { min-width: 720px; } #cells thead th { text-align: left; padding: 4px 8px; } #cells small { display: block; margin-top: 4px; font-size: 13px; color: var(--soft); } .step h3 { margin-top: 12px; font-size: 18px; } ul.plainlist, ol.plainlist { padding-left: 1.3em; display: grid; gap: 8px; }
-@media (max-width: 560px) {
-  .ask { grid-template-columns: minmax(0, 1fr); } .controls, #compare { grid-template-columns: minmax(0, 1fr); } .step { margin-top: 40px; } .words li { grid-template-columns: 6em minmax(0, 1fr) 3.6em; }
-}
-@media (forced-colors: active) { .track { border: 1px solid; } .track i { background: CanvasText; forced-color-adjust: none; } .tiles button { border: 1px solid; } }
+#stage { margin-top: 32px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.track { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; background: var(--panel); padding: 14px 16px; }
+.track button { min-width: 104px; grid-row: span 2; } .track input { width: 100%; height: 26px; padding: 0; margin: 0; }
+.track div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--soft); } #roundOut { font-size: 17px; font-weight: 600; color: var(--ink); }
+#story { font-size: 18px; min-height: 3.1em; max-width: 90ch; }
+
+#words { display: flex; flex-wrap: wrap; gap: 14px 8px; align-items: flex-start; }
+.word { display: grid; gap: 5px; justify-items: center; padding: 6px 6px 8px; min-width: 84px; background: none; color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.25; }
+.word:hover { background: var(--panel); } .word[aria-pressed=true] { box-shadow: 0 4px 0 var(--spot); background: var(--panel); }
+canvas { display: block; image-rendering: pixelated; background: var(--empty); } .word canvas { width: 72px; height: 63px; }
+.need { width: 72px; height: 7px; background: var(--empty); } .need i { display: block; height: 100%; width: 0; background: var(--full); transition: width .3s; }
+#now { display: grid; gap: 5px; justify-items: start; min-width: 150px; padding: 6px; font: 600 19px/1.25 var(--gauge); }
+#now div { height: 63px; min-width: 130px; max-width: 260px; padding: 0 14px; display: grid; place-items: center; border: 2px dashed var(--edge); color: var(--soft); font-size: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#now.done div { border: 0; background: var(--full); color: var(--on-full); font-size: 26px; } #now span { font-size: 14px; font-weight: 400; color: var(--soft); }
+
+.sides { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; }
+.side { background: var(--panel); padding: 16px 18px 18px; display: grid; gap: 12px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+#big { width: 100%; max-width: 380px; aspect-ratio: 32 / 28; } #first { font: 15px/1.5 var(--gauge); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.key { display: flex; gap: 14px; flex-wrap: wrap; font: 14px var(--gauge); color: var(--soft); } .key i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+.bars { list-style: none; padding: 0; margin: 0; font: 16px var(--gauge); } .bars li { display: grid; grid-template-columns: 8em minmax(0, 1fr) 3.6em; gap: 10px; align-items: center; min-height: 27px; max-width: none; }
+.bars span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bars span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 11px; background: var(--empty); } .bar i { display: block; height: 100%; min-width: 1px; background: var(--full); }
+#parts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; height: 268px; overflow-y: auto; align-content: start; }
+#parts li { background: var(--page); padding: 8px 12px; line-height: 1.4; max-width: none; border-left: 5px solid var(--empty); } #parts li.fresh { border-left-color: var(--full); }
+#parts b { font: 600 16px/1.35 var(--gauge); display: block; } #parts small { font-size: 14px; color: var(--soft); display: block; }
+
+#finish { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } #sentence { font: 600 24px/1.4 var(--gauge); flex: 1 1 100%; max-width: none; color: var(--soft); overflow-wrap: anywhere; } #sentence b { color: var(--ink); text-decoration: underline 4px; text-underline-offset: 6px; }
+#more { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+details { border-top: 1px solid var(--edge); padding-top: 12px; } summary { cursor: pointer; font-size: 19px; font-weight: 600; } details > div { display: grid; gap: 14px; padding: 14px 0 20px; grid-template-columns: minmax(0, 1fr); } details details summary { font-size: 16px; }
+.controls { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 16px; } .controls label { display: grid; gap: 4px; align-content: start; min-width: 0; font-family: var(--gauge); } .controls select, .controls input:not([type=range]) { width: 100%; height: 42px; } .controls input[type=range] { padding: 0; height: 42px; margin: 0; width: 100%; }
+#swap { justify-self: start; } #verdict, #partsFact { font: 600 20px/1.4 var(--gauge); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 4px; font-weight: 600; } fieldset label { display: flex; gap: 9px; align-items: center; min-height: 32px; cursor: pointer; font-family: var(--gauge); } fieldset input { width: 17px; height: 17px; margin: 0; flex: none; }
+.share { display: flex; height: 34px; font: 600 15px/34px var(--gauge); } .share span { padding: 0 10px; overflow: hidden; white-space: nowrap; } .share span:first-child { background: var(--full); color: var(--on-full); } .share span:last-child { flex: 1; background: var(--empty); }
+.scroll { overflow-x: auto; } table { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 720px; font-size: 14px; } th { font-weight: 400; padding: 4px 8px; color: var(--soft); text-align: left; } td { padding: 8px; vertical-align: top; line-height: 1.4; background: var(--panel); } td small, th small { display: block; margin-top: 4px; font-size: 13px; color: var(--soft); }
+ul.list { padding-left: 1.2em; display: grid; gap: 8px; }
+@media (max-width: 760px) { .sides, .controls { grid-template-columns: minmax(0, 1fr); } #intro { grid-template-columns: minmax(0, 1fr); margin-top: 32px; } }
+@media (max-width: 520px) { .track div span { display: none; } form { grid-template-columns: minmax(0, 1fr); } .word { min-width: 62px; padding: 4px 3px 7px; font-size: 16px; } .word canvas, .need { width: 54px; } .word canvas { height: 47px; } #now div { height: 47px; } #parts { height: auto; max-height: 268px; } }
+@media (prefers-reduced-motion: reduce) { .need i { transition: none; } }
 </style>
 </head>
 <body>
 <main>
 <header>
-  <p class="name">AI translator lab</p>
-  <h1>What happens inside an AI before it answers?</h1>
-  <p>An AI seems to understand you. Inside, it only calculates with numbers. This page lets you look at a small AI while it does that: which of your words matter, when they matter, and what happens if you change one halfway.</p>
+  <h1>AI Translator</h1>
+  <p>An AI turns your words into numbers, calculates with them, and turns the result back into a word. Watch it happen, and see which of those numbers we can already translate.</p>
 </header>
 
-<section>
-  <label for="prompt"><h2>Start a sentence. The AI continues it.</h2></label>
-  <div class="ask">
-    <textarea id="prompt" rows="1" spellcheck="false">The capital city of France is called</textarea>
-    <button id="run">Look inside</button>
+<form id="ask">
+  <label for="prompt">Start a sentence. The AI will find the next word.</label>
+  <textarea id="prompt" rows="1" spellcheck="false">The cat sat on the</textarea>
+  <button id="run">Calculate</button>
+</form>
+<div class="examples"><span class="soft">Examples:</span></div>
+<p class="error" id="runError" role="alert"></p>
+
+<ol id="intro">
+  <li><strong>1. Words become numbers</strong>Every word is turned into a list of 896 numbers.</li>
+  <li><strong>2. The AI calculates</strong>In 24 rounds, the words change each other's numbers.</li>
+  <li><strong>3. Numbers become a word</strong>The numbers of the last word are read as the next word.</li>
+</ol>
+
+<section id="stage" hidden aria-label="The calculation">
+  <div class="track">
+    <button id="play" type="button">Pause</button>
+    <input id="round" type="range" min="0" max="24" value="0" aria-label="Round">
+    <div><span>words</span><output id="roundOut" for="round"></output><span>next word</span></div>
   </div>
-  <div class="examples"><span class="soft">Or try:</span></div>
-  <p class="error" id="runError" role="alert"></p>
-  <p id="wait" role="status"></p>
+  <p id="story"></p>
+  <div>
+    <div id="words"></div>
+    <p class="key" style="margin-top:12px"><span><i style="background:var(--full)"></i>bar under a word: how much the final word depends on it at this moment</span></p>
+  </div>
+  <div class="sides">
+    <section class="side">
+      <h2 id="bigTitle"></h2>
+      <canvas id="big" width="32" height="28" role="img" aria-label="The 896 numbers of the chosen word, drawn as squares"></canvas>
+      <div class="key"><span><i style="background:var(--below)"></i>below zero</span><span><i style="background:var(--empty)"></i>near zero</span><span><i style="background:var(--full)"></i>above zero</span></div>
+      <p id="first"></p>
+    </section>
+    <section class="side">
+      <h2 id="guessTitle">If it had to stop now, it would say</h2>
+      <ul id="guess" class="bars"></ul>
+      <h2>What we think we recognise</h2>
+      <ul id="parts" tabindex="0" aria-label="What we think we recognise"></ul>
+      <p class="small soft" id="known"></p>
+    </section>
+  </div>
+  <div id="finish" hidden>
+    <p id="sentence" role="status"></p>
+    <button id="next" type="button">Find the next word too</button>
+    <button id="again" type="button" class="plain">Watch again</button>
+  </div>
 </section>
 
-<div id="results" hidden>
-  <section class="step">
-    <h2>1. It guesses the next word</h2>
-    <p id="answer" class="specimen"></p>
-    <p>That is all this AI does. It gives every word it knows a chance of coming next, and here it picks the word with the highest chance. Then it adds that word and guesses again. The whole answer is made like this, so it can sound sure and still be wrong.</p>
-    <h3>Its best guesses for the first new word</h3>
-    <ul id="next" class="words"></ul>
-    <p class="soft" id="focus"></p>
-  </section>
-
-  <section class="step">
-    <h2>2. Which of your words made it guess that?</h2>
-    <p>To find out, we cover one word so the AI can no longer use it, and let it guess again. If its first guess becomes much less likely, that word mattered. We did this for every word.</p>
-    <p class="soft" id="label"></p>
-    <div class="tiles" id="cover"></div>
-    <div class="key">did not matter <i></i> mattered a lot</div>
-    <p class="fact" id="coverFact" aria-live="polite"></p>
-    <p class="soft" id="split" hidden>The AI cuts some words into pieces. Each piece has its own box.</p>
-  </section>
-
-  <section class="step">
-    <h2>3. What happens on the way to the guess?</h2>
-    <p>For the AI, every word is a list of 896 numbers. It recalculates all the lists 24 times. We call each time a round. In every round, a word can copy something from the words before it into its own list. After round 24, the AI reads its guess from the list of the last word only.</p>
-    <p>So now we let the AI do some rounds first, and only then cover a word. If that no longer changes anything, the word can still have been important: the AI may have copied what it needed already. Press play and watch.</p>
-    <div class="tiles" id="later"></div>
-    <div class="play">
-      <button id="play">Play</button>
-      <input id="round" type="range" min="0" value="0" aria-label="Rounds done">
-      <div class="ends"><span>before round 1</span><output id="roundOut" for="round"></output><span>almost done</span></div>
+<section id="more" hidden aria-label="Try more">
+  <details id="swapBox">
+    <summary>Change a word while it is calculating</summary>
+    <div>
+      <p>Your sentence stays the same. But after some rounds, we take out the numbers of one word and put in those of another. Does the AI notice?</p>
+      <div class="controls">
+        <label>Take out <select id="which"></select></label>
+        <label>Put in <input id="word" autocomplete="off" spellcheck="false"></label>
+        <label><span>When? <output id="stageOut" for="stageIn"></output></span><input id="stageIn" type="range" min="0" max="23" value="12"></label>
+      </div>
+      <button id="swap" type="button">Change it</button>
+      <p class="error" id="swapError" role="alert"></p>
+      <div aria-live="polite"><p id="verdict"></p><p id="means"></p></div>
     </div>
-    <p class="fact" id="laterFact"></p>
-    <p class="meaning" id="moved"></p>
-    <details>
-      <summary>Show all the numbers</summary>
-      <p class="soft">How much of its chance the first guess loses, in percent, when we cover the word on the left after that many rounds.</p>
-      <div class="scroll"><table id="inside"></table></div>
-    </details>
-  </section>
-
-  <section class="step">
-    <h2>4. Change a word while it is thinking</h2>
-    <p>Your sentence stays the same. But partway through, we take out the AI's numbers for one word and put in the numbers of another word. Will it change its guess?</p>
-    <div class="controls">
-      <label>Take out <select id="which"></select></label>
-      <label>Put in <input id="word" autocomplete="off" spellcheck="false" placeholder="a short, common word"></label>
-      <label class="stage"><span>When? <output id="stageOut" for="stage"></output></span> <input id="stage" type="range" min="0" max="23" value="12">
-        <span class="ends"><span>before round 1</span><span>almost done</span></span></label>
-    </div>
-    <fieldset>
-      <legend>What do you think will happen?</legend>
-      <label><input type="radio" name="guess" value="same"><span id="same"></span></label>
-      <label><input type="radio" name="guess" value="other"><span id="other"></span></label>
-      <label><input type="radio" name="guess" value="else">It says something else</label>
-    </fieldset>
-    <button id="swap">Try it</button>
-    <p class="error" id="swapError" role="alert"></p>
-    <div aria-live="polite"><div id="outcome" hidden>
-      <p id="verdict"></p>
-      <div id="compare"></div>
-      <p class="meaning" id="means"></p>
-    </div></div>
-  </section>
-
-  <section class="step">
-    <h2>5. So why did it say that?</h2>
-    <div id="known"></div>
-    <div id="parts" hidden>
-      <p>We opened up this one sentence. We can see a small piece of how it gets to its guess. Most of it we cannot explain.</p>
-      <h3>Small parts that push words</h3>
-      <p>In every round, the AI uses 4,864 small parts, about 117,000 in all. Each one looks at the numbers and reacts to a pattern of its own. The stronger it reacts, the more it pushes some words up and others down. We looked for the 30 that matter most for this guess. Three of them react to sitting: one to words like “sat”, and two to the place where you expect something to sit or lie on.</p>
-      <fieldset id="partsOff"><legend>Switch small parts off and see what it guesses</legend></fieldset>
-      <div id="partsOut" aria-live="polite"><p class="fact" id="partsFact"></p><ul id="partsNext" class="words"></ul></div>
-      <p class="soft">Switched off means: the part does what it does on average in ordinary text. The 30 different parts are one random choice. Over 20 such choices, “mat” kept 79% on average, and 57% at the lowest.</p>
+  </details>
+  <details id="offBox">
+    <summary>Switch small parts of the AI off</summary>
+    <div>
+      <p>In every round the AI uses 4,864 small parts, about 117,000 in all. Each reacts to a pattern of its own and pushes some words up and others down. For this sentence we looked for the 30 that matter most. Three of them react to sitting.</p>
+      <fieldset id="partsOff"><legend>Switch off</legend></fieldset>
+      <div aria-live="polite"><p id="partsFact"></p><ul id="partsNext" class="bars"></ul></div>
+      <p class="soft small">Switched off means: the part does what it does on average in ordinary text. The 30 different parts are one random choice. Over 20 such choices, “mat” kept 79% on average, and 57% at the lowest.</p>
       <h3>How much is still unexplained?</h3>
       <div class="share" id="share"></div>
       <p id="shareText"></p>
       <h3>What the 30 seem to do</h3>
       <p id="readings"></p>
-      <details>
-        <summary>Show all 30 and how their descriptions did in the test</summary>
-        <div class="scroll"><table id="cells"></table></div>
-      </details>
+      <details><summary>Show all 30 and how their descriptions did in the test</summary><div class="scroll"><table id="cells"></table></div></details>
     </div>
-    <h3>Where does it get the answer from?</h3>
-    <p>Not from the internet. Before anyone could use it, this AI was trained on a very large amount of text. What it learned from that is stored in 494 million fixed numbers, and it calculates with them in every round. We do not know yet where in there a fact like the name of a capital is stored.</p>
-    <h3>What we found in many other sentences</h3>
-    <ul class="plainlist">
-      <li>In 87% of 480 sentences from Wikipedia, only three words or fewer decided the guess. In the short examples on this page, more words matter.</li>
-      <li>When the guess is a word people do not use often, it depends more on work done in rounds 20 to 23 than when it is a very common word, like “the”. We saw the same in the late rounds of a second small AI.</li>
-    </ul>
-    <h3>Keep in mind</h3>
-    <ul class="plainlist">
-      <li>This is one small AI, called Qwen2.5-0.5B. Bigger ones, like the AI in a chat app, may work differently.</li>
-      <li>Covering a word shows that it matters. It does not show what the AI does with it.</li>
-    </ul>
-    <details>
-      <summary>How do you cover a word?</summary>
-      <p>We replace the AI's numbers for that word with the average numbers of words in ordinary sentences. The place in the sentence stays, but what was special about the word is gone. This is a rough tool: the AI can also get a little confused by the change itself.</p>
-    </details>
-  </section>
-</div>
+  </details>
+  <details>
+    <summary>How much of this do we understand?</summary>
+    <div>
+      <p><strong>Very little so far.</strong> Every number you see is real, but for almost all of them we do not know what they stand for.</p>
+      <div id="studied"></div>
+      <ul class="list">
+        <li><strong>The parts we recognise.</strong> We looked at the texts that switch a part on and described them. Then helpers (also an AI) had to pick out new texts from the description alone. Only descriptions that passed are used here. They were tested on Wikipedia texts, so for your sentence they can still be wrong. The two parts about sitting were only tried on 20 sentences of our own.</li>
+        <li><strong>“If it had to stop now”.</strong> We read the numbers of the last word as if all rounds were done. In the early rounds that is mostly nonsense: the AI is not made to be read there.</li>
+        <li><strong>The bar under a word.</strong> We replace that word's numbers by average ones and let the AI finish. The more the chance of the final word drops, the longer the bar. This shows that a word matters, not what the AI does with it.</li>
+        <li><strong>The speed.</strong> The AI needs less than a second for all rounds. We slow it down so you can follow it.</li>
+        <li><strong>The AI.</strong> This is one small AI, Qwen2.5-0.5B, running on this computer. Bigger ones may work differently. It says what is likely, so it can sound sure and still be wrong.</li>
+      </ul>
+    </div>
+  </details>
+</section>
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const ROUNDS = 24;
-// Each example with a word to change, so part 4 has something sensible to start with.
-const EXAMPLES = [["The capital city of France is called", "France", "Germany"], ["A baby dog is called a", "dog", "cat"],
-  ["In the morning the sun rises in the", "sun", "bread"], ["Two plus three equals", "three", "one"], ["The cat sat on the", "cat", "king"]];
-let current = "", shown = null, picked = 0, timer = 0;  // the prompt and the measurements now on the page
+// Each example with a word to change, so "Change a word" has something sensible to start with.
+const EXAMPLES = [["The cat sat on the", "cat", "king"], ["The capital city of France is called", "France", "Germany"],
+  ["He was thirsty, so he drank a glass of", "glass", "piece"], ["We wish you a merry Christmas and a happy New", "New", "birthday"]];
+const W = 32, H = 28;
+let run = null;  // the sentence on the page: {prompt, start, rounds: [...], end}
+let at = 0, picked = 0, playing = false, timer = 0, stopLoading = null, drawn = [], frame = 0;
 
 function make(tag, text, parent) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; parent?.append(e); return e; }
 const visible = word => word.trim() || (word.includes("\n") ? "(new line)" : "(space)");
 const piece = word => word === "" ? "·" : visible(word);  // empty: a letter whose text sits in a later piece
 const quote = word => `“${piece(word)}”`;
 const percent = x => x < .0005 ? "almost 0%" : (x * 100).toFixed(x < .0995 ? 1 : 0) + "%";
-const when = done => done === 0 ? "before round 1" : `after ${done} of ${ROUNDS} rounds`;
 function bars(list, parent) {
   parent.replaceChildren();
   for (const { word, chance } of list) {
-    const row = make("li", undefined, parent), name = make("span", visible(word), row);
-    name.className = "word"; name.title = JSON.stringify(word);
-    const track = make("div", undefined, row); track.className = "track";
-    make("i", undefined, track).style.width = chance * 100 + "%";
-    make("span", percent(chance), row).className = "chance";
+    const row = make("li", undefined, parent); make("span", visible(word), row).title = JSON.stringify(word);
+    const track = make("div", undefined, row); track.className = "bar"; make("i", undefined, track).style.width = chance * 100 + "%";
+    make("span", percent(chance), row);
   }
 }
-// One fixed scale for every word and every prompt. The text turns light or dark where that reads best.
-function ink(cell, x) {
-  cell.classList.add("ink");
-  cell.style.setProperty("--part", x * 100 + "%");
-  cell.style.setProperty("--by-day", x > .59 ? "#fff" : "#000");
-  cell.style.setProperty("--by-night", x > .39 ? "#000" : "#fff");
+
+/* ---- talking to the program ---- */
+async function send(path, body, signal) {
+  let reply;
+  try { reply = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal }); }
+  catch (e) { throw e.name === "AbortError" ? e : new Error("No contact with the program. Is it still running?"); }
+  if (!reply.ok) throw new Error((await reply.json().catch(() => ({}))).error ?? "The program gave an answer this page could not read.");
+  return reply;
 }
-async function ask(path, body) {
-  let reply, data;
-  try { reply = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
-  catch { throw new Error("No contact with the program. Is it still running?"); }
-  try { data = await reply.json(); } catch { throw new Error("The program gave an answer this page could not read."); }
-  if (!reply.ok) throw new Error(data.error);
-  return data;
-}
-async function busy(button, error, work) {
-  const label = button.textContent, focused = document.activeElement === button, all = [$("run"), $("swap"), ...document.querySelectorAll(".examples button")];
-  all.forEach(b => b.disabled = true);  // one at a time, so an answer never lands under another prompt
-  button.textContent = "Working..."; error.textContent = "";
-  try { await work(); } catch (e) { error.textContent = e.message; }
-  all.forEach(b => b.disabled = false); button.textContent = label;
-  if (focused && document.activeElement === document.body) button.focus();
+const ask = async (path, body) => (await send(path, body)).json();
+async function* lines(reply) {  // one message per line, as soon as it is calculated
+  const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader(); let rest = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return;
+    const parts = (rest + value).split("\n"); rest = parts.pop();
+    for (const line of parts) yield JSON.parse(line);
+  }
 }
 
-/* ---- parts 2 and 3: the sentence, shaded by how much each word matters ---- */
-const lost = (column, word) => shown.inside[column][word];
-function tiles(parent) {
-  parent.replaceChildren();
-  shown.words.forEach((w, i) => {
-    const b = make("button", piece(w.text), parent); b.type = "button"; make("small", "", b);
-    if (i && !/^\s/.test(w.text)) b.classList.add("joined");
-    b.onclick = () => { picked = i; paint(); };
+/* ---- the numbers as squares ---- */
+let ink;
+function colours() {  // canvas needs real colours, so let the browser work them out
+  const probe = make("i", undefined, document.body), rgb = name => { probe.style.color = `var(--${name})`; const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); c.fillStyle = getComputedStyle(probe).color; c.fillRect(0, 0, 1, 1); return c.getImageData(0, 0, 1, 1).data; };
+  ink = { zero: rgb("empty"), above: rgb("full"), below: rgb("below") }; probe.remove();
+}
+function draw(canvas, numbers, from) {
+  const c = canvas.getContext("2d"), image = c.createImageData(W, H);
+  for (let i = 0; i < W * H; i++) {
+    const x = numbers[from + i], to = x < 0 ? ink.below : ink.above, part = Math.min(1, Math.abs(x) / 110);
+    for (let k = 0; k < 3; k++) image.data[4 * i + k] = ink.zero[k] + (to[k] - ink.zero[k]) * part;
+    image.data[4 * i + 3] = 255;
+  }
+  c.putImageData(image, 0, 0);
+}
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function drawAll(target) {  // the squares flow from the old numbers to the new ones
+  cancelAnimationFrame(frame);
+  const old = drawn.length === target.length && !still.matches ? Float32Array.from(drawn) : null, begin = performance.now();
+  const step = now => {
+    const part = old ? Math.min(1, (now - begin) / 350) : 1;
+    drawn = old ? Float32Array.from(target, (x, i) => old[i] + (x - old[i]) * part) : Float32Array.from(target);
+    [...$("words").querySelectorAll("canvas")].forEach((c, i) => draw(c, drawn, i * W * H));
+    draw($("big"), drawn, picked * W * H);
+    if (part < 1) frame = requestAnimationFrame(step);
+  };
+  document.hidden ? step(begin + 350) : frame = requestAnimationFrame(step);
+}
+
+/* ---- showing one round ---- */
+function tiles() {
+  $("words").replaceChildren();
+  run.start.words.forEach((w, i) => {
+    const b = make("button", undefined, $("words")); b.type = "button"; b.className = "word"; b.title = "Show the numbers of this word";
+    const c = make("canvas", undefined, b); c.width = W; c.height = H; make("span", piece(w.text), b);
+    make("i", undefined, Object.assign(make("span", undefined, b), { className: "need" }));
+    b.onclick = () => { picked = i; show(at); };
   });
+  const now = make("div", undefined, $("words")); now.id = "now"; make("div", "?", now); make("span", "", now);
 }
-function shade(parent, column) {
-  [...parent.children].forEach((b, i) => {
-    ink(b, lost(column, i)); b.setAttribute("aria-pressed", String(i === picked));
-    const n = Math.round(lost(column, i) * 100); b.lastChild.textContent = n ? `−${n}%` : "0%";
-  });
-}
-function effect(column, word) {
-  const first = shown.next[0], x = lost(column, word), start = `Cover ${quote(shown.words[word].text)}`, late = column ? ` ${when(shown.stages[column])}` : "";
-  return `${start}${late}, and the chance of ${quote(first.word)} ` + (x < .005 ? "does not drop." : `drops from ${percent(first.chance)} to ${percent(first.chance * (1 - x))}.`);
-}
-function paint() {
-  const column = +$("round").value;
-  shade($("cover"), 0); shade($("later"), column);
-  $("coverFact").textContent = effect(0, picked); $("laterFact").textContent = effect(column, picked);
-  $("roundOut").textContent = column ? when(shown.stages[column]) : "";
-}
-function stop() { clearInterval(timer); timer = 0; $("play").textContent = "Play"; }
-$("round").oninput = () => { stop(); paint(); };
-$("play").onclick = () => {
-  if (timer) return stop();
-  const last = shown.stages.length - 1;
-  if (+$("round").value === last) $("round").value = 0;
-  paint(); $("play").textContent = "Pause";
-  timer = setInterval(() => { $("round").value = +$("round").value + 1; paint(); if (+$("round").value === last) stop(); }, 900);
+const settled = () => {  // the first round from which the final word stays the best guess
+  if (!run.end) return -1;
+  const same = run.rounds.map(r => r.guess[0].word === run.end.next[0].word);
+  return same.at(-1) ? same.lastIndexOf(false) + 1 : run.start.rounds;
 };
-// What the measurements say about the word we start with. Only said when the numbers are clear.
-function moved(word) {
-  const end = shown.stages.length - 1, last = shown.words.length - 1;
-  if (word < 0 || word === last || lost(0, word) < .5 || lost(end, last) < .5) return "";
-  const name = quote(shown.words[word].text), lastName = quote(shown.words[last].text);
-  if (lost(end, word) >= .1) return "";
-  const until = shown.stages[shown.inside.findLastIndex(row => row[word] >= .5)];
-  return `What you see: ${name} matters a lot ${until ? `until about round ${until}` : "at the start"}, but at the end you can cover it and almost nothing changes. That does not make it unimportant. The AI has most likely copied what it needed from ${name} to other words by then. At the end, everything depends on the last word, ${lastName}, because the guess is read from there.`;
+function story(state) {
+  const n = state.round, last = run.start.rounds;
+  if (n === 0) return "Every word is now a list of 896 numbers. Each square is one number. The AI only works with these, not with letters.";
+  if (n === last) { const s = settled(); return `Done. The numbers of the last word now say ${quote(state.next[0].word)}. ` + (s < last ? `That has been its best guess since round ${s}.` : "It only became the best guess in the last round."); }
+  if (n === 1) return "The rounds begin. In each round, every word looks at the words before it, and its numbers are recalculated.";
+  if (n === settled()) return `From this round on, ${quote(run.end.next[0].word)} stays the best guess.`;
+  if (state.on.length) return `A small part we know switches on at ${quote(run.start.words[state.on[0].word].text)}. In our tests it reacted to: ${state.on[0].when}.`;
+  return "The numbers change again. We cannot say yet what this round does." + (n < 16 ? " Read this early, they often give a nonsense word." : "");
 }
-function strongest() {  // the word before the last one that matters most at the start
-  const row = shown.inside[0].slice(0, -1).map((x, i) => shown.words[i].text.trim() ? x : -1);
-  return row.length ? row.indexOf(Math.max(...row)) : -1;
+function show(n) {
+  const all = [...run.rounds, ...(run.end ? [run.end] : [])], state = all[at = Math.min(n, all.length - 1)], last = run.start.rounds, done = state === run.end;
+  $("round").value = at; $("roundOut").textContent = at ? `round ${at} of ${last}` : "before round 1"; $("story").textContent = story(state);
+  $("round").setAttribute("aria-valuetext", $("roundOut").textContent);
+  drawAll(state.picture);
+  const need = done ? run.start.words.map((_, i) => +(i === run.start.words.length - 1)) : all.slice(0, at + 1).findLast(r => r.needed).needed;
+  $("words").querySelectorAll(".word").forEach((b, i) => { b.setAttribute("aria-pressed", String(i === picked)); b.querySelector(".need i").style.width = need[i] * 100 + "%"; });
+  const guess = done ? state.next : state.guess, now = $("now"); now.className = done ? "done" : "";
+  now.firstChild.textContent = visible(guess[0].word); now.lastChild.textContent = done ? `the next word, ${percent(guess[0].chance)} sure` : "best guess right now";
+  $("guessTitle").textContent = done ? "The next word" : "If it had to stop now, it would say"; bars(guess.slice(0, 4), $("guess"));
+  $("bigTitle").textContent = `The 896 numbers of ${quote(run.start.words[picked].text)}`;
+  $("first").textContent = `They begin with ${state.first[picked].join(", ").replaceAll("-", "−")} …`;
+  recognised(all.slice(0, at + 1));
+  $("finish").hidden = !done;
 }
-function table() {
-  const t = $("inside"); t.replaceChildren();
-  const head = make("tr", undefined, make("thead", undefined, t)); make("th", "Rounds done", head).scope = "col";
-  shown.stages.forEach(s => make("th", s, head).scope = "col");
-  const body = make("tbody", undefined, t);
-  shown.words.forEach((w, i) => {
-    const line = make("tr", undefined, body); make("th", piece(w.text), line).scope = "row";
-    shown.inside.forEach(row => ink(make("td", Math.round(row[i] * 100), line), row[i]));
-  });
+function recognised(rounds) {
+  const list = $("parts"); list.replaceChildren();
+  for (const r of [...rounds].reverse()) {
+    const same = Map.groupBy(r.on, p => p.part);
+    for (const group of same.values()) {
+      const p = group[0], row = make("li", undefined, list); if (r === rounds.at(-1)) row.className = "fresh";
+      make("b", p.when[0].toUpperCase() + p.when.slice(1), row);
+      const words = [...new Set(group.map(g => quote(run.start.words[g.word].text)))].join(", ");
+      make("small", `round ${r.round}, at ${words}` + (p.pushes ? `. Pushes: ${p.pushes}` : ""), row);
+    }
+  }
+  if (!list.children.length) make("li", "Nothing yet.", list).className = "soft";
+  $("known").textContent = `We can recognise ${run.start.known} of the AI's ${(run.start.parts * run.start.rounds).toLocaleString("en")} small parts. The rest is still untranslated.`;
 }
 
-/* ---- look at a sentence ---- */
-$("run").onclick = () => busy($("run"), $("runError"), async () => {
-  const prompt = $("prompt").value; let r;
-  stop(); $("results").setAttribute("aria-busy", "true");
-  $("wait").textContent = "The AI is guessing again and again, with a different word covered each time. This can take a minute for a long sentence.";
-  try { r = await ask("/look", { prompt }); } finally { $("results").removeAttribute("aria-busy"); $("wait").textContent = ""; }
-  current = prompt; shown = r; $("results").hidden = false;
+/* ---- playing ---- */
+function setPlaying(on) { playing = on; clearTimeout(timer); $("play").textContent = on ? "Pause" : "Play"; if (on) tick(); }
+function tick() {  // waits for the program when it is not ready yet; stays longer where there is something to read
+  const ready = run.rounds.length + (run.end ? 1 : 0);
+  if (at + 1 < ready) show(at + 1);
+  if (run.end && at === run.start.rounds) return setPlaying(false);
+  const wait = at <= 1 ? 2600 : run.rounds[at]?.on.length ? 1500 : 600;
+  timer = setTimeout(tick, at + 1 < ready ? wait : 150);
+}
+$("play").onclick = () => { if (!playing && run.end && at === run.start.rounds) show(0); setPlaying(!playing); };
+$("again").onclick = () => { show(0); setPlaying(true); $("stage").scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); };
+$("round").oninput = () => { setPlaying(false); show(+$("round").value); };
 
-  const first = r.next[0].word, starts = first.trim() !== "" && r.answer.startsWith(first);
-  $("answer").replaceChildren(prompt);
-  const answer = make("b", undefined, $("answer"));
-  if (starts) {
-    const gap = first.length - first.trimStart().length;
-    answer.append(first.slice(0, gap)); make("u", first.slice(gap), answer); answer.append(r.answer.slice(first.length));
-  } else answer.append(r.answer);
-  answer.append(" …");
-  bars(r.next, $("next"));
-  $("label").textContent = `The number in each box is how much of the chance of ${quote(first)} is lost when you cover that word. −100% means nothing is left. Click a word to see what happens to it.`;
-  $("focus").textContent = `The rest of this page is about one thing: how it got to ${quote(first)}.`;
-
-  tiles($("cover")); tiles($("later")); table();
-  $("split").hidden = !r.words.some((w, i) => i && /^[\p{L}\p{N}]/u.test(w.text) && /[\p{L}\p{N}]$/u.test(r.words[i - 1].text) || w.text === "");
-  $("round").max = r.stages.length - 1; $("round").value = 0;
-  const example = EXAMPLES.find(e => e[0] === prompt.trim());
-  picked = example ? r.words.findIndex(w => w.text.trim() === example[1]) : Math.max(0, strongest());
-  paint(); $("moved").textContent = moved(picked);
-  await known(first);
-
-  const which = $("which"); which.replaceChildren();
-  r.words.forEach((w, i) => { if (w.text.trim()) make("option", piece(w.text), which).value = i; });
-  which.value = picked;
-  if (which.selectedIndex < 0) which.selectedIndex = 0;
-  $("word").value = example ? example[2] : ""; $("stage").value = 12;
-  document.querySelectorAll("[name=guess]").forEach(g => g.checked = false);
-  $("swapError").textContent = ""; $("outcome").hidden = true; choices();
-});
-$("prompt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!$("run").disabled) $("run").click(); } };
+/* ---- starting a sentence ---- */
+$("ask").onsubmit = async e => {
+  e.preventDefault(); stopLoading?.abort(); const mine = stopLoading = new AbortController();
+  const prompt = $("prompt").value; $("runError").textContent = ""; $("run").textContent = "Starting…"; $("more").hidden = true;
+  if (run) setPlaying(false);
+  try {
+    let fresh = null;
+    for await (const message of lines(await send("/run", { prompt }, mine.signal))) {
+      if (mine.signal.aborted) return;
+      if (message.words) { fresh = { prompt, start: message, rounds: [], end: null }; continue; }
+      message.picture = new Int8Array(Uint8Array.from(atob(message.picture), c => c.charCodeAt(0)).buffer);
+      message.next ? fresh.end = message : fresh.rounds.push(message);
+      if (message.round === 0) {
+        run = fresh; drawn = []; picked = run.start.words.length - 1; $("intro").hidden = true; $("stage").hidden = false; $("round").max = run.start.rounds;
+        tiles(); show(0); setPlaying(true); $("run").textContent = "Calculate";
+        $("stage").scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
+      }
+    }
+    if (!fresh?.end) throw new Error("The calculation stopped halfway. Please try again.");
+    tools();
+  } catch (e) { if (e.name !== "AbortError" && !mine.signal.aborted) $("runError").textContent = e.message; }
+  finally { if (stopLoading === mine) $("run").textContent = "Calculate"; }
+};
+$("prompt").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("ask").requestSubmit(); } };
+$("next").onclick = () => { $("prompt").value = run.prompt + run.end.next[0].word; $("ask").requestSubmit(); };
 for (const [text] of EXAMPLES) {
   const b = make("button", text + " …", document.querySelector(".examples")); b.type = "button"; b.className = "plain";
-  b.onclick = () => { $("prompt").value = text; $("run").click(); };
-}
-function known(first) {
-  const box = $("known"); box.replaceChildren(); $("parts").hidden = !shown.cells;
-  if (shown.cells) return parts();
-  if (shown.studied) {
-    make("p", "For this kind of question we tested part of the explanation:", box);
-    const list = make("ol", undefined, box); list.className = "plainlist";
-    make("li", `After 16 rounds, the list of the last word (${quote(shown.words.at(-1).text)}) already contains what you are asking for: a capital.`, list);
-    make("li", "Around round 22, the last word picks up which country it is about. Not the answer itself, only the country.", list);
-    make("li", "In rounds 22 to 24, the AI turns those two into the name of a city. How it does that, we do not know yet.", list);
-    make("p", "This is what we saw for most countries in a group of up to 30. We did not check every country separately.", box).className = "soft";
-  } else make("p", `We do not know yet. You can see which words mattered for ${quote(first)} and when, and that is measured on your own sentence. But we have not studied this kind of sentence, so we cannot tell you how the AI turned those words into its guess. The one sentence where we looked at its small parts is “The cat sat on the …”, in the examples at the top.`, box);
+  b.onclick = () => { $("prompt").value = text; $("ask").requestSubmit(); };
 }
 
-/* ---- part 5, for the one sentence whose small parts we looked at (experiment 55) ---- */
+/* ---- once everything is calculated: things to try ---- */
+function tools() {
+  $("sentence").replaceChildren(run.prompt); const word = run.end.next[0].word, gap = word.length - word.trimStart().length;
+  $("sentence").append(word.slice(0, gap)); make("b", word.trim() ? word.slice(gap) : visible(word), $("sentence"));
+  $("more").hidden = false; $("offBox").hidden = !run.start.cells;
+  const example = EXAMPLES.find(e => e[0] === run.prompt), which = $("which"); which.replaceChildren();
+  run.start.words.forEach((w, i) => { if (w.text.trim()) make("option", piece(w.text), which).value = i; });
+  if (example) which.value = run.start.words.findIndex(w => w.text.trim() === example[1]);
+  if (which.selectedIndex < 0) which.selectedIndex = 0;
+  $("word").value = example ? example[2] : ""; $("stageIn").value = 12; clear();
+  const box = $("studied"); box.replaceChildren();
+  if (run.start.studied) make("p", `For this kind of question we tested a piece of the explanation. After 16 rounds, the last word already holds what you ask for: a capital. Around round 22 it picks up which country it is about. In the last rounds the AI turns those two into a city, and how it does that we do not know. We saw this for most countries in a group of up to 30.`, box);
+  if (run.start.cells) switches();
+}
+const when = n => n ? `after round ${n}` : "before round 1";
+function clear() { $("stageOut").textContent = when(+$("stageIn").value); $("verdict").textContent = $("means").textContent = $("swapError").textContent = ""; }
+$("stageIn").oninput = $("which").onchange = $("word").oninput = clear;
+$("word").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) $("swap").click(); };
+$("swap").onclick = async () => {
+  const mine = run, position = +$("which").value, word = $("word").value, stage = +$("stageIn").value; clear(); $("swap").disabled = true;
+  try {
+    const r = await ask("/swap", { prompt: run.prompt, position, word, stage });
+    if (mine !== run) return;
+    const old = quote(run.start.words[position].text), fresh = quote(word), now = quote(r.after[0].word);
+    $("verdict").textContent = r.outcome === "tie" ? "This one cannot tell us anything." : r.outcome === "same" ? `It still says ${now}.` : `Now it says ${now}, not ${quote(r.before[0].word)}.`;
+    $("means").textContent = { same: `Changing ${old} ${when(stage)} no longer changed the guess. Either the AI had already used that word, or the word does not decide this guess.`,
+      other: `${when(stage)[0].toUpperCase() + when(stage).slice(1)}, the AI was still using its numbers for ${old}. It answers as if you had written ${fresh}.`,
+      else: `The change did something, but it did not simply turn ${old} into ${fresh}: for that sentence its guess is ${quote(r.other[0].word)}.`,
+      tie: `The first guess is the same for ${old} and ${fresh}, so we cannot see which one it used. Try another word.` }[r.outcome];
+  } catch (e) { $("swapError").textContent = e.message; } finally { $("swap").disabled = false; }
+};
+
+/* ---- the one sentence whose small parts we looked at (experiment 55) ---- */
 const GROUPS = [["none", "Nothing"], ["sitting", "The 3 parts for sitting"], ["rest", "The other 27"], ["all", "All 30"], ["others", "30 different parts that react just as strongly"]];
 const TESTED = { held: "passed the test", failed: "failed the test", "not tested": "could not be tested" };
-async function parts() {
-  const prompt = current, r = await ask("/cells", { prompt });
-  if (prompt !== current) return;
+async function switches() {
+  const mine = run, r = await ask("/cells", { prompt: run.prompt });
+  if (mine !== run) return;
   const word = quote(r.answer), chance = name => r.off[name].find(w => w.word === r.answer)?.chance ?? 0;
   const show = name => {
     const first = r.off[name][0];
@@ -382,18 +397,14 @@ async function parts() {
   $("partsOff").replaceChildren($("partsOff").firstElementChild);
   for (const [name, text] of GROUPS) {
     const label = make("label", undefined, $("partsOff")), input = make("input", undefined, label); label.append(text);
-    input.type = "radio"; input.name = "off"; input.checked = name === "none"; input.onchange = () => show(name);
+    input.type = "radio"; input.name = "off"; input.value = name; input.checked = name === "none"; input.onchange = () => show(name);
   }
   show("none");
-
   const back = Math.round(r.back[30] * 100);
-  $("share").replaceChildren();
-  const done = make("span", `${back}% these 30`, $("share")); done.className = "done"; done.style.width = back + "%";
-  make("span", `${100 - back}% everything else`, $("share")).className = "open";
-  $("shareText").textContent = `We switched off all small parts for the last word, and then gave only these 30 back. That brings back ${back}% of the score of ${word}, and it is not enough to make it the guess. Even with the 1,000 most important parts it is only ${Math.round(r.back[1000] * 100)}%. So the 30 are needed, but they do not make the guess alone. Parts also work through each other, and we have not followed how. And even for these 30 we cannot say for sure what they do, as you can see below. So nearly all of this guess is still unexplained.`;
-
+  $("share").replaceChildren(); make("span", `${back}% these 30`, $("share")).style.width = back + "%"; make("span", `${100 - back}% everything else`, $("share"));
+  $("shareText").textContent = `We switched off all small parts for the last word, and then gave only these 30 back. That brings back ${back}% of the score of ${word}, and it is not enough to make it the guess. Even with the 1,000 most important parts it is only ${Math.round(r.back[1000] * 100)}%. And even for these 30 we cannot say for sure what they do. So nearly all of this guess is still unexplained.`;
   const held = part => r.cells.filter(c => c[part] === "held").length, tried = part => r.cells.filter(c => c[part] !== "not tested").length;
-  $("readings").textContent = `We wrote down for each part when it reacts and what it does. Then helpers (also an AI) had to recognise it in new text from the description alone. When it reacts: ${held("where_test")} of ${tried("where_test")} descriptions passed. What it does: ${held("does_test")} of ${tried("does_test")}. No part passed both, so read them as guesses. The three parts for sitting could not be tested this way, because sitting hardly occurs in those texts. We tried the two for something to sit on in 20 sentences we wrote ourselves, and there they did what the description says.`;
+  $("readings").textContent = `When it reacts: ${held("where_test")} of ${tried("where_test")} descriptions passed our blind test. What it does: ${held("does_test")} of ${tried("does_test")}. No part passed both, so read them as guesses. The three parts for sitting could not be tested this way, because sitting hardly occurs in those texts. We tried the two for something to sit on in 20 sentences we wrote ourselves, and there they did what the description says.`;
   const table = $("cells"); table.replaceChildren();
   const head = make("tr", undefined, make("thead", undefined, table));
   ["Round", "When it reacts", "What it does", `${piece(r.answer)} without it`].forEach(x => make("th", x, head).scope = "col");
@@ -404,36 +415,8 @@ async function parts() {
     make("td", percent(c.without), line);
   }
 }
-
-/* ---- part 4: change a word on the way ---- */
-function choices() {
-  $("stageOut").textContent = when(+$("stage").value);
-  $("same").textContent = `It still says ${quote(shown.next[0].word)}`;
-  $("other").textContent = $("word").value.trim() ? `It says what it would say for ${quote($("word").value)}` : "It says what it would say for the new word";
-}
-$("stage").oninput = $("which").onchange = $("word").oninput = () => { $("outcome").hidden = true; choices(); };
-$("word").onkeydown = e => { if (e.key === "Enter" && !e.isComposing && !$("swap").disabled) $("swap").click(); };
-$("swap").onclick = () => busy($("swap"), $("swapError"), async () => {
-  $("outcome").hidden = true;
-  const guess = document.querySelector("[name=guess]:checked")?.value;
-  if (!guess) throw new Error("First choose what you think will happen.");
-  const position = +$("which").value, word = $("word").value, stage = +$("stage").value;
-  const r = await ask("/swap", { prompt: current, position, word, stage });
-  const old = quote(shown.words[position].text), fresh = quote(word), now = quote(r.after[0].word);
-  const right = guess === r.outcome ? "You were right. " : "Not what you expected. ";
-  $("verdict").textContent = r.outcome === "tie" ? "This one cannot tell us anything." : right + { same: `It still says ${now}.`, other: `It now says ${now}.`, else: `It now says ${now}, which fits neither sentence's own guess.` }[r.outcome];
-  $("means").textContent = {
-    same: `${when(stage)[0].toUpperCase() + when(stage).slice(1)}, changing ${old} no longer changed the guess. Either the AI had already used that word, or the word does not decide this guess.`,
-    other: `${when(stage)[0].toUpperCase() + when(stage).slice(1)}, the AI was still using its numbers for ${old}. Your sentence never changed, but it answered as if you had written ${fresh}.`,
-    else: `The change did something, but it did not simply turn ${old} into ${fresh}. We cannot say more than that.`,
-    tie: `The AI's first guess is the same for ${old} and ${fresh}, so we cannot see which one it used. Try another word.` }[r.outcome];
-  $("compare").replaceChildren();
-  for (const [title, list] of [["Your sentence", r.before], ["Your sentence, changed on the way", r.after], [`If you had written: ${r.other_prompt}`, r.other]]) {
-    const box = make("div", undefined, $("compare")); make("h3", title, box); make("p", `${visible(list[0].word)} ${percent(list[0].chance)}`, box);
-  }
-  $("outcome").hidden = false;
-});
-$("run").click();  // start with the example, so there is something to see
+colours();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colours(); if (run) show(at); });
 </script>
 </body>
 </html>

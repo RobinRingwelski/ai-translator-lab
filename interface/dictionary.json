@@ -1,0 +1,372 @@
+[
+ {
+  "layer": 9,
+  "cell": 3721,
+  "sign": 1,
+  "mid": -0.017830003052949905,
+  "peak": 4.202880859375,
+  "when": "the very beginning of a sentence",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 18,
+  "cell": 2750,
+  "sign": 1,
+  "mid": 0.03119497187435627,
+  "peak": 6.325246334075928,
+  "when": "a name is about to come",
+  "pushes": "the beginning of a name",
+  "test": "blind"
+ },
+ {
+  "layer": 7,
+  "cell": 87,
+  "sign": -1,
+  "mid": -0.006461597979068756,
+  "peak": 3.878516674041748,
+  "when": "records and extremes: highest, largest, most",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 17,
+  "cell": 2767,
+  "sign": -1,
+  "mid": -0.07151012122631073,
+  "peak": 12.836418151855469,
+  "when": "the word “an”",
+  "pushes": "words that start with a vowel",
+  "test": "blind"
+ },
+ {
+  "layer": 19,
+  "cell": 429,
+  "sign": -1,
+  "mid": -0.08463241159915924,
+  "peak": 4.656508445739746,
+  "when": "liquids and wet things",
+  "pushes": "water, blood, oil",
+  "test": "blind"
+ },
+ {
+  "layer": 21,
+  "cell": 3454,
+  "sign": -1,
+  "mid": -0.04164605215191841,
+  "peak": 21.304054260253906,
+  "when": "insects and other small animals",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 20,
+  "cell": 2844,
+  "sign": 1,
+  "mid": -0.007487255614250898,
+  "peak": 13.411084175109863,
+  "when": "women: wife, mother, daughter",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 22,
+  "cell": 2592,
+  "sign": 1,
+  "mid": -0.06563789397478104,
+  "peak": 11.937616348266602,
+  "when": "women and their names",
+  "pushes": "women's names, “she”",
+  "test": "blind"
+ },
+ {
+  "layer": 21,
+  "cell": 4441,
+  "sign": -1,
+  "mid": -0.07574056088924408,
+  "peak": 16.631465911865234,
+  "when": "someone who serves another person",
+  "pushes": "personal, private, men, coach",
+  "test": "blind"
+ },
+ {
+  "layer": 23,
+  "cell": 1121,
+  "sign": 1,
+  "mid": -30.50380516052246,
+  "peak": 119.6265869140625,
+  "when": "inside a year or a name that has just begun",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 18,
+  "cell": 571,
+  "sign": 1,
+  "mid": -0.0012041698209941387,
+  "peak": 6.5166730880737305,
+  "when": "opposites: left and right, top and bottom",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 13,
+  "cell": 2217,
+  "sign": 1,
+  "mid": -0.005024283658713102,
+  "peak": 1.1630607843399048,
+  "when": "titles, names and foreign words",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 8,
+  "cell": 3604,
+  "sign": 1,
+  "mid": -0.005543030332773924,
+  "peak": 4.246628761291504,
+  "when": "“and” between two similar things",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 21,
+  "cell": 658,
+  "sign": -1,
+  "mid": 0.021795352920889854,
+  "peak": 9.190317153930664,
+  "when": "sudden or violent actions",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 17,
+  "cell": 3005,
+  "sign": 1,
+  "mid": -0.033956240862607956,
+  "peak": 25.03805160522461,
+  "when": "“New” in a name",
+  "pushes": "York, Zealand, England",
+  "test": "blind"
+ },
+ {
+  "layer": 17,
+  "cell": 303,
+  "sign": -1,
+  "mid": -0.11164171248674393,
+  "peak": 6.297181129455566,
+  "when": "things that belong to a year",
+  "pushes": "year, decade, century",
+  "test": "blind"
+ },
+ {
+  "layer": 20,
+  "cell": 3801,
+  "sign": -1,
+  "mid": -0.0710323378443718,
+  "peak": 13.593725204467773,
+  "when": "“New”, or a number of years",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 1,
+  "cell": 2678,
+  "sign": 1,
+  "mid": -0.0056037926115095615,
+  "peak": 3.1512935161590576,
+  "when": "official names: National, State, US",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 18,
+  "cell": 2326,
+  "sign": 1,
+  "mid": 0.021918373182415962,
+  "peak": 8.302602767944336,
+  "when": "organisations",
+  "pushes": "of, International, countries",
+  "test": "blind"
+ },
+ {
+  "layer": 2,
+  "cell": 92,
+  "sign": -1,
+  "mid": -0.002604080131277442,
+  "peak": 2.340092420578003,
+  "when": "the word “of”",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 1,
+  "cell": 1852,
+  "sign": 1,
+  "mid": 0.0029004940297454596,
+  "peak": 1.9724102020263672,
+  "when": "after a nationality: American, British",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 20,
+  "cell": 340,
+  "sign": 1,
+  "mid": 0.02264704369008541,
+  "peak": 21.015522003173828,
+  "when": "sea, coast and storms",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 23,
+  "cell": 4540,
+  "sign": 1,
+  "mid": 0.3665640354156494,
+  "peak": 8.16341781616211,
+  "when": "navy, ships and the sea",
+  "pushes": "naval, ships, sailing",
+  "test": "blind"
+ },
+ {
+  "layer": 19,
+  "cell": 2972,
+  "sign": 1,
+  "mid": 0.057778481394052505,
+  "peak": 6.445713996887207,
+  "when": "“the” before a specific thing",
+  "pushes": "concrete things: ground, car, house",
+  "test": "blind"
+ },
+ {
+  "layer": 20,
+  "cell": 2895,
+  "sign": 1,
+  "mid": 0.04100847989320755,
+  "peak": 8.108114242553711,
+  "when": "the body and what is inside it",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 19,
+  "cell": 1111,
+  "sign": 1,
+  "mid": -0.08008161932229996,
+  "peak": 9.404996871948242,
+  "when": "someone sits or lies on something",
+  "pushes": "bed, couch, sofa, chair",
+  "test": "own"
+ },
+ {
+  "layer": 16,
+  "cell": 1411,
+  "sign": 1,
+  "mid": -0.05238593742251396,
+  "peak": 4.585336208343506,
+  "when": "the place where someone sits or lies",
+  "pushes": "bench, sofa, chair",
+  "test": "own"
+ },
+ {
+  "layer": 16,
+  "cell": 4166,
+  "sign": -1,
+  "mid": 0.012023874558508396,
+  "peak": 2.211610794067383,
+  "when": "a small word inside a formal name",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 0,
+  "cell": 2290,
+  "sign": 1,
+  "mid": -0.0005634644185192883,
+  "peak": 6.329268455505371,
+  "when": "the word “the”",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 17,
+  "cell": 3459,
+  "sign": 1,
+  "mid": 0.0017513347556814551,
+  "peak": 2.886545419692993,
+  "when": "a small word before someone's own thing: his, its",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 16,
+  "cell": 2067,
+  "sign": -1,
+  "mid": 0.02585708163678646,
+  "peak": 4.243307113647461,
+  "when": "“the” in a title or a set phrase",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 6,
+  "cell": 3451,
+  "sign": 1,
+  "mid": 0.005696876905858517,
+  "peak": 1.8892996311187744,
+  "when": "“the” in stories about sport, film or media",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 16,
+  "cell": 1057,
+  "sign": 1,
+  "mid": -0.008874722756445408,
+  "peak": 5.008083343505859,
+  "when": "something that lies on or hangs on a surface",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 2,
+  "cell": 3818,
+  "sign": -1,
+  "mid": -0.0004965480766259134,
+  "peak": 5.635727882385254,
+  "when": "the word “on”",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 18,
+  "cell": 3645,
+  "sign": -1,
+  "mid": -0.0015371296321973205,
+  "peak": 5.235545635223389,
+  "when": "something mounted or sitting on a base",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 18,
+  "cell": 610,
+  "sign": 1,
+  "mid": -0.015354255214333534,
+  "peak": 6.334455490112305,
+  "when": "guns and other weapons",
+  "pushes": "",
+  "test": "blind"
+ },
+ {
+  "layer": 23,
+  "cell": 3678,
+  "sign": 1,
+  "mid": -0.05441129207611084,
+  "peak": 12.858526229858398,
+  "when": "songs and concerts, or a word that has just begun",
+  "pushes": "",
+  "test": "blind"
+ }
+]
