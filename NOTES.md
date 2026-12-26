@@ -1020,6 +1020,26 @@ Weak spots of the test: a name could turn up twice in one book (at its own and a
 
 Lessons: only name what a cell does where it moves at least about 5% of the chance. Put right and wrong use of one name in different books.
 
+**55. Explain one prompt: "The cat sat on the" -> mat (Qwen only)**
+
+Prompt fixed beforehand. Score = log-chance of the answer; 0% = all ~117,000 cells at the last word at their average, 100% = the real run; the share is how much comes back when only some cells get their real value. The words before, the lookers and the cells at earlier words are left alone, so they are not explained here. All three rules fixed beforehand, all three NOT true:
+
+- Rule 1 NOT true: the 30 cells with the largest effect bring back 31% of the score (bar 50%); 30 equally active cells 1%. Even 1000 cells: 62%. In 9 other prompts 30 cells bring back between -17% and 69%, and adding cells often makes it worse: they do not simply add up.
+- Rule 2 NOT true: DOES, right names 67.0%, wrong names 52.3%, margin of the difference -4.5% to +33.0% (only 11 cells testable, so this says little). WHERE: 75.2% against 55.3% (26 cells).
+- Rule 3 NOT true: no cell held on both sides, so the tested names explain 0% of the answer.
+- The test was too narrow: DOES needed 8 places in the articles where the cell moves 5% of the chance. The cells that seem to matter most here (sitting, furniture) had none: nobody sits on anything in those articles.
+
+Extra, after the fact (`55b_furniture_cells.py`; hints, no rule):
+- Two cells, 19/1111 and 16/1411, switch on after someone sits or lies on something, and push bed, couch, sofa, chair, bench, stool. In 10 sentences written by hand before looking they were on every time; without them these words lose 70% of their chance (equally active cells: -3%). In 10 other sentences ending in "on the" they were off (average -3% and 1%).
+- Switching off, later cells may react: the 30 off: mat 84% -> 3% (30 equally active: 79%), the AI says "cat" or "top". The three sitting cells off: 42% (equally active 82%).
+- The same with later cells held at their real value: 44% and 74%. So a large part of what a cell does goes through later cells. In the last layer, where nothing comes later, both ways give the same (75%).
+
+So: a few cells are NEEDED for "mat" (without them it is gone), but they are not ENOUGH (alone they do not make it). A list of cells is not an explanation; how they pass things on to each other is missing.
+
+Does NOT show: why "mat" and not "couch" (the furniture cells push couch and chair, not mat in particular); anything about other AIs. The 30 were chosen on this same prompt, so "needed" is measured where we looked. Namer and judges are all Claude, and the hand-written sentences too.
+
+Lesson: a name needs a test on text where its subject occurs. Write new sentences for a name, fixed before looking, next to the articles.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -1029,7 +1049,9 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Explain a whole prompt with names that hold: which named cells are on, what they push, and how much of the answer that covers. Rule beforehand, compared with names of other cells (54).
+- Follow the chain for "mat" (55): which cells switch on which? sat (16/4827) -> after sitting (16/1411) -> furniture (19/1111) -> mat? Rule beforehand: switching off an early one must lower the later one, more than equally active cells do.
+- Why mat and not couch (55)? Probably the cat: compare with "The man sat on the".
+- Test names on sentences written for the name before looking, by someone who does not see the cell (55).
 - DOES names only for places where the cell moves at least 5% of the chance, on new cells (54).
 - Predict from the names of the cells what the AI says when they are switched off (like the blank line for 119), written down before looking.
 - Combinations of cells: do the cells that nobody can name get a meaning together?
