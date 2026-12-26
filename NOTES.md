@@ -1040,6 +1040,21 @@ Does NOT show: why "mat" and not "couch" (the furniture cells push couch and cha
 
 Lesson: a name needs a test on text where its subject occurs. Write new sentences for a name, fixed before looking, next to the articles.
 
+**57. More names for the page: just below the bar, so nothing was added (Qwen only)**
+
+Asked by the human: translate more parts, so that more lights up on the page. The cells that help most in 60 everyday beginnings (120, of which 108 are on often enough). Three helpers described when each is on, at most 10 words, from articles A. Judged blind on articles B with exactly those words, as in 54. Rules fixed beforehand.
+
+- Rule 1 NOT true: right names 72.5%, wrong names 51.2% (difference +18.2 to +24.2 points). The bar was 75%. By the rule, no new cell goes on the page.
+- Rule 2 NOT true: 35 of 108 cells hold by themselves (bar 54). With wrong names 1 of 108 reaches 13 of 16, so those 35 are not just luck as a group.
+- Rule 3 true: in 40 everyday beginnings that nobody had used, a judge picked the real description over that of a cell that was off there in 58 of 60 places (96.7%, margin 92% to 100%). New cells 36 of 36, cells already on the page 22 of 24.
+- With the 35, something would light up in 38 of the 40 beginnings instead of 26 (2.2 cells each instead of 0.9).
+
+What holds is mostly plain: single words (for, to, of, an, be, while, his/her) and broad subjects (traffic, ships and aircraft, elections, films, storms, sports results). Descriptions of the last rounds mostly fail.
+
+Does NOT show: that the 35 explain any answer; many only say which word is there. Rule 3 was easy: two choices, and the other one was often plainly wrong; it covers 30 of the 72 cells. Namers and judges are all Claude.
+
+Open: a second blind test of only the 35, on new articles, with the rule written first. They were picked because they scored well, so some will drop.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.

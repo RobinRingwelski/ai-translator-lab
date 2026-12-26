@@ -117,6 +117,7 @@ ul.list { padding-left: 1.2em; display: grid; gap: 8px; }
       <h2 id="bigTitle"></h2>
       <canvas id="big" width="32" height="28" role="img" aria-label="The 896 numbers of the chosen word, drawn as squares"></canvas>
       <div class="key"><span><i style="background:var(--below)"></i>below zero</span><span><i style="background:var(--empty)"></i>near zero</span><span><i style="background:var(--full)"></i>above zero</span></div>
+      <p>This is not a picture of anything. Each square is one number, in a fixed place. We use colours because nobody can read 896 numbers, but you can see them change.</p>
       <p id="first"></p>
     </section>
     <section class="side">
@@ -171,6 +172,7 @@ ul.list { padding-left: 1.2em; display: grid; gap: 8px; }
       <div id="studied"></div>
       <ul class="list">
         <li><strong>The parts we recognise.</strong> We looked at the texts that switch a part on and described them. Then helpers (also an AI) had to pick out new texts from the description alone. Only descriptions that passed are used here. They were tested on Wikipedia texts, so for your sentence they can still be wrong. The two parts about sitting were only tried on 20 sentences of our own.</li>
+        <li><strong>The coloured squares.</strong> The stronger the colour, the further the number is from zero. Shapes and neighbours mean nothing: the order is just the order in the AI's list. We cannot say what a single square stands for. As far as we can tell, the meaning is in many numbers together, and the small parts react to such combinations.</li>
         <li><strong>“If it had to stop now”.</strong> We read the numbers of the last word as if all rounds were done. In the early rounds that is mostly nonsense: the AI is not made to be read there.</li>
         <li><strong>The bar under a word.</strong> We replace that word's numbers by average ones and let the AI finish. The more the chance of the final word drops, the longer the bar. This shows that a word matters, not what the AI does with it.</li>
         <li><strong>The speed.</strong> The AI needs less than a second for all rounds. We slow it down so you can follow it.</li>
