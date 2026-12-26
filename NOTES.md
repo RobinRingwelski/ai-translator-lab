@@ -978,6 +978,25 @@ So these lookers bring what the sentence is about, mostly places and peoples, al
 - That the topic does not matter to the AI. Only that these 3 lookers are not what keeps it on its subject.
 - Anything about sentences where these lookers say little: only the strongest quarter was used.
 
+**53. A first page of the dictionary: names for the small cells in the thinkers (Qwen only)**
+
+The human's direction: show the numbers and what they stand for, as an explanation of what the AI is doing. A cell gets one number and adds its own fixed pattern that many times. For 10 questions we took the 5 cells at the last word that help the answer most (45 different cells). Claude named them from the text pieces that switch them on (articles A) and the words they push. Two blind judges got only names and pieces from other articles; half of the names were swapped. Rules fixed beforehand.
+
+- The names as they were judged: `experiments/53_cell_names.json` (the experiment itself reads `data/cell_names.json`).
+- Rule 1 NOT true: with the right name 65.4% of the pieces are judged right, with a wrong name 49.9% (difference 15.5 points, margin +10.4 to +21.0). The difference is there, but the bar was 75%.
+- Rule 2 NOT true: only 18% of the cells (8 of 45) have a name that holds by itself (bar: half).
+- Rule 3 true: the 5 cells found in wording 1, set to their average in wording 2, take away 64% of the chance of the answer. Comparable cells: -3% (nothing). It differs a lot: Juliet loses 3%, Paris 99%.
+- The names that hold best are plain: "the", "and" (both layer 0, 16 of 16), numerals. Two cells marked "unclear" did well too (13 and 14 of 16): a vague name can fit.
+
+Looked at afterwards (no rule, so a hint and not a finding):
+- The names are too narrow or the test was too hard: a right name says "on" for 35% of the ON pieces and 4% of the OFF pieces (wrong name: 7% and 7%). Many ON pieces were barely on: "strongest 1%" is far too wide for a cell that only works at one word. By strength (share of the cell's ten strongest): 15%, 41%, 48%, 79% recognised; wrong names stay at 6-8%. The last group is only 34 pieces.
+- Cell 119 of the last layer is among the five for 5 of the 10 answers. It pushes DOWN "____": it holds back a fill-in-the-blank line. Without it alone, "The capital city of France is" gets a blank line instead of Paris (57% -> 2%). It has nothing to do with France. For violin, coffee, time, much and Juliet it did nothing in wording 2. The name Claude gave it, about WHERE it is on, failed (6 of 16); what it DOES was on the sheet all along.
+- Without the five cells of "violin" the AI says "guitar": still an instrument, although the cell that pushes "instruments" was among them.
+
+Does NOT show: that these cells are all of the explanation (we took 5 out of about 117,000), that a cell has one meaning, or anything about other AIs. The 10 questions were easy ones the AI answers the same way in both wordings. The judges and the namer are all Claude.
+
+Lessons: name what a cell DOES as well as where it is on. Choose ON pieces by strength (at least half of its peak), not by a fixed share.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -987,6 +1006,9 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
+- Dictionary, second try (53): ON pieces at least half as strong as the cell's peak, names in two parts (where it is on, what it pushes), new cells, rule beforehand.
+- Predict from the names of the cells what the AI says when they are switched off (like the blank line for 119), written down before looking.
+- Combinations of cells: do the cells that nobody can name get a meaning together?
 - What does keep the AI on its subject (51)? Find ALL lookers that read the topic (choose on half of the articles, judge on the other half) and swap them together. Rule beforehand.
 - The topic reader works on ordinary text in two AIs (51): show it in the interface, with how strongly it speaks.
 - Long runs: `cool.py` takes breaks and stops at 82 degrees. Use `rest()` between batches in every new experiment.
