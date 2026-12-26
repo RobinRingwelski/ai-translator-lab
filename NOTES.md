@@ -35,7 +35,11 @@ Set by the human on 26 Dec 2026: slowly try to understand all of it. If that tur
 - If the score stops rising, we can say "not with these methods, on this AI". That does NOT show that nobody can.
 - A cell without a name is a result as well: perhaps it has no meaning by itself. "We could not name it" and "there is nothing to name" are different claims, and the second needs its own test.
 
-**First step, proposed, not started:** draw cells at random from all layers, instead of picking the busy ones, and test how many can be named. That gives an honest estimate of how far single cells can take us, before we spend a lot on them.
+**First steps (59, 60, 61; 26 Dec 2026).** Three questions, each with its own researcher (a Claude helper), rules fixed and reviewed before running:
+- **How many single cells can be named at all?** Of 96 drawn at random, 28 hold: about 29% (margin 18% to 39%). So one by one, with this method, we would probably stop near a third. That is our best estimate of the ceiling, not a proof of one.
+- **Do named cells make a chain?** Not as a whole. Furniture cell -> furniture words is true; "after sitting" -> furniture cell just missed the bar; "sat" -> furniture cell does practically nothing.
+- **Do three cells that are on together say more than one?** Not shown. This is one simple form of combination, not the idea as a whole.
+- The score stays at 67. The 28 new cells passed one test, and a cell goes on the page after two.
 
 ## 2026-12-24: Project start
 
@@ -1103,6 +1107,63 @@ Surprise: hardly any fall back, 90.0% in the first test and 88.4% now. I had exp
 
 Does NOT show: that these cells explain answers; about a dozen of the 30 are about one particular word or small group of words (for, to, of, an, be, while, at, his/her). That single cells are the right place to look: 73 of the 108 tried could not be named well enough. The OFF pieces come from the cell's lowest half, which is the easy half. The older 35 blind-tested cells passed only once.
 
+**59. How many of ALL cells can be named? About 29% (Qwen only)**
+
+96 cells drawn at random, 4 per layer, so that not we but the draw decides. Named and judged as in 57, with 12 known cells mixed in unmarked. The stronger side of a cell is named. Rules fixed beforehand.
+
+- Rule 1 true: 10 of the 12 known cells hold again, with new names. So the round could find a name that is there.
+- Rule 2: BETWEEN. 28 of 96 hold, 67 do not, 1 was too rare to test. No wrong name reached 13 of 16. Share 29.2%, margin 17.9% to 38.9%. (FAR needed the low end above 50%, WRONG PLACE the high end below 25%.)
+- Rule 3: we cannot tell. Random cells 24 of 82 (29%), the picked cells of 57 35 of 108 (32%), difference -3 points (margin -16 to +10). So picking useful cells did not clearly make naming easier.
+- As a group: right names 72.4%, wrong names 49.6%; almost the same as 57.
+- For 11 of the 28 a very plain rule ("a number", "starts with a capital") does as well as the name. Such a name is true but says little.
+
+Looked at afterwards (a hint, no rule): the middle is nearly unreadable. Layers 0-7: 15 of 32 hold, 8-15: 2 of 32, 16-23: 11 of 32. Luck alone would give 2 or fewer in the middle about once in 4000. 57 had only 5 cells there, and none held. It fits a simple story (the words come in early, words go out late, and in between it is neither), but we have not tested that story.
+
+Does NOT show: that a cell without a name has no meaning; what cells do to an answer; that the 28 hold twice; anything about the weaker side, which reaches at least two thirds as far in 44 of the 96. The OFF pieces are the easy half. All helpers are Claude.
+
+**60. Follow the chain from "sat" to furniture: it does not hold as a whole (Qwen only)**
+
+The guess of 55 was wrong before we started: 16/4827 and 16/1411 are in the same layer, and cells of one layer cannot touch each other. Tested instead: both of them -> 19/1111 -> bed, couch, sofa, chair, bench, stool. 28 new pairs (sat/worked), 40 fixed rivals per link. A share is the part of the gap between the two sentences. Bar: 10% both when switching off and when putting in.
+
+| Link | Off | In | Best rival (off, in) | Verdict |
+|---|---|---|---|---|
+| 1. sat (16/4827) -> 19/1111 | 0% | 1% | 7%, 2% | NOT true |
+| 2. after sitting (16/1411) -> 19/1111 | 14% | 8% | 9%, 4% | NOT true, just missed |
+| 3. 19/1111 -> furniture words | 19% | 38% | 6%, 16% | true |
+| 4a. both early cells off -> furniture words | 5% | 13% (told only) | 3%, 7% | NOT true |
+
+- 4b (does it go through 19/1111?) cannot be judged, because 4a failed. Told: 31%.
+- 16/4827 does recognise sitting: strongly on in 16 of 16 sentences, and off in their partners. It just does nothing for the furniture cell. Knowing when a cell is on does not tell what it is good for.
+- Even link 2 explains 14% of why the furniture cell is on. Where the rest comes from is unknown.
+- Link 2 beat every rival both ways, so it is probably there but weak. By our rule it does not count.
+
+A mistake, corrected AFTER the run: 16/4827 is on when its number goes DOWN, and the script checked for up. So link 1 was first called "cannot be judged". With the right direction it is "not true". Helper and reviewer both missed it. Measurements and bars did not change; a test now guards the direction.
+
+Does NOT show: how "mat" is made, or why not "couch"; that other cells do not matter more. Link 3 was partly known from 55. Rivals are sometimes pushed further than they go in real life.
+
+**61. Three cells that are on together: not shown to be easier to describe (Qwen only)**
+
+The human's founding idea, in its simplest form. 21 of the cells that failed in 57, each with two others (from all 116,736) that tend to be on with it. Compared with FAKES (the same 63 cells dealt out so that they do not belong together) and with the 63 cells alone. 105 look-alike items, same blind test. Rules fixed beforehand.
+
+| | Right | Wrong | Hold by themselves |
+|---|---|---|---|
+| Combinations | 75.0% | 50.6% | 7 of 21 |
+| Fakes | 67.3% | 50.3% | 6 of 21 |
+| Single cells | 72.6% | 50.6% | 19 of 63 |
+
+- Rule 1 true: they also go together in unseen text. 60 of the 73 failed cells have such company.
+- Rule 2 true, exactly on the bar (75%).
+- Rule 3 NOT true: +7.4 points above fakes (margin -1.8 to +17.0; bar 10).
+- Rule 4 NOT true: +2.4 points above their own cells (margin -3.9 to +9.2; bar 10).
+- Rule 5 NOT true: -3.1 points against their best cell (margin -10.9 to +5.5).
+- 2 combinations hold while none of their cells does (fakes: 0). Too few to say anything.
+
+Cells that are on together mostly say the same thing, so putting them together adds little.
+
+Does NOT show: that combinations carry no meaning. This is one form: three cells, on at the same time, added up. Cells that cancel each other, larger mixtures, and mixtures of the 896 numbers themselves (which did work for German, 02 and 03) are not tested here. Nor whether the AI uses these combinations. With 21, small differences cannot be seen.
+
+**How we worked (59 to 61):** three researchers designed, one reviewer (the main Claude) checked the code before the run, fresh helpers named and judged. The review caught one unfair comparison (60: rivals drawn anew per sentence average out) and missed one direction mistake.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -1116,14 +1177,15 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Towards 100% (see the top of this file): name a random draw of cells, to estimate how many can be named at all.
+- The middle layers (8-15) are nearly unreadable cell by cell (59, a hint). Repeat with new random cells from the middle only, rule beforehand. If it holds: look there for combinations of the 896 numbers instead of cells, as with German.
+- Second test for the 28 random cells that held once (59), as in 58. Those that pass can go on the page.
+- What does switch on the furniture cell 19/1111 (60)? Named cells explain at most 14%. Look for the parts that do, on new sentences, instead of guessing from names.
 - Measure the second score: predict from our descriptions alone what the AI does on new sentences, against the same prediction with the descriptions mixed up.
-- Follow the chain for "mat" (55): which cells switch on which? sat (16/4827) -> after sitting (16/1411) -> furniture (19/1111) -> mat? Rule beforehand: switching off an early one must lower the later one, more than equally active cells do.
 - Why mat and not couch (55)? Probably the cat: compare with "The man sat on the".
 - Test names on sentences written for the name before looking, by someone who does not see the cell (55).
 - DOES names only for places where the cell moves at least 5% of the chance, on new cells (54).
 - Predict from the names of the cells what the AI says when they are switched off (like the blank line for 119), written down before looking.
-- Combinations of cells: do the cells that nobody can name get a meaning together?
+- Combinations of cells in other forms than 61 (three that are on together): cells that cancel each other, or larger mixtures.
 - What does keep the AI on its subject (51)? Find ALL lookers that read the topic (choose on half of the articles, judge on the other half) and swap them together. Rule beforehand.
 - The topic reader works on ordinary text in two AIs (51): show it in the interface, with how strongly it speaks.
 - Long runs: `cool.py` takes breaks and stops at 82 degrees. Use `rest()` between batches in every new experiment.

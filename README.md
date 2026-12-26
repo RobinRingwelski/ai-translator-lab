@@ -20,6 +20,7 @@ The AI we study has 116,736 small parts in its thinking steps. We have a descrip
 
 - **What we can do:** see where and when an answer forms, and change some of what the AI writes by pushing combinations of numbers.
 - **What we cannot do:** say why it picks an answer. We know a few words of its language, but not the grammar.
+- **How far naming parts one by one can take us:** probably to about 29% (margin 18% to 39%). That is how many of 96 randomly drawn parts got a description that held in a blind test. To get further we need something else, such as combinations.
 - **What the percentage leaves out:** a description says when a part switches on, not what it does to the answer. So the real test will be whether our descriptions can predict what the AI does. We have not measured that yet.
 
 The reasoning, and when we would say "we cannot", is at the top of [NOTES.md](NOTES.md).
@@ -53,6 +54,9 @@ The setup works: we can run the model and read its internal numbers. Results so 
 - **Where a small cell switches on can often be put into words; what it does, less surely (Qwen):** on 50 new cells, blind judges recognised where a cell is on with 78% right (wrong names 49%, bar 75%), and what it does to the next word with 71% (wrong names 53%, below the bar of 75%). Only 10 of the 50 cells passed both.
 - **One prompt, not explained by a list of cells (Qwen):** for "The cat sat on the" -> mat, the 30 most important small cells are needed (without them mat falls from 84% to 3%; equally active cells: 79%), but alone they bring back only 31% of its score. Much of what they do goes through later cells. Two of them clearly stand for "something to sit or lie on".
 - **More names, just below our bar (Qwen):** of 108 new small parts, 35 have a description that holds by itself. Over all of them, right descriptions scored 72.5% and wrong ones 51.2%; we had asked for 75%, so we tested those 35 again on new texts. 30 passed a second time and are on the page. Many only say which word or subject is there, not why the AI gives its answer.
+- **Most parts have no description that holds (Qwen):** of 96 parts drawn at random, 28 could be described in a blind test (29%, margin 18% to 39%). In the middle rounds it was only 2 of 32, but we noticed that afterwards, so it is a hint.
+- **Named parts do not simply form a chain (Qwen):** we tested "sat" -> "after sitting" -> furniture words. The furniture part does push furniture words. The part for "sat" recognises sitting every time, but does practically nothing for the furniture part. The link in between just missed our bar.
+- **Three parts that switch on together say no more than one (Qwen), as far as we can see:** right descriptions 75% for combinations, 73% for single parts, 67% for fake combinations. The differences can be luck. This is only one simple kind of combination.
 - **Not found yet:** who does what to whom. What we read follows the word order, although the model itself answers such questions correctly.
 
 See the notes for details and limits.
