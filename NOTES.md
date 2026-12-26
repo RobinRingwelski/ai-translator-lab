@@ -997,6 +997,29 @@ Does NOT show: that these cells are all of the explanation (we took 5 out of abo
 
 Lessons: name what a cell DOES as well as where it is on. Choose ON pieces by strength (at least half of its peak), not by a fixed share.
 
+**54. Second try: names for where a cell is on and for what it does (Qwen only)**
+
+10 new questions, 50 new cells (none of 53), two names per cell. ON pieces are now at least half as strong as the cell's peak. What a cell does was tested by switching it off in unseen text and showing a blind judge its effect next to that of another cell at the same place. Four judges, wrong names as comparison, rules fixed beforehand.
+
+- Rule 1 true, WHERE: right names 78.2%, wrong names 49.3% (difference +23.9 to +33.9 points; bar 75% and 15 points).
+- Rule 2 NOT true, DOES: right names 71.0%, wrong names 52.9% (difference +9.8 to +25.8 points). Clearly above guessing, but below the bar of 75%.
+- Rule 3 NOT true: 10 of 50 cells hold on both sides (bar 25). WHERE alone 25, DOES alone 16. Three cells (chemistry twice, nursing) had too few strong pieces in the unseen articles and count as failed.
+- By our own rule: only the WHERE side is readable, for about half of the cells.
+- The ten that hold: before a proper name (18/2750), "an" (17/2767), liquids (19/429), women (22/2592), a person's staff (21/4441), "New" (17/3005), year (17/303), organisations (18/2326), navy and sea (23/4540), concrete nouns after "the" (19/2972).
+- Names as judged: `experiments/54_cell_names.json`.
+
+Looked at afterwards (a hint, not a finding):
+- The more a cell really changes, the better its DOES name works. Right name by how much of the chance moves: under 2%: 56%, 2-5%: 71%, 5-10%: 77%, 10-20%: 81%, above 20%: 95% (21 places). Wrong names 50-62%.
+- The 10 tested cells I had marked "weak effect" before the test: 40%. The other 37: 79%.
+- WHERE names are careful: "on" for 60% of the ON pieces and 4% of the OFF pieces (53: 35% and 4%).
+- Cell 23/961 HOLDS BACK start/begin (8 of 8), like the blank-line cell of 53. Holding back seems to be a normal job in the last layer; 2 cells is not a count.
+
+Does NOT show: that better names caused the rise from 65% to 78%; the pieces were also stronger, so easier. That the cells explain the answers (a cell is on in many places, and we read 5 per question). Anything about other AIs. Namer and judges are all Claude.
+
+Weak spots of the test: a name could turn up twice in one book (at its own and at another cell), so a judge could notice the swapping; one snippet appeared twice; the judges leaned a little towards A (54% and 59%).
+
+Lessons: only name what a cell does where it moves at least about 5% of the chance. Put right and wrong use of one name in different books.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -1006,7 +1029,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- Dictionary, second try (53): ON pieces at least half as strong as the cell's peak, names in two parts (where it is on, what it pushes), new cells, rule beforehand.
+- Explain a whole prompt with names that hold: which named cells are on, what they push, and how much of the answer that covers. Rule beforehand, compared with names of other cells (54).
+- DOES names only for places where the cell moves at least 5% of the chance, on new cells (54).
 - Predict from the names of the cells what the AI says when they are switched off (like the blank line for 119), written down before looking.
 - Combinations of cells: do the cells that nobody can name get a meaning together?
 - What does keep the AI on its subject (51)? Find ALL lookers that read the topic (choose on half of the articles, judge on the other half) and swap them together. Rule beforehand.

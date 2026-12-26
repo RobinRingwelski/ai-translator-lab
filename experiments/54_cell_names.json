@@ -1,0 +1,202 @@
+{
+ "10/1231": {
+  "where": "Records and extremes in weather or sport: superlatives and measurements, such as largest, all-time record, rainfall in inches",
+  "does": "Raises small grammatical continuations (punctuation, brackets, as, of) and times of day or seasons; weak effect"
+ },
+ "9/3721": {
+  "where": "Very early in a sentence: within the first few words, after a name, a pronoun or a time phrase",
+  "does": "Raises concrete, specific nouns or a plain 'a', number or 'some'; holds back general words such as life, friends, favourite, the"
+ },
+ "18/2750": {
+  "where": "After a general word that is about to be followed by a proper name (club, side, team, city of, named, band)",
+  "does": "Raises the beginning of a proper name (capitalised word parts); holds back the, commas and other plain words"
+ },
+ "7/87": {
+  "where": "Records and superlatives: record, all-time, highest, largest, most",
+  "does": "Raises words that go on about a record: for, set, held, by, clubs and leagues; holds back repeating 'record' itself"
+ },
+ "10/3868": {
+  "where": "Early in a sentence: opening phrases such as 'In his', 'On their first', 'To pay his'",
+  "does": "Raises concrete objects and short words such as a, out, numbers; holds back general or abstract words and prepositions such as on, in, against"
+ },
+ "18/3748": {
+  "where": "Things being put in, kept in or enclosed by something: containers, materials, inside",
+  "does": "Raises containers and what they are made of: bottles, glasses, boxes, storage"
+ },
+ "17/3398": {
+  "where": "A person (often named) doing something, or the right/left hand, kitchen: story-like sentences about people; before 'table'-like words",
+  "does": "Raises everyday words of buying, owning and money: bought, wants, money, friends; holds back third-person verbs such as gives, comes; weak effect"
+ },
+ "23/1396": {
+  "where": "In the middle of a name or a word that is not finished (un-, mis-, first part of a surname) or before the second part of a fixed term",
+  "does": "Raises whole, fitting nouns that complete a term (aisle, tower, density, School); holds back punctuation, single letters and word parts"
+ },
+ "17/2767": {
+  "where": "The word 'an'",
+  "does": "Raises words that begin with a vowel, as needed after 'an'; holds back words beginning with a consonant and blanks"
+ },
+ "21/3188": {
+  "where": "Sending and messages: letters, reports, telegraph, invitations, gifts, bills and authorisations being passed on",
+  "does": "Raises words for sending and receiving: sent, issued, received, submitted"
+ },
+ "21/4363": {
+  "where": "Chemistry and gases: hydrogen, oxygen, xenon, ammonia, compounds and reactions",
+  "does": "Raises names and symbols of chemical elements and compounds, especially with H, N, O: hydrogen, fluoride, methyl"
+ },
+ "21/1112": {
+  "where": "The letter O or sounds with o: after O, in chemical formulas or names with o",
+  "does": "Raises pieces that are or begin with the letter O"
+ },
+ "22/1834": {
+  "where": "A word that is broken off: the first part of a longer word (inter-, pro-, un-), or an opening bracket",
+  "does": "Raises word endings and lowercase word parts that finish the word; holds back capitalised words and blanks"
+ },
+ "23/2539": {
+  "where": "A broken-off beginning: a first syllable of a rare word or name, a first digit, the letter U",
+  "does": "Raises endings that turn the piece into a usual, complete word (-ed, -s, -pt); holds back hyphens, full stops, single letters and spaces"
+ },
+ "15/2078": {
+  "where": "Chemical reactions and production: produced by, by-product, oxidation, burning, isotopes",
+  "does": "Raises words about reactions: reaction, oxidation, catalyst, formed"
+ },
+ "5/4377": {
+  "where": "Nests, colonies and broods of birds, or ants",
+  "does": "Raises in, of, within, are, was: words that say where something is or that go on with a verb; weak effect"
+ },
+ "18/3385": {
+  "where": "Making or extracting a product out of a raw material: production, crude, used to make, food and ores",
+  "does": "Raises products and materials: food, drinks, toys, chemical substances"
+ },
+ "19/429": {
+  "where": "Liquids, body fluids, wet or sticky substances, and separating substances",
+  "does": "Raises words for liquids and wet stuff: water, blood, saliva, oil, solution, mixture"
+ },
+ "23/1863": {
+  "where": "In the middle or at the end of long descriptive, evaluative sentences about art, people or gifts, before a noun phrase or at the full stop",
+  "does": "Raises descriptive content words such as significant, considerable, money, many, some; holds back the, a, it"
+ },
+ "21/3454": {
+  "where": "Insects, parasites and other small animals: moths, pests, blood-sucking, colonies",
+  "does": "Raises insects: flies, mosquitoes, butterflies, bugs; holds back worms and parasites in general"
+ },
+ "20/2844": {
+  "where": "Women: wife, mother, daughter, the Virgin Mary, or a man and ...",
+  "does": "Raises female words: daughter, sister, wife, widow, or a woman's name; holds back male relatives such as son and brother"
+ },
+ "22/2592": {
+  "where": "Women and female names, mothers, daughters, queens, actresses",
+  "does": "Raises women's names and 'she': Alice, Caroline, Anne, Lady; holds back men's names"
+ },
+ "21/4441": {
+  "where": "A person serving another: his bodyguard, assistant, the king's, worked as, his men",
+  "does": "Raises personal, private, head, men, coach: a person's close staff and personal things; holds back assistants, deputy"
+ },
+ "23/3935": {
+  "where": "Just before or at a person's name, a saint, a title or an official name (St, John, Dr., province of)",
+  "does": "Raises initials, abbreviations and short name parts (single capital letters, De, of, Le) and League, Club; holds back longer names and prepositions"
+ },
+ "23/1121": {
+  "where": "Inside a year, just after its first digits (19[[6]], 18[[8]]), or after the first letters of a name",
+  "does": "Raises the higher digits 7, 8, 9 or unusual letter pieces; holds back 1, 2, 3 and punctuation"
+ },
+ "16/986": {
+  "where": "Pairs and ranges: 'left and right', seasons such as 2007 - 08, scores, lists of numbers",
+  "does": "Raises digits, those that fit a next season or a next number in the row; weak effect"
+ },
+ "18/571": {
+  "where": "Opposites of place: low/high, left/right, north/south, back and forth, top and bottom, the others",
+  "does": "Raises words for up, above, forward, surface and the favoured or better side"
+ },
+ "20/3619": {
+  "where": "Early in a sentence, after small words such as 'to a', 'it was a very', 'the'",
+  "does": "Raises words of lying, sitting, sleeping, home or 'have', 'know'; weak effect, holds back in, on, a"
+ },
+ "13/2217": {
+  "where": "Titles of works, names and foreign words, often with capitals: book titles, songs, television",
+  "does": "Raises lowercase or compound pieces, 'is', 'and', maps and models; holds back colons, brackets and capitals; weak effect"
+ },
+ "8/3604": {
+  "where": "The word 'and' (or a slash or dash) linking two similar things: first and second, late 50s and",
+  "does": "Raises a parallel partner of what was just named: Asia after Europe, second after first, another nationality; holds back 'the'"
+ },
+ "21/4027": {
+  "where": "Mothers, babies, feeding and mammals; also names with B or J",
+  "does": "Raises milk, breast, infant, nipples and other words of nursing"
+ },
+ "21/3986": {
+  "where": "Crying, laughing and strong feelings: cried, weep, begging, emotional moments",
+  "does": "Raises words of emotional expression: embrace, hug, chuckle, crying; holds back neutral words such as moment, conversation"
+ },
+ "20/3053": {
+  "where": "Children: childhood, school, toys, teachers, games for kids",
+  "does": "Raises children, school, pupils, young, animals"
+ },
+ "18/26": {
+  "where": "Before a verb: 'to', 'and', 'or', 'you' where the next action is named",
+  "does": "Raises a verb that repeats or stays close to the action just named: age, grow, contract, die; holds back become, be, have"
+ },
+ "21/658": {
+  "where": "Violent or sudden actions and sounds: fighting, shot, screaming, falling, leaping, also words beginning with c, s, k",
+  "does": "Raises words of crying out, begging and screaming, and short word endings; holds back plain words such as and, as, to"
+ },
+ "23/961": {
+  "where": "A place where something is about to start: work was, the career, construction, planning, at the",
+  "does": "Holds back start, begin, began, beginning, commenced; without it these words become much more likely. Raises other, plain continuations"
+ },
+ "17/3005": {
+  "where": "The word 'New' as the first part of a name (New York, New Zealand)",
+  "does": "Raises the well-known second part after New: York, Zealand, England, Orleans, Haven"
+ },
+ "23/4567": {
+  "where": "The word 'New', or name beginnings such as Kin, K, Ok, On",
+  "does": "After New: raises Year, Jersey, Years, Balance and holds back York, England and Zealand; elsewhere rarer endings of names"
+ },
+ "17/303": {
+  "where": "Rankings and events tied to a year: greatest of the year, released in, 2008, finished the year",
+  "does": "Raises year, decade, century; holds back week, day, season, all"
+ },
+ "20/3801": {
+  "where": "The word 'New' in New Year or New York, and thousands of (years)",
+  "does": "Raises Year and Years; holds back York, Mexico, Jersey and Hampshire"
+ },
+ "1/2678": {
+  "where": "Official national or state institutions and names: National Guard, US Open, state of, Republic of",
+  "does": "Raises continuations of official names, such as well-known countries and states; weak effect"
+ },
+ "18/2326": {
+  "where": "Organisations and institutions: Association of, Institute of, Committee, All-America",
+  "does": "Raises country names and organisation words: of, Canada, USA, International, Australia"
+ },
+ "2/92": {
+  "where": "The word 'of', often after a time or season such as summer of, March of, age of",
+  "does": "Raises a number or year, or an abstract noun such as maturity, unity, urgency; holds back the and a; weak effect"
+ },
+ "3/2532": {
+  "where": "Unclear; in names and phrases with 'the', a religious or official name (Our Lady, Archbishop of Canterbury)",
+  "does": "Raises the, a, an, our and other small words; weak effect"
+ },
+ "1/1852": {
+  "where": "After a nationality or country: American, British, German, Australian, Indian forces",
+  "does": "Raises verbs and words of movement for troops (landed, entered, moved) and in, alone; weak effect"
+ },
+ "20/340": {
+  "where": "Sea, coast and storms: hurricanes, tropical waves, gulf, fleet",
+  "does": "Raises seas, coasts and islands: Atlantic, Africa, Bahamas, Cuba, the North"
+ },
+ "23/4540": {
+  "where": "Navy, military and ships, coast and sea, or a long factual sentence about them",
+  "does": "Raises sea and ship words: naval, ships, sailing, maritime, offshore"
+ },
+ "23/2607": {
+  "where": "Names with a colour or a common word used as a name (Red, White, Green, States, Queen), in entertainment contexts",
+  "does": "Raises group words for people (girls, boys, men, students), Senate/Congress and punctuation; holds back general words such as people, members"
+ },
+ "19/2972": {
+  "where": "The word 'the', late in a sentence, before a specific noun",
+  "does": "Raises a concrete, common noun such as ground, forest, car, House; holds back general words such as field, same, area, other"
+ },
+ "20/2895": {
+  "where": "The body, cells and biology: the inside of a cell, body or star, often at 'the'",
+  "does": "Raises body and cell parts and inner spaces: cell, heart, tube, atmosphere; holds back fluid, muscle, water"
+ }
+}
