@@ -70,8 +70,12 @@ def test_known_parts_light_up_where_they_should():
 
 def test_only_parts_that_passed_a_test_are_in_the_dictionary():
     passed = [c for c in engine.DICTIONARY if c["test"] == "blind"]
-    assert len(passed) == 35 and {(c["layer"], c["cell"]) for c in engine.DICTIONARY if c["test"] == "own"} == {(19, 1111), (16, 1411)}
+    assert len(passed) == 65 and {(c["layer"], c["cell"]) for c in engine.DICTIONARY if c["test"] == "own"} == {(19, 1111), (16, 1411)}
     assert not any(c["layer"] == 23 and c["cell"] == 119 for c in engine.DICTIONARY)  # its description failed in 53
+    late = {(c["layer"], c["cell"]): c["when"] for c in passed if c.get("from") == 57}
+    assert len(late) == 30 and not {(23, 4729), (21, 2843), (20, 2276), (21, 1632), (20, 3427)} & set(late)  # passed once, not twice
+    names = json.loads((Path(__file__).resolve().parent.parent / "experiments" / "57_cell_names.json").read_text(encoding="utf-8"))
+    assert all(names[f"{n}/{c}"] == when for (n, c), when in late.items())  # the page shows exactly the tested words
 
 
 def test_inside_view_has_every_word_and_stays_between_0_and_1():

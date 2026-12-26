@@ -1053,14 +1053,27 @@ What holds is mostly plain: single words (for, to, of, an, be, while, his/her) a
 
 Does NOT show: that the 35 explain any answer; many only say which word is there. Rule 3 was easy: two choices, and the other one was often plainly wrong; it covers 30 of the 72 cells. Namers and judges are all Claude.
 
-Open: a second blind test of only the 35, on new articles, with the rule written first. They were picked because they scored well, so some will drop.
+Followed by 58: a second test of only the 35.
+
+**58. Do the 35 names hold a second time? 30 do (Qwen only)**
+
+The 35 of 57 were picked for their good scores, so they had to pass again: unused sentences from articles their first test had not used (and that the namers never saw), at most two pieces per article, two new judges, same words, same line. Rule written first, no third try.
+
+- Rule 1 true: right names 88.4%, wrong names 49.8% (difference +34.5 to +42.3 points; bar 75% and 15 points).
+- 30 of 35 pass again and went on the page (now 67 cells: 65 blind tested, 2 on own sentences only). One wrong name reached 13 of 16: "a or an" at the cell for "an", so nearly the right one.
+- Dropped: first piece of a name (23/4729), technical descriptions (21/2843), damage and danger (20/2276), animals (21/1632), foreign-looking names (20/3427).
+- On the page something now lights up in 38 of the 40 UNSEEN beginnings, 2.2 cells each (was 26, 0.9).
+
+Surprise: hardly any fall back, 90.0% in the first test and 88.4% now. I had expected a drop because of the picking.
+
+Does NOT show: that these cells explain answers; about a dozen of the 30 are about one particular word or small group of words (for, to, of, an, be, while, at, his/her). That single cells are the right place to look: 73 of the 108 tried could not be named well enough. The OFF pieces come from the cell's lowest half, which is the easy half. The older 35 blind-tested cells passed only once.
 
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
 - *Live view (26 Dec 2026):* the human wanted to SEE the calculation, not read a guide. `/run` sends the state after every round as soon as it is ready: the 896 numbers of every word as squares, the guess so far, and which known cells are on. The page plays it slowly; the AI itself needs under a second.
 - *The guess so far* reads the last word with the model's own last step, too early. In early rounds that is mostly nonsense, and the page says so. (This way of reading exists already elsewhere.)
-- *Known cells:* `experiments/56_dictionary_for_the_page.py` writes `interface/dictionary.json`: the 35 cells of 54 and 55 whose WHERE name passed the blind test, plus the two furniture cells (own sentences only). On = at least half its usual peak; that line was chosen for the page, not tested. What a cell pushes is only shown where that passed too. A cell can light up in the wrong place: "the word on" also lights at "the". So the page says "What we think we recognise".
+- *Known cells:* `experiments/56_dictionary_for_the_page.py` writes `interface/dictionary.json` (58 `add` puts the 30 of 57 back in, run it after 56): the 35 cells of 54 and 55 whose WHERE name passed the blind test, plus the two furniture cells (own sentences only). On = at least half its usual peak; that line was chosen for the page, not tested. What a cell pushes is only shown where that passed too. A cell can light up in the wrong place: "the word on" also lights at "the". So the page says "What we think we recognise".
 - *Which words matter:* one word at one stage is replaced by the average of what the model holds over 80 ordinary sentences. We show how much of the chance of the first answer word is lost. An average is a rough blank: the model may never hold it in real life. A chance that goes UP is shown as 0.
 - *Swap:* the same swap as in 11, for one word. The human predicts first.
 - *Written for newcomers:* the page says "cover" for blank out and "after n rounds" for stage n. Someone who knew nothing about the project (an AI helper playing that role, not a real person) read the text and told us where it got lost.
