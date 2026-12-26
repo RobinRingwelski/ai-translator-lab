@@ -1,6 +1,7 @@
 """What the interface shows. It only measures; it does not explain more than we have tested."""
 
 import importlib
+import json
 import re
 import sys
 from functools import lru_cache
@@ -19,6 +20,10 @@ SHOWN_STAGES = [*range(0, STAGES, 2), STAGES - 1]
 # Our explanation was only tested for this question, these countries (experiments 13 and 14) and this AI.
 COUNTRIES = importlib.import_module("13_open_the_last_step").COUNTRIES.split()
 STUDIED = re.compile(f"The capital city of ({'|'.join(COUNTRIES)}) is called")
+
+# The one sentence whose small parts were looked at (experiment 55, written by 55c).
+with_cells = importlib.import_module("53_a_dictionary_of_cells").with_cells
+CELLS = json.loads(Path(__file__).with_name("cells.json").read_text(encoding="utf-8"))
 
 
 class Refused(ValueError):
@@ -99,6 +104,32 @@ def measure(prompt):
         "stages": SHOWN_STAGES,
         "inside": inside,
         "studied": NAME == DEFAULT and bool(STUDIED.fullmatch(prompt.strip())),
+        "cells": NAME == DEFAULT and prompt == CELLS["prompt"],
+    }
+
+
+def cells(prompt):
+    """What the AI guesses with small parts switched off (set to what they do on average), for the one sentence we studied."""
+    if NAME != DEFAULT or prompt != CELLS["prompt"]:
+        raise Refused(f"We only looked at the small parts for \"{CELLS['prompt']}\".")
+    return measure_cells()
+
+
+@lru_cache(maxsize=1)
+def measure_cells():
+    ids, all_30 = pieces(CELLS["prompt"]), CELLS["cells"]
+    off = lambda some: {(c["layer"], c["cell"]): c["usual"] for c in some}
+    groups = {"none": [], "sitting": [c for c in all_30 if c["sitting"]], "rest": [c for c in all_30 if not c["sitting"]],
+              "all": all_30, "others": CELLS["just_as_active"]}
+    chance = with_cells(ids, [off(g) for g in groups.values()] + [off([c]) for c in all_30])
+    answer = chance[0].argmax()
+    return {
+        "off": {name: top(chance[i]) for i, name in enumerate(groups)},
+        "answer": tokenizer.decode(answer),
+        "back": CELLS["back"],
+        "cells": [{"round": c["layer"] + 1, "number": c["cell"], "without": round(x, 4),
+                   **{k: c[k] for k in ("where", "does", "where_test", "does_test", "sitting", "checked")}}
+                  for c, x in zip(all_30, chance[len(groups):, answer].exp().tolist())],
     }
 
 

@@ -1046,6 +1046,7 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Which words matter:* one word at one stage is replaced by the average of what the model holds over 80 ordinary sentences. We show how much of the chance of the first answer word is lost. An average is a rough blank: the model may never hold it in real life. A chance that goes UP is shown as 0.
 - *Swap:* the same swap as in 11, for one word. The human predicts first.
 - *Written for newcomers:* the page says "cover" for blank out and "after n rounds" for stage n. Someone who knew nothing about the project (an AI helper playing that role, not a real person) read the text and told us where it got lost.
+- *Small parts* (from 55) only for exactly "The cat sat on the": groups of the 30 cells can be switched off live, next to 30 equally active ones. The page calls cells "small parts" and layer n "round n+1". It shows for every description whether it passed, failed or could not be tested, and says that nearly all of the guess is unexplained. The first version called the 31% of 55 "explained"; it is only what comes back. `experiments/55c_cells_for_the_page.py` writes `interface/cells.json`.
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**

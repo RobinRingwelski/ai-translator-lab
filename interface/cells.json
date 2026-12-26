@@ -1,0 +1,491 @@
+{
+ "prompt": "The cat sat on the",
+ "back": {
+  "30": 0.31,
+  "1000": 0.62
+ },
+ "cells": [
+  {
+   "layer": 19,
+   "cell": 1111,
+   "usual": -0.0791078582406044,
+   "where": "Somebody sitting, lying or seated on something: right after the small word (on, a, in, at, the) where the piece of furniture comes next",
+   "does": "Raises furniture to sit or lie on: bed, couch, sofa, chair, bench, stool; holds back other places and surfaces such as table, wall, pedestal",
+   "sitting": true,
+   "checked": true,
+   "where_test": "not tested",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 16,
+   "cell": 1411,
+   "usual": -0.05287161469459534,
+   "where": "The small word (on, at, the, a) right after a person sitting, lying or standing somewhere",
+   "does": "Raises furniture to sit on (bench, sofa, chair, couch) and 'a'; holds back outdoor or general surfaces such as ground, beach, steps, top",
+   "sitting": true,
+   "checked": true,
+   "where_test": "not tested",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 19,
+   "cell": 3323,
+   "usual": -0.0821942389011383,
+   "where": "Small linking words such as of, from, into, during, at, where a person or thing is to be named next",
+   "does": "Raises names of persons and specific owners (John, Mr, my, his); holds back the, these, our",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 5,
+   "cell": 3796,
+   "usual": -0.02137114480137825,
+   "where": "The full stop at the end of a sentence, or a comma after an opening phrase such as 'In addition,'",
+   "does": "Raises unusual ways to go on after a sentence: an empty space or line break, a quotation mark, bracket, 'Given', 'What'; holds back ordinary sentence beginnings such as He, The, In, His",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "held"
+  },
+  {
+   "layer": 16,
+   "cell": 4827,
+   "usual": 0.015290011651813984,
+   "where": "The verbs sit, sits, sat, sitting, seated, stand, standing",
+   "does": "Raises what follows sitting itself: down, back, atop, in, at, or word endings after 'sat'; holds back on, outside, between, beside",
+   "sitting": true,
+   "checked": false,
+   "where_test": "not tested",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 16,
+   "cell": 4166,
+   "usual": 0.043094173073768616,
+   "where": "Small words (on, of, de, the) and number commas in formal names of places, books or military units",
+   "does": "Raises the, a and common geographic or saint-like names (St, France, Paris, North); holds back specific names such as Religion, Christ, Orange; weak effect",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 18,
+   "cell": 2164,
+   "usual": 0.011248462833464146,
+   "where": "Just before a specific or technical noun, or in the first part of a name: 'the', 'his', 'or', Ro-, J.",
+   "does": "Raises particular endings and nouns such as limit, couch, sofa, bed; holds back general nouns such as floor, ground, effect",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 20,
+   "cell": 4299,
+   "usual": 0.038452956825494766,
+   "where": "Animals feeding, grazing or searching for food; birds and their nests",
+   "does": "Raises plants and food: grass, vegetation, leaves, seeds, insects, milk; holds back prey, eggs, habitats",
+   "sitting": false,
+   "checked": false,
+   "where_test": "not tested",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 0,
+   "cell": 2290,
+   "usual": 0.2740074396133423,
+   "where": "The word 'the'",
+   "does": "Raises words that fit directly after 'the' (first, final, second, day, end, beginning); strongly holds back a second 'the', and a, his, an",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "failed"
+  },
+  {
+   "layer": 17,
+   "cell": 3459,
+   "usual": -0.1274036318063736,
+   "where": "Small words such as his, its, the, this before a noun about somebody's own things, family or a first/record",
+   "does": "Raises plural or general things (children, sons, album, episode, chart); holds back first, last, second, wife, debut",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 15,
+   "cell": 939,
+   "usual": 0.037334296852350235,
+   "where": "A physical action with an object: built, burned, lifting a stone, sinking, turning over, uprooted",
+   "does": "Raises direction and position words (from, out, into, off, on, in) and parts of plants such as blades and roots; holds back to, by, ground, trees",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 16,
+   "cell": 2067,
+   "usual": -0.044154517352581024,
+   "where": "The word 'the' (or a, their) after of, at or on, in titles and set phrases such as 'Lifestyles of the', 'day of the'",
+   "does": "Raises less usual completions with capitals: Dead, Poor, Origin, Season, Month; holds back the common ones such as Rich, World, Week, other",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 21,
+   "cell": 2477,
+   "usual": 0.0005281395860947669,
+   "where": "The beginning of a name or rare word that is cut off (Hob-, It-, Ham-, Cub-), or a first digit",
+   "does": "Raises short endings such as -art, -bes, -oken, -bs, -ber; holds back -son, -house, -ey, -an",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "failed"
+  },
+  {
+   "layer": 6,
+   "cell": 3451,
+   "usual": 0.012616788037121296,
+   "where": "The word 'the' after on, of, from, towards in stories about sport, film or media",
+   "does": "Raises places and parts around you: bathroom, car, pool, room, pocket, back; holds back end, air, album; weak effect",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 16,
+   "cell": 1057,
+   "usual": -0.021581169217824936,
+   "where": "Something resting on, fixed to, stuck to or found on a surface: 'on', 'the', 'with' after located, fixed, studded",
+   "does": "Raises upright or attached things: stems, branches, bark, wall, door, trees, poles; holds back flat ground such as ground, floor, soil, grass, carpet",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 2,
+   "cell": 3818,
+   "usual": 0.0012758354423567653,
+   "where": "After the word 'on': on a, on the, on an, or 'on' followed by a date",
+   "does": "Raises words for set phrases with 'on' and describing words: mission, diet, date, very, second; holds back early, first, night, field, north",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "failed"
+  },
+  {
+   "layer": 18,
+   "cell": 3645,
+   "usual": 0.00800384022295475,
+   "where": "Something mounted, fixed or sitting on a base: guns on turrets, seated, sits, fruit bodies on the",
+   "does": "Raises on, atop, upon, onto and raised things such as platforms, towers, stems, branches; holds back in, at, with, ground, surface",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 17,
+   "cell": 726,
+   "usual": -0.08591096103191376,
+   "where": "He, she or a named person saying, reporting or doing something: near the start of a short sentence",
+   "does": "Raises pronouns and common words that go on a story: him, them, her, we, they, school, movie; holds back someone, some, another, number, date",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 18,
+   "cell": 2705,
+   "usual": 0.01136237382888794,
+   "where": "'His', 'their', 'in his': something a person wears, owns or goes back to; dressed in his",
+   "does": "Raises military and dress words: uniform, trenches, barracks, homes, sailor, armor; holds back usual, original, traditional, famous, positions",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 20,
+   "cell": 827,
+   "usual": -0.015802033245563507,
+   "where": "The word 'the' after a person's name or between two persons, as in 'John Wood, the'",
+   "does": "Raises titles and descriptions of persons: Elder, younger, Duke, President, former; holds back son, man, boy, artist",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "held"
+  },
+  {
+   "layer": 16,
+   "cell": 563,
+   "usual": -0.07948675751686096,
+   "where": "Numbers and measurements in sport, chess or size: ranges, yards, saves, acres",
+   "does": "Raises digits and counting parts: 3, 5, 8, half, third, quarter, cards, columns; holds back punctuation and general words such as ways, types",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 23,
+   "cell": 4284,
+   "usual": -7.84400749206543,
+   "where": "In the middle of long, factual or technical descriptive sentences, before a noun",
+   "does": "Raises concrete words that continue the description: island, Highland, downward, wooden, oak, figures, training; holds back general ones such as country, experience, panels, stone",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "failed"
+  },
+  {
+   "layer": 17,
+   "cell": 976,
+   "usual": 0.0183909572660923,
+   "where": "Titles and names with 'of' or 'the': Lady of, Eye of, National Museum of, Lifestyles of the",
+   "does": "Raises well-known completions of such names: Rich, Providence, Art, Arts, Justice, Medicine; holds back Poor, Dead, God, Design",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 23,
+   "cell": 3935,
+   "usual": 3.2133491039276123,
+   "where": "Names of films, organisations, people and places in the media: before or inside a name",
+   "does": "Raises single capital letters and short name pieces (K, S, P, D, L, H); holds back longer pieces and line breaks",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "held"
+  },
+  {
+   "layer": 18,
+   "cell": 610,
+   "usual": -0.018945587798953056,
+   "where": "Guns, ammunition and weapons: calibre, turrets, armed with",
+   "does": "Raises units and details of weapons such as mm, shells, cavalry, light; holds back guns, caliber, cannon, ammunition",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "failed"
+  },
+  {
+   "layer": 23,
+   "cell": 3678,
+   "usual": 0.029275579378008842,
+   "where": "Songs, concerts and performances, or a broken-off word beginning such as fr-, sn-, up-",
+   "does": "Raises certain word endings such as -onds, -ore, -ort, -ail, -rose, -root, -set; holds back -inged, -are, -illy, -turned",
+   "sitting": false,
+   "checked": false,
+   "where_test": "held",
+   "does_test": "failed"
+  },
+  {
+   "layer": 22,
+   "cell": 4592,
+   "usual": 0.06684177368879318,
+   "where": "A broken-off beginning of a name or word, often after a capital letter (Kod-, B-, N, Mortal K)",
+   "does": "Raises short endings and abbreviations such as -f, -mn, -PN, -PG, -ak; holds back others such as -eward, -CO, -TC, -auf",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 17,
+   "cell": 2888,
+   "usual": 2.4892468452453613,
+   "where": "Closing brackets, numbers and measurements in factual sentences, or before a number",
+   "does": "Raises specific content words that fit the topic (songs, classic, hospital, treatment, medical) and the digits 1 and 2; holds back the, a, an and names",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "not tested"
+  },
+  {
+   "layer": 15,
+   "cell": 77,
+   "usual": 0.20964322984218597,
+   "where": "A place where a statement is about to be completed: is, was, by, because of, named, comma or bracket",
+   "does": "Raises blanks and breaks: ____, line breaks, question marks, brackets, 'which', 'who'; holds back ordinary continuations such as the, it, first names like John and David",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "held"
+  },
+  {
+   "layer": 23,
+   "cell": 2788,
+   "usual": 0.002487905789166689,
+   "where": "A number or word that is just begun: first digits of years and amounts, 're-', 'left'",
+   "does": "Raises a further digit or a hyphen, so that the number or word goes on; holds back units and whole words such as yards, of, -inch, issued",
+   "sitting": false,
+   "checked": false,
+   "where_test": "failed",
+   "does_test": "failed"
+  }
+ ],
+ "just_as_active": [
+  {
+   "layer": 19,
+   "cell": 3505,
+   "usual": 0.021638408303260803
+  },
+  {
+   "layer": 16,
+   "cell": 3739,
+   "usual": -0.003936768975108862
+  },
+  {
+   "layer": 19,
+   "cell": 3685,
+   "usual": -0.03757122904062271
+  },
+  {
+   "layer": 5,
+   "cell": 3048,
+   "usual": -0.0409238375723362
+  },
+  {
+   "layer": 16,
+   "cell": 3226,
+   "usual": -0.037420496344566345
+  },
+  {
+   "layer": 16,
+   "cell": 2188,
+   "usual": 0.036973677575588226
+  },
+  {
+   "layer": 18,
+   "cell": 3239,
+   "usual": 0.0030505459289997816
+  },
+  {
+   "layer": 20,
+   "cell": 1688,
+   "usual": -0.02045704424381256
+  },
+  {
+   "layer": 0,
+   "cell": 3369,
+   "usual": -0.027582818642258644
+  },
+  {
+   "layer": 17,
+   "cell": 4491,
+   "usual": -0.0047241454012691975
+  },
+  {
+   "layer": 15,
+   "cell": 2526,
+   "usual": -0.014874538406729698
+  },
+  {
+   "layer": 16,
+   "cell": 612,
+   "usual": 0.0023558572866022587
+  },
+  {
+   "layer": 21,
+   "cell": 426,
+   "usual": -5.236811637878418
+  },
+  {
+   "layer": 6,
+   "cell": 1802,
+   "usual": 0.013660895638167858
+  },
+  {
+   "layer": 16,
+   "cell": 626,
+   "usual": 0.0038416506722569466
+  },
+  {
+   "layer": 2,
+   "cell": 1233,
+   "usual": -0.002378314733505249
+  },
+  {
+   "layer": 18,
+   "cell": 150,
+   "usual": -1.562041997909546
+  },
+  {
+   "layer": 17,
+   "cell": 2497,
+   "usual": 0.02221282757818699
+  },
+  {
+   "layer": 18,
+   "cell": 236,
+   "usual": 2.4643062715767883e-05
+  },
+  {
+   "layer": 20,
+   "cell": 1112,
+   "usual": -0.11691069602966309
+  },
+  {
+   "layer": 16,
+   "cell": 1970,
+   "usual": -0.0038509105797857046
+  },
+  {
+   "layer": 23,
+   "cell": 1072,
+   "usual": 6.502859592437744
+  },
+  {
+   "layer": 17,
+   "cell": 2877,
+   "usual": -0.049888286739587784
+  },
+  {
+   "layer": 23,
+   "cell": 295,
+   "usual": -0.8030723929405212
+  },
+  {
+   "layer": 18,
+   "cell": 3864,
+   "usual": -0.02105446346104145
+  },
+  {
+   "layer": 23,
+   "cell": 2750,
+   "usual": 0.005871678236871958
+  },
+  {
+   "layer": 22,
+   "cell": 2142,
+   "usual": -0.0299425907433033
+  },
+  {
+   "layer": 17,
+   "cell": 241,
+   "usual": -0.017168674618005753
+  },
+  {
+   "layer": 15,
+   "cell": 4350,
+   "usual": -0.00012701403466053307
+  },
+  {
+   "layer": 23,
+   "cell": 4861,
+   "usual": 2.7754361629486084
+  }
+ ]
+}

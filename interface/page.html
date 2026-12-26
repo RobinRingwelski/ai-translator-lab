@@ -74,7 +74,10 @@ fieldset label { display: flex; gap: 9px; align-items: center; min-height: 34px;
 .step > button { justify-self: start; } #outcome { display: grid; gap: 12px; }
 #verdict { font-size: 21px; font-weight: 600; line-height: 1.35; }
 #compare { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } #compare h3 { font-weight: 400; font-size: 15px; color: var(--soft); overflow-wrap: anywhere; } #compare p { font: 600 23px/1.3 var(--gauge); overflow-wrap: anywhere; }
-#known { display: grid; gap: 10px; } .step h3 { margin-top: 12px; font-size: 18px; } ul.plainlist, ol.plainlist { padding-left: 1.3em; display: grid; gap: 8px; }
+#known, #parts, #partsOut { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); } #parts { margin-top: 8px; }
+.share { display: flex; height: 34px; font: 600 15px/34px var(--gauge); } .share span { padding: 0 10px; overflow: hidden; white-space: nowrap; }
+.share .done { background: var(--full); color: var(--on-full); } .share .open { flex: 1; background: var(--empty); outline: 1px dashed var(--edge); outline-offset: -1px; }
+#cells td { height: auto; min-width: 0; padding: 8px; text-align: left; vertical-align: top; line-height: 1.4; background: var(--panel); } #cells { min-width: 720px; } #cells thead th { text-align: left; padding: 4px 8px; } #cells small { display: block; margin-top: 4px; font-size: 13px; color: var(--soft); } .step h3 { margin-top: 12px; font-size: 18px; } ul.plainlist, ol.plainlist { padding-left: 1.3em; display: grid; gap: 8px; }
 @media (max-width: 560px) {
   .ask { grid-template-columns: minmax(0, 1fr); } .controls, #compare { grid-template-columns: minmax(0, 1fr); } .step { margin-top: 40px; } .words li { grid-template-columns: 6em minmax(0, 1fr) 3.6em; }
 }
@@ -166,6 +169,23 @@ fieldset label { display: flex; gap: 9px; align-items: center; min-height: 34px;
   <section class="step">
     <h2>5. So why did it say that?</h2>
     <div id="known"></div>
+    <div id="parts" hidden>
+      <p>We opened up this one sentence. We can see a small piece of how it gets to its guess. Most of it we cannot explain.</p>
+      <h3>Small parts that push words</h3>
+      <p>In every round, the AI uses 4,864 small parts, about 117,000 in all. Each one looks at the numbers and reacts to a pattern of its own. The stronger it reacts, the more it pushes some words up and others down. We looked for the 30 that matter most for this guess. Three of them react to sitting: one to words like “sat”, and two to the place where you expect something to sit or lie on.</p>
+      <fieldset id="partsOff"><legend>Switch small parts off and see what it guesses</legend></fieldset>
+      <div id="partsOut" aria-live="polite"><p class="fact" id="partsFact"></p><ul id="partsNext" class="words"></ul></div>
+      <p class="soft">Switched off means: the part does what it does on average in ordinary text. The 30 different parts are one random choice. Over 20 such choices, “mat” kept 79% on average, and 57% at the lowest.</p>
+      <h3>How much is still unexplained?</h3>
+      <div class="share" id="share"></div>
+      <p id="shareText"></p>
+      <h3>What the 30 seem to do</h3>
+      <p id="readings"></p>
+      <details>
+        <summary>Show all 30 and how their descriptions did in the test</summary>
+        <div class="scroll"><table id="cells"></table></div>
+      </details>
+    </div>
     <h3>Where does it get the answer from?</h3>
     <p>Not from the internet. Before anyone could use it, this AI was trained on a very large amount of text. What it learned from that is stored in 494 million fixed numbers, and it calculates with them in every round. We do not know yet where in there a fact like the name of a capital is stored.</p>
     <h3>What we found in many other sentences</h3>
@@ -190,7 +210,7 @@ const $ = id => document.getElementById(id);
 const ROUNDS = 24;
 // Each example with a word to change, so part 4 has something sensible to start with.
 const EXAMPLES = [["The capital city of France is called", "France", "Germany"], ["A baby dog is called a", "dog", "cat"],
-  ["In the morning the sun rises in the", "sun", "bread"], ["Two plus three equals", "three", "one"]];
+  ["In the morning the sun rises in the", "sun", "bread"], ["Two plus three equals", "three", "one"], ["The cat sat on the", "cat", "king"]];
 let current = "", shown = null, picked = 0, timer = 0;  // the prompt and the measurements now on the page
 
 function make(tag, text, parent) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; parent?.append(e); return e; }
@@ -318,7 +338,7 @@ $("run").onclick = () => busy($("run"), $("runError"), async () => {
   const example = EXAMPLES.find(e => e[0] === prompt.trim());
   picked = example ? r.words.findIndex(w => w.text.trim() === example[1]) : Math.max(0, strongest());
   paint(); $("moved").textContent = moved(picked);
-  known(first);
+  await known(first);
 
   const which = $("which"); which.replaceChildren();
   r.words.forEach((w, i) => { if (w.text.trim()) make("option", piece(w.text), which).value = i; });
@@ -334,7 +354,8 @@ for (const [text] of EXAMPLES) {
   b.onclick = () => { $("prompt").value = text; $("run").click(); };
 }
 function known(first) {
-  const box = $("known"); box.replaceChildren();
+  const box = $("known"); box.replaceChildren(); $("parts").hidden = !shown.cells;
+  if (shown.cells) return parts();
   if (shown.studied) {
     make("p", "For this kind of question we tested part of the explanation:", box);
     const list = make("ol", undefined, box); list.className = "plainlist";
@@ -342,7 +363,46 @@ function known(first) {
     make("li", "Around round 22, the last word picks up which country it is about. Not the answer itself, only the country.", list);
     make("li", "In rounds 22 to 24, the AI turns those two into the name of a city. How it does that, we do not know yet.", list);
     make("p", "This is what we saw for most countries in a group of up to 30. We did not check every country separately.", box).className = "soft";
-  } else make("p", `We do not know yet. You can see which words mattered for ${quote(first)} and when, and that is measured on your own sentence. But we have not studied this kind of sentence, so we cannot tell you how the AI turned those words into its guess.`, box);
+  } else make("p", `We do not know yet. You can see which words mattered for ${quote(first)} and when, and that is measured on your own sentence. But we have not studied this kind of sentence, so we cannot tell you how the AI turned those words into its guess. The one sentence where we looked at its small parts is “The cat sat on the …”, in the examples at the top.`, box);
+}
+
+/* ---- part 5, for the one sentence whose small parts we looked at (experiment 55) ---- */
+const GROUPS = [["none", "Nothing"], ["sitting", "The 3 parts for sitting"], ["rest", "The other 27"], ["all", "All 30"], ["others", "30 different parts that react just as strongly"]];
+const TESTED = { held: "passed the test", failed: "failed the test", "not tested": "could not be tested" };
+async function parts() {
+  const prompt = current, r = await ask("/cells", { prompt });
+  if (prompt !== current) return;
+  const word = quote(r.answer), chance = name => r.off[name].find(w => w.word === r.answer)?.chance ?? 0;
+  const show = name => {
+    const first = r.off[name][0];
+    $("partsFact").textContent = name === "none" ? `Nothing is switched off: ${word} has a chance of ${percent(chance(name))}.`
+      : `${word} goes from ${percent(chance("none"))} to ${percent(chance(name))}. ` + (first.word === r.answer ? "It is still the first guess." : `The first guess is now ${quote(first.word)}.`);
+    bars(r.off[name], $("partsNext"));
+  };
+  $("partsOff").replaceChildren($("partsOff").firstElementChild);
+  for (const [name, text] of GROUPS) {
+    const label = make("label", undefined, $("partsOff")), input = make("input", undefined, label); label.append(text);
+    input.type = "radio"; input.name = "off"; input.checked = name === "none"; input.onchange = () => show(name);
+  }
+  show("none");
+
+  const back = Math.round(r.back[30] * 100);
+  $("share").replaceChildren();
+  const done = make("span", `${back}% these 30`, $("share")); done.className = "done"; done.style.width = back + "%";
+  make("span", `${100 - back}% everything else`, $("share")).className = "open";
+  $("shareText").textContent = `We switched off all small parts for the last word, and then gave only these 30 back. That brings back ${back}% of the score of ${word}, and it is not enough to make it the guess. Even with the 1,000 most important parts it is only ${Math.round(r.back[1000] * 100)}%. So the 30 are needed, but they do not make the guess alone. Parts also work through each other, and we have not followed how. And even for these 30 we cannot say for sure what they do, as you can see below. So nearly all of this guess is still unexplained.`;
+
+  const held = part => r.cells.filter(c => c[part] === "held").length, tried = part => r.cells.filter(c => c[part] !== "not tested").length;
+  $("readings").textContent = `We wrote down for each part when it reacts and what it does. Then helpers (also an AI) had to recognise it in new text from the description alone. When it reacts: ${held("where_test")} of ${tried("where_test")} descriptions passed. What it does: ${held("does_test")} of ${tried("does_test")}. No part passed both, so read them as guesses. The three parts for sitting could not be tested this way, because sitting hardly occurs in those texts. We tried the two for something to sit on in 20 sentences we wrote ourselves, and there they did what the description says.`;
+  const table = $("cells"); table.replaceChildren();
+  const head = make("tr", undefined, make("thead", undefined, table));
+  ["Round", "When it reacts", "What it does", `${piece(r.answer)} without it`].forEach(x => make("th", x, head).scope = "col");
+  const body = make("tbody", undefined, table);
+  for (const c of [...r.cells].sort((a, b) => b.sitting - a.sitting)) {
+    const line = make("tr", undefined, body), first = make("th", c.round, line); first.scope = "row"; make("small", `part ${c.number}`, first);
+    for (const part of ["where", "does"]) make("small", c.checked ? "tried on 20 sentences of our own" : TESTED[c[part + "_test"]], make("td", c[part], line));
+    make("td", percent(c.without), line);
+  }
 }
 
 /* ---- part 4: change a word on the way ---- */

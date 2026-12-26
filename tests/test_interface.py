@@ -74,6 +74,34 @@ def test_explanations_only_for_what_we_studied():
     assert not engine.look("The capital city of banana is called")["studied"]
 
 
+CAT = "The cat sat on the"
+
+
+def test_small_parts_give_the_numbers_of_experiment_55():
+    seen = engine.cells(CAT)
+    mat = {name: next((w["chance"] for w in some if w["word"] == " mat"), 0) for name, some in seen["off"].items()}
+    assert seen["answer"] == " mat" and seen["off"]["none"] == engine.look(CAT)["next"]
+    assert mat["none"] == pytest.approx(0.84, abs=0.02) and mat["sitting"] == pytest.approx(0.42, abs=0.03)
+    assert mat["all"] == pytest.approx(0.03, abs=0.02) and mat["others"] > 0.5
+    assert seen["back"] == {"30": 0.31, "1000": 0.62}
+
+
+def test_small_parts_show_which_names_failed():
+    """No cell passed both name tests in 55, and the page must not hide that."""
+    some = engine.cells(CAT)["cells"]
+    count = lambda part, what: sum(c[part] == what for c in some)
+    assert len(some) == 30 and sum(c["sitting"] for c in some) == 3 and sum(c["checked"] for c in some) == 2
+    assert (count("where_test", "held"), count("where_test", "not tested")) == (10, 4)
+    assert (count("does_test", "held"), count("does_test", "not tested")) == (4, 19)
+    assert not any(c["where_test"] == c["does_test"] == "held" for c in some)
+
+
+def test_small_parts_only_for_the_sentence_we_studied():
+    assert engine.look(CAT)["cells"] and not engine.look(FRANCE)["cells"] and not engine.look("The dog sat on the")["cells"]
+    with pytest.raises(engine.Refused):
+        engine.cells("The dog sat on the")
+
+
 def test_examples_on_the_page_work_and_can_be_changed():
     """Every example must be measurable, and its suggested word must fit in part 4."""
     page = (Path(engine.__file__).with_name("page.html")).read_text(encoding="utf-8")
@@ -107,6 +135,8 @@ def test_server_answers_and_refuses(address):
     status, reply = ask(address, "/look", {"prompt": ""})
     assert status == 400 and reply["error"]
     assert ask(address, "/look", {"prompt": 5})[0] == 400
+    assert ask(address, "/cells", {"prompt": CAT})[0] == 200
+    assert ask(address, "/cells", {"prompt": FRANCE})[0] == 400
     assert ask(address, "/nothing", {})[0] == 404
 
 

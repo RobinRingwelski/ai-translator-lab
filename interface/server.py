@@ -46,6 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.from_here():
             return self.reply(403, {"error": "Only for this computer."})
         jobs = {"/look": lambda a: engine.look(a.get("prompt")),
+                "/cells": lambda a: engine.cells(a.get("prompt")),
                 "/swap": lambda a: engine.swap(a.get("prompt"), a.get("position"), a.get("word"), a.get("stage"))}
         if self.path not in jobs:
             return self.reply(404, {"error": "Not found."})
