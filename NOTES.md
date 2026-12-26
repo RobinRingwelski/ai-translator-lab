@@ -1,6 +1,41 @@
 # Notes
 
-Newest first. Failures included.
+Failures included. The long goal and the score come first, then the experiments in the order we did them.
+
+## The long goal: from 0.06% to 100%
+
+Set by the human on 26 Dec 2026: slowly try to understand all of it. If that turns out not to be possible, that is a finding too. It is an experiment.
+
+**Where we stand (Qwen2.5-0.5B, 26 Dec 2026)**
+
+| What we count | Now | Of |
+|---|---|---|
+| Small cells with a description on the page | 67 (0.057%) | 116,736 |
+| ... of those, passed two blind tests | 30 (0.026%) | 116,736 |
+| ... passed one blind test | 35 | |
+| ... checked on our own sentences only | 2 | |
+| Answers we can explain from start to end | 0 | |
+
+- We can often see WHERE and WHEN an answer forms. We cannot say WHY the AI picks it.
+- The first idea holds in part: combinations of numbers do carry meaning (German, topics), and pushing them changes what the AI writes. We cannot read the system as a whole.
+- We have some words, but not the grammar: single cells, not how they work together.
+
+**Why the 0.06% is not enough as a score**
+- A name says when a cell is on. It does not say what the cell does to the answer. With 100% named we could still be unable to explain one answer.
+- It counts only the cells in the thinkers. The 336 lookers (24 layers of 14) are not in it, and neither are combinations.
+- So we keep two scores: how many cells have a tested name, and how much of what the AI does we can predict from our descriptions alone, written down before looking. The second has not been measured yet. The 31% of 55 is NOT that score: it is what comes back when 30 cells work alone, not what we understand.
+
+**What we know about getting to 100%**
+- One by one is slow: 57 and 58 tried 120 cells and gave 30 names that passed twice. All cells would take almost 1,000 rounds of that size.
+- It would probably also stop early: 73 of the 108 testable cells had no description that held. Those 108 were picked because they help in everyday sentences, so they say little about the other cells.
+- So there are at least two routes: name single cells with less work each, and find combinations for what single cells do not tell.
+
+**When do we say "we cannot"?**
+- Every step gets its own pass/fail rule before it runs, as always. We write down the score after each step, also when it does not move.
+- If the score stops rising, we can say "not with these methods, on this AI". That does NOT show that nobody can.
+- A cell without a name is a result as well: perhaps it has no meaning by itself. "We could not name it" and "there is nothing to name" are different claims, and the second needs its own test.
+
+**First step, proposed, not started:** draw cells at random from all layers, instead of picking the busy ones, and test how many can be named. That gives an honest estimate of how far single cells can take us, before we spend a lot on them.
 
 ## 2026-12-24: Project start
 
@@ -1081,6 +1116,8 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
+- Towards 100% (see the top of this file): name a random draw of cells, to estimate how many can be named at all.
+- Measure the second score: predict from our descriptions alone what the AI does on new sentences, against the same prediction with the descriptions mixed up.
 - Follow the chain for "mat" (55): which cells switch on which? sat (16/4827) -> after sitting (16/1411) -> furniture (19/1111) -> mat? Rule beforehand: switching off an early one must lower the later one, more than equally active cells do.
 - Why mat and not couch (55)? Probably the cat: compare with "The man sat on the".
 - Test names on sentences written for the name before looking, by someone who does not see the cell (55).

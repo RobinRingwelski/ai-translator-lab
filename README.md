@@ -6,6 +6,24 @@ Every number inside an open AI model can be read, and every calculation repeated
 
 We try to work out our own approach rather than start from existing tools.
 
+## The long goal: from 0.06% to 100%
+
+The AI we study has 116,736 small parts in its thinking steps. We have a description for 67 of them: **0.06%**. We want to see, slowly, how close to 100% we can get. If it cannot be done, that is a finding too.
+
+| Where we stand (26 Dec 2026) | |
+|---|---|
+| Small parts with a description | 67 of 116,736 |
+| of those, passed two blind tests | 30 |
+| passed one blind test | 35 |
+| checked on our own sentences only | 2 |
+| Answers explained from start to end | 0 |
+
+- **What we can do:** see where and when an answer forms, and change some of what the AI writes by pushing combinations of numbers.
+- **What we cannot do:** say why it picks an answer. We know a few words of its language, but not the grammar.
+- **What the percentage leaves out:** a description says when a part switches on, not what it does to the answer. So the real test will be whether our descriptions can predict what the AI does. We have not measured that yet.
+
+The reasoning, and when we would say "we cannot", is at the top of [NOTES.md](NOTES.md).
+
 ## Status
 
 The setup works: we can run the model and read its internal numbers. Results so far, all small tests on one model:
@@ -22,7 +40,8 @@ The setup works: we can run the model and read its internal numbers. Results so 
 - **Rare words need the late parts, common words hardly do:** we removed each of the 360 parts, one at a time, for 3000 answers. Four parts near the end (thinkers 19 to 22) stood out. First it looked like they matter for content (names, ordinary words) and not for grammar words. But content is also rarer. Comparing equally common words, most of that difference disappeared (7 points left), while rare words lose 13 to 14 points more than common ones, within content and within grammar words. All compared at about equal certainty.
 - **A guess that failed:** we predicted that without these four parts the AI falls back to common words. It does when they give their average (85% of the changed answers are more common, and more so than after equal damage elsewhere). But when they give nothing at all, it does not. So the pull towards common words is in the average of these parts themselves, not in the AI without them.
 - **A habit and something special:** we split what these four parts give into their average (the habit) and the rest, which differs per sentence (the special piece), and put in only one of them, on 2000 new sentences. The habit pulls towards common words. A rare answer keeps 58% of its chance with only the special piece and 17% with only the habit. For common answers it is the other way round (80% and 98%), but that half is weaker: with a habit built only from rare answers, the difference is 8 points and misses our bar of 10.
-- **It holds in a second AI:** we repeated two findings on SmolLM2-360M, made by others, with rules fixed beforehand. Rare words rely more on late parts there too (18 points more with a fair average, 16 with nothing), and what those parts do on average also pushes towards common words. - **The last thinker has the strongest habit:** tested on new sentences in both AIs. What it does on average pushes towards common words, at least twice as hard as any other single late thinker. But the larger claim we tested failed: in SmolLM2 it does only a third of the whole push (more than half in Qwen), and it does not clearly lift rare words with its special piece.
+- **It holds in a second AI:** we repeated two findings on SmolLM2-360M, made by others, with rules fixed beforehand. Rare words rely more on late parts there too (18 points more with a fair average, 16 with nothing), and what those parts do on average also pushes towards common words.
+- **The last thinker has the strongest habit:** tested on new sentences in both AIs. What it does on average pushes towards common words, at least twice as hard as any other single late thinker. But the larger claim we tested failed: in SmolLM2 it does only a third of the whole push (more than half in Qwen), and it does not clearly lift rare words with its special piece.
 - **The last thinker also brakes:** the piece that differs per sentence holds common words back. At equal strength beforehand it lowers them clearly more where a rare word really came next than where a common one did, in both AIs. One of our four rules failed in Qwen: there the piece of another sentence brakes almost as much. So part of the brake is always on. Compared with no last thinker at all, common words do not end up lower: it mostly holds back its own habit.
 - **Where is Paris?** Still open. After the first layer the word "France" has nearly everything it needs, even when taken from a sentence that has nothing to do with capitals, and the last word fetches it late (two AIs, one wording). We then thought that the late thinkers turn France into Paris. Tested with rules beforehand, on five kinds of facts, that does not hold: with two solved examples in front of the question most answers survive without the country-specific work of those thinkers (Qwen 87%, SmolLM2 74% on average). How much they matter depends strongly on the wording.
 - **The word map:** in the AI's word list, France lies closer to Paris than to any other capital. When France goes in, that nearness is not used: we moved France as close to Berlin as it was to Paris, and the AI still said Paris and hardly ever Berlin (at most 6%). When the answer is read out, it does seem to help for capitals: without the France part of Paris's entry 76-90% of the capitals are lost, without an equally large random part 22-48%. The second half was checked afterwards. Two AIs, two wordings.
