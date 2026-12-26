@@ -36,10 +36,15 @@ Set by the human on 26 Dec 2026: slowly try to understand all of it. If that tur
 - A cell without a name is a result as well: perhaps it has no meaning by itself. "We could not name it" and "there is nothing to name" are different claims, and the second needs its own test.
 
 **First steps (59, 60, 61; 26 Dec 2026).** Three questions, each with its own researcher (a Claude helper), rules fixed and reviewed before running:
-- **How many single cells can be named at all?** Of 96 drawn at random, 28 hold: about 29% (margin 18% to 39%). So one by one, with this method, we would probably stop near a third. That is our best estimate of the ceiling, not a proof of one.
+- **How many single cells can be named at all?** Of 96 drawn at random, 28 hold: about 29% (margin 18% to 39%). **Corrected by 62:** a second round of 96 gave about 45%, both together about 37%. Rounds differ more than the margin suggested, so read it as "somewhere between a quarter and a half". One by one, with this method, we would probably stop there. That is an estimate of the ceiling, not a proof of one.
 - **Do named cells make a chain?** Not as a whole. Furniture cell -> furniture words is true; "after sitting" -> furniture cell just missed the bar; "sat" -> furniture cell does practically nothing.
 - **Do three cells that are on together say more than one?** Not shown. This is one simple form of combination, not the idea as a whole.
 - The score stays at 67. The 28 new cells passed one test, and a cell goes on the page after two.
+
+**Next steps (62, 63; 26 Dec 2026)**
+- **The middle is harder to read, but not unreadable** (62). The hint of 59 was too strong. Weak cells are harder to describe, and the middle has more of them.
+- **Mixtures of all 896 numbers are clearly easier to read than single cells** (63): 23 of 32 hold, against 9 of 32 cells and 12 of 32 fakes. This is the human's founding idea, and the best result for it so far on ordinary text. Many of them say something simple, such as which word is there, and we do not know yet whether the AI uses them.
+- A third score is needed: how much of the 896 numbers our readable mixtures cover. Not measured yet. The 128 of the search see 50% of the differences, but only 52 were found twice, and we tested 32.
 
 ## 2026-12-24: Project start
 
@@ -1107,7 +1112,7 @@ Surprise: hardly any fall back, 90.0% in the first test and 88.4% now. I had exp
 
 Does NOT show: that these cells explain answers; about a dozen of the 30 are about one particular word or small group of words (for, to, of, an, be, while, at, his/her). That single cells are the right place to look: 73 of the 108 tried could not be named well enough. The OFF pieces come from the cell's lowest half, which is the easy half. The older 35 blind-tested cells passed only once.
 
-**59. How many of ALL cells can be named? About 29% (Qwen only)**
+**59. How many of ALL cells can be named? About 29% in this round, see 62 (Qwen only)**
 
 96 cells drawn at random, 4 per layer, so that not we but the draw decides. Named and judged as in 57, with 12 known cells mixed in unmarked. The stronger side of a cell is named. Rules fixed beforehand.
 
@@ -1117,7 +1122,7 @@ Does NOT show: that these cells explain answers; about a dozen of the 30 are abo
 - As a group: right names 72.4%, wrong names 49.6%; almost the same as 57.
 - For 11 of the 28 a very plain rule ("a number", "starts with a capital") does as well as the name. Such a name is true but says little.
 
-Looked at afterwards (a hint, no rule): the middle is nearly unreadable. Layers 0-7: 15 of 32 hold, 8-15: 2 of 32, 16-23: 11 of 32. Luck alone would give 2 or fewer in the middle about once in 4000. 57 had only 5 cells there, and none held. It fits a simple story (the words come in early, words go out late, and in between it is neither), but we have not tested that story.
+Looked at afterwards (a hint, no rule): the middle is nearly unreadable. Layers 0-7: 15 of 32 hold, 8-15: 2 of 32, 16-23: 11 of 32. Luck alone would give 2 or fewer in the middle about once in 4000. 57 had only 5 cells there, and none held. It fits a simple story (the words come in early, words go out late, and in between it is neither), but we have not tested that story. (62 did test the pattern: the middle is lower again, but far from unreadable.)
 
 Does NOT show: that a cell without a name has no meaning; what cells do to an answer; that the 28 hold twice; anything about the weaker side, which reaches at least two thirds as far in 44 of the 96. The OFF pieces are the easy half. All helpers are Claude.
 
@@ -1164,6 +1169,45 @@ Does NOT show: that combinations carry no meaning. This is one form: three cells
 
 **How we worked (59 to 61):** three researchers designed, one reviewer (the main Claude) checked the code before the run, fresh helpers named and judged. The review caught one unfair comparison (60: rivals drawn anew per sentence average out) and missed one direction mistake.
 
+**62. Is the middle harder to read? Yes, but not unreadable (Qwen only)**
+
+A fresh test of the hint of 59: 96 new random cells, 48 from layers 8-15 and 48 from the others, mixed in one blind round. Rules fixed beforehand.
+
+- Rule 1 true, LOWER: middle 15 of 48 (31%), outer 25 of 48 (52%), difference -21 points (margin -38 to -1).
+- Rule 2 NOT true: the middle is not below 25% (margin 20% to 45%). Verdict: HARDER, NOT UNREADABLE. The "2 of 32" of 59 was partly luck.
+- Rule 3: DOUBT that it is about being in the middle. Middle cells push about half as hard (median 0.052 against 0.105 of the numbers already there) and stand out less (14 against 21). Next to outer cells that push as little, the difference is gone (-3 points); the same for standing out (-1). How often a cell is on, or whether it works on both sides, does not explain it.
+- So: weak cells are harder to describe, and the middle has more of them. Which causes which, we do not know. Weak may also just be what "no describable meaning" looks like.
+
+What it does to 59: this round gives about 45% for all cells (margin 35% to 56%), 59 gave 29%. Both together 37% (31% to 44%). The rounds differ more than chance easily explains, so the helpers or the draw matter too. Calculated afterwards.
+
+Does NOT show: that unnamed cells have no meaning, or why the middle has weaker cells.
+
+**63. Mixtures of all 896 numbers: clearly easier to read than cells (Qwen only)**
+
+The founding idea again, now with the numbers a word holds after round 12 instead of cells. On 8000 sentences we solved for 128 weighted sums that are near nothing at most words and strong at a few, twice, on two halves of the articles. (This way of unmixing exists already: independent component analysis.) 52 of the 128 were found in both. In one blind round: 32 of those, 32 fakes (the same ingredients blended wrongly, on as often and nearly as strongly), 32 random cells from layers 8-15, 8 known cells. Judged on new articles. Rules fixed beforehand.
+
+| | Right | Wrong | Hold by themselves |
+|---|---|---|---|
+| Mixtures | 86.3% | 50.0% | 23 of 32 |
+| Fakes | 76.0% | 55.9% | 12 of 32 |
+| Cells | 71.5% | 48.0% | 9 of 32 |
+| Known cells | 89.1% | 50.0% | 7 of 8 |
+
+- All five rules true: CLEARLY BETTER. Gain above cells +12.9 points (margin +6.4 to +19.1), above fakes +16.2 (margin +10.0 to +22.3); the bar was 10.
+- What they say: a surname that completes a name; a conversion in brackets; who/which pointing back; first names; words for ending or losing; but/although; stated/noted that; the opponent in a match report. But also simply "the", "of", "in", a comma, an opening bracket.
+- 12 of the 23 that hold are only one word, or a plain rule such as "a number" does as well. Without those, 11 of 32 mixtures are left, 7 of 32 cells and 7 of 32 fakes. In numbers of useful names the lead is small.
+
+Tried to break it afterwards (hints, no rules):
+- Without the one-word items: still +12.1 points above cells and +14.5 above fakes. Also without the plain-rule items: +10.5 (margin +2.5 to +18.8, only 14 mixtures) and +13.3.
+- 20 of the 32 fakes were about brackets, conversions, dashes or scores (mixtures 4), because the strongest ingredients win in a blend. So wrong names often fitted other fakes, which lowers their gain. Without all of those: +11.4 (margin +4.8 to +17.7, only 12 fakes). Counting only right names: +10.4 above fakes, +14.8 above cells.
+So the lead gets smaller but stays.
+
+Does NOT show:
+- That the AI USES these mixtures. Nothing was pushed or taken out. That is the next test.
+- That most of what a word holds can be read. The mixtures were the ones found twice (52 of 128), the cells were any that switch on often enough. So we compare the more stable mixtures with random cells. And the 128 see only half of the differences.
+- That other wrong mixtures would lose too: 30 of the 32 fakes are blends of 4.
+- Anything about other rounds. Several mixtures may only say which word is there, which the numbers must hold anyway.
+
 **The interface (`interface/`)**
 
 A page to try the tools on any prompt. It is a tool, not an experiment: it adds no findings.
@@ -1177,7 +1221,9 @@ A page to try the tools on any prompt. It is a tool, not an experiment: it adds 
 - *Explanations* only for "The capital city of ... is called" with the 30 countries from 13. The first version also explained "The capital city of banana is called" as if we had tested it. Now a test guards this.
 
 **Ideas for later**
-- The middle layers (8-15) are nearly unreadable cell by cell (59, a hint). Repeat with new random cells from the middle only, rule beforehand. If it holds: look there for combinations of the 896 numbers instead of cells, as with German.
+- Does the AI use the mixtures of 63? Take one out or push it in, and see whether the next words change the way its description says, against equally large changes with fakes. Rule beforehand. First choose those that are more than one word.
+- How do mixtures of one round follow from those of the round before (63)? That would be the first real look at the calculating.
+- Repeat 63 at an early and a late round, and with a search that covers more than half of the differences.
 - Second test for the 28 random cells that held once (59), as in 58. Those that pass can go on the page.
 - What does switch on the furniture cell 19/1111 (60)? Named cells explain at most 14%. Look for the parts that do, on new sentences, instead of guessing from names.
 - Measure the second score: predict from our descriptions alone what the AI does on new sentences, against the same prediction with the descriptions mixed up.
